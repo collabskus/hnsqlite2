@@ -1,13 +1,18 @@
 PowerShell 7.7.1
 PS C:\Users\kushal> Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; Set-Location "C:\Users\kushal\source\repos\hnsqlite-sha256"; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git status; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git remote show origin; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git add .; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git commit --message "add all files"; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; .\export.ps1; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git add .; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git commit --message "add dump"; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git push origin --all; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git status; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; dotnet clean; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; dotnet build; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; dotnet package list; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; dotnet package list --outdated;
-2026-12-14-14-53-39
-2026-12-14-14-53-39
+2026-12-14-14-56-42
+2026-12-14-14-56-42
 On branch main
-Your branch is ahead of 'origin/main' by 1 commit.
-  (use "git push" to publish your local commits)
+Your branch is up to date with 'origin/main'.
 
-nothing to commit, working tree clean
-2026-12-14-14-53-39
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   docs/llm/claude/1.md
+        modified:   docs/llm/terminal.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+2026-12-14-14-56-42
 * remote origin
   Fetch URL: https://github.com/collabskus/hnsqlite2.git
   Push  URL: https://github.com/collabskus/hnsqlite2.git
@@ -17,15 +22,12 @@ nothing to commit, working tree clean
   Local branch configured for 'git pull':
     main merges with remote main
   Local ref configured for 'git push':
-    main pushes to main (fast-forwardable)
-2026-12-14-14-53-39
-2026-12-14-14-53-39
-On branch main
-Your branch is ahead of 'origin/main' by 1 commit.
-  (use "git push" to publish your local commits)
-
-nothing to commit, working tree clean
-2026-12-14-14-53-40
+    main pushes to main (up to date)
+2026-12-14-14-56-43
+2026-12-14-14-56-43
+[main 2d85da5] add all files
+ 2 files changed, 39 insertions(+), 73 deletions(-)
+2026-12-14-14-56-43
 Starting project export...
 Project Path: .
 Output File: docs/llm/dump.txt
@@ -44,35 +46,35 @@ Export completed successfully!
 Output file: .\docs\llm\dump.txt
 Total files exported: 7
 Output file size: 0.03 MB
-2026-12-14-14-53-53
+2026-12-14-14-57-00
 warning: in the working copy of 'docs/llm/dump.txt', LF will be replaced by CRLF the next time Git touches it
-2026-12-14-14-53-53
-[main 7f05af5] add dump
+2026-12-14-14-57-00
+[main 92703d4] add dump
  1 file changed, 2 insertions(+), 2 deletions(-)
-2026-12-14-14-53-54
-Enumerating objects: 15, done.
-Counting objects: 100% (15/15), done.
+2026-12-14-14-57-00
+Enumerating objects: 19, done.
+Counting objects: 100% (19/19), done.
 Delta compression using up to 8 threads
-Compressing objects: 100% (8/8), done.
-Writing objects: 100% (10/10), 1.31 KiB | 95.00 KiB/s, done.
-Total 10 (delta 5), reused 0 (delta 0), pack-reused 0 (from 0)
+Compressing objects: 100% (9/9), done.
+Writing objects: 100% (12/12), 1.70 KiB | 249.00 KiB/s, done.
+Total 12 (delta 5), reused 0 (delta 0), pack-reused 0 (from 0)
 remote: Resolving deltas: 100% (5/5), completed with 4 local objects.
 To https://github.com/collabskus/hnsqlite2.git
-   e9ca00c..7f05af5  main -> main
-2026-12-14-14-53-57
+   7f05af5..92703d4  main -> main
+2026-12-14-14-57-04
 On branch main
 Your branch is up to date with 'origin/main'.
 
 nothing to commit, working tree clean
-2026-12-14-14-53-57
+2026-12-14-14-57-04
 
-Build succeeded in 0.5s
-2026-12-14-14-53-59
-Restore complete (0.2s)
-  HnSqlite.Console net11.0 succeeded (2.0s) → HnSqlite.Console\bin\Debug\net11.0\HnSqlite.Console.dll
+Build succeeded in 0.7s
+2026-12-14-14-57-06
+Restore complete (0.3s)
+  HnSqlite.Console net11.0 succeeded (2.4s) → HnSqlite.Console\bin\Debug\net11.0\HnSqlite.Console.dll
 
-Build succeeded in 2.5s
-2026-12-14-14-54-03
+Build succeeded in 2.8s
+2026-12-14-14-57-10
 Restore complete (0.2s)
 
 Build succeeded in 0.2s
@@ -81,14 +83,16 @@ Project 'HnSqlite.Console' has the following package references
    Top-level Package            Requested   Resolved
    > Microsoft.Data.Sqlite      11.0.1      11.0.1
 
-2026-12-14-14-54-07
-Restore complete (0.6s)
+2026-12-14-14-57-12
+Restore complete (0.1s)
 
-Build succeeded in 0.7s
+Build succeeded in 0.2s
 
 The following sources were used:
    https://api.nuget.org/v3/index.json
    C:\Program Files (x86)\Microsoft SDKs\NuGetPackages\
 
 The given project `HnSqlite.Console` has no updates given the current sources.
-PS C:\Users\kushal\source\repos\hnsqlite-sha256>
+PS C:\Users\kushal\source\repos\hnsqlite-sha256> git am --3way C:\Users\kushal\Downloads\hnsqlite2-dotnet11-rewrite.patch
+Applying: Rewrite HnSqlite for .NET 11
+PS C:\Users\kushal\source\repos\hnsqlite-sha256>                                                                                                                                                                                                                                                                                                                                                                                  
