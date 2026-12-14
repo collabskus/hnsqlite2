@@ -1,7 +1,7 @@
 
 ===============================================================================
 ASP.NET PROJECT EXPORT
-Generated: 12/14/2026 14:41:42
+Generated: 12/14/2026 14:43:26
 Project Path: C:\Users\kushal\source\repos\hnsqlite-sha256
 ===============================================================================
 
@@ -682,8 +682,8 @@ MODIFIED: 04/24/2026 11:06:21
 
 ================================================================================
 FILE: :\Users\kushal\source\repos\hnsqlite-sha256\Directory.Packages.props
-SIZE: 0.3 KB
-MODIFIED: 12/14/2026 14:35:27
+SIZE: 0.23 KB
+MODIFIED: 12/14/2026 14:42:56
 ================================================================================
 
 <Project>
@@ -691,16 +691,15 @@ MODIFIED: 12/14/2026 14:35:27
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="Microsoft.Data.Sqlite" Version="9.0.10" />
-    <PackageVersion Include="System.Net.Http.Json" Version="9.0.10" />
+    <PackageVersion Include="Microsoft.Data.Sqlite" Version="11.0.1" />
   </ItemGroup>
 </Project>
 
 
 ================================================================================
 FILE: :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\HnSqlite.Console.csproj
-SIZE: 0.39 KB
-MODIFIED: 12/14/2026 14:36:03
+SIZE: 0.34 KB
+MODIFIED: 12/14/2026 14:42:31
 ================================================================================
 
 <Project Sdk="Microsoft.NET.Sdk">
@@ -714,7 +713,6 @@ MODIFIED: 12/14/2026 14:36:03
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.Sqlite" />
-    <PackageReference Include="System.Net.Http.Json" />
   </ItemGroup>
 
 </Project>
@@ -913,7 +911,7 @@ public class HnItem
 
 
 ===============================================================================
-EXPORT COMPLETED: 12/14/2026 14:41:50
+EXPORT COMPLETED: 12/14/2026 14:43:36
 Total Files Exported: 7
 Output File: .\docs\llm\dump.txt
 ===============================================================================
