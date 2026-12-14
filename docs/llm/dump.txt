@@ -1,7 +1,7 @@
 
 ===============================================================================
 ASP.NET PROJECT EXPORT
-Generated: 12/14/2026 15:28:45
+Generated: 12/14/2026 15:45:21
 Project Path: C:\Users\kushal\source\repos\hnsqlite-sha256
 ===============================================================================
 
@@ -56,16 +56,42 @@ C:\USERS\KUSHAL\SOURCE\REPOS\HNSQLITE-SHA256
 |   +---bin
 |   |   \---Debug
 |   |       \---net11.0
+|   |           |   appsettings.json
 |   |           |   HnSqlite.Console.deps.json
 |   |           |   HnSqlite.Console.dll
 |   |           |   HnSqlite.Console.exe
 |   |           |   HnSqlite.Console.pdb
 |   |           |   HnSqlite.Console.runtimeconfig.dev.json
 |   |           |   HnSqlite.Console.runtimeconfig.json
+|   |           |   HnSqlite.Core.dll
+|   |           |   HnSqlite.Core.pdb
 |   |           |   Microsoft.Data.Sqlite.dll
+|   |           |   Microsoft.Extensions.Configuration.Binder.dll
+|   |           |   Microsoft.Extensions.Configuration.CommandLine.dll
+|   |           |   Microsoft.Extensions.Configuration.dll
+|   |           |   Microsoft.Extensions.Configuration.EnvironmentVariables.dll
+|   |           |   Microsoft.Extensions.Configuration.FileExtensions.dll
+|   |           |   Microsoft.Extensions.Configuration.Json.dll
+|   |           |   Microsoft.Extensions.Configuration.UserSecrets.dll
+|   |           |   Microsoft.Extensions.DependencyInjection.dll
+|   |           |   Microsoft.Extensions.Diagnostics.dll
+|   |           |   Microsoft.Extensions.FileProviders.Physical.dll
+|   |           |   Microsoft.Extensions.FileSystemGlobbing.dll
+|   |           |   Microsoft.Extensions.Hosting.dll
+|   |           |   Microsoft.Extensions.Hosting.Systemd.dll
+|   |           |   Microsoft.Extensions.Hosting.WindowsServices.dll
+|   |           |   Microsoft.Extensions.Logging.Configuration.dll
+|   |           |   Microsoft.Extensions.Logging.Console.dll
+|   |           |   Microsoft.Extensions.Logging.Debug.dll
+|   |           |   Microsoft.Extensions.Logging.dll
+|   |           |   Microsoft.Extensions.Logging.EventLog.dll
+|   |           |   Microsoft.Extensions.Logging.EventSource.dll
+|   |           |   Microsoft.Extensions.Options.ConfigurationExtensions.dll
 |   |           |   SQLitePCLRaw.batteries_v2.dll
 |   |           |   SQLitePCLRaw.core.dll
 |   |           |   SQLitePCLRaw.provider.e_sqlite3.dll
+|   |           |   System.Diagnostics.EventLog.dll
+|   |           |   System.ServiceProcess.ServiceController.dll
 |   |           |   
 |   |           \---runtimes
 |   |               +---android-arm
@@ -177,6 +203,13 @@ C:\USERS\KUSHAL\SOURCE\REPOS\HNSQLITE-SHA256
 |   |               |   \---native
 |   |               |           libe_sqlite3.dylib
 |   |               |           
+|   |               +---win
+|   |               |   \---lib
+|   |               |       \---net11.0
+|   |               |               System.Diagnostics.EventLog.dll
+|   |               |               System.Diagnostics.EventLog.Messages.dll
+|   |               |               System.ServiceProcess.ServiceController.dll
+|   |               |               
 |   |               +---win-arm
 |   |               |   \---native
 |   |               +---win-arm64
@@ -228,6 +261,13 @@ C:\USERS\KUSHAL\SOURCE\REPOS\HNSQLITE-SHA256
 +---HnSqlite.Core
 |   |   HnSqlite.Core.csproj
 |   |   
+|   +---bin
+|   |   \---Debug
+|   |       \---net11.0
+|   |               HnSqlite.Core.deps.json
+|   |               HnSqlite.Core.dll
+|   |               HnSqlite.Core.pdb
+|   |               
 |   +---Configuration
 |   |       HnSqliteOptions.cs
 |   |       HnSqliteOptionsValidator.cs
@@ -260,6 +300,35 @@ C:\USERS\KUSHAL\SOURCE\REPOS\HNSQLITE-SHA256
 |   |       FileLoggingOptionsValidator.cs
 |   |       FileLogNaming.cs
 |   |       
+|   +---obj
+|   |   |   HnSqlite.Core.csproj.nuget.dgspec.json
+|   |   |   HnSqlite.Core.csproj.nuget.g.props
+|   |   |   HnSqlite.Core.csproj.nuget.g.targets
+|   |   |   project.assets.json
+|   |   |   project.nuget.cache
+|   |   |   
+|   |   \---Debug
+|   |       \---net11.0
+|   |           |   .NETCoreApp,Version=v11.0.AssemblyAttributes.cs
+|   |           |   HnSqlite.06C62F19.Up2Date
+|   |           |   HnSqlite.Core.AssemblyInfo.cs
+|   |           |   HnSqlite.Core.AssemblyInfoInputs.cache
+|   |           |   HnSqlite.Core.assets.cache
+|   |           |   HnSqlite.Core.csproj.AssemblyReference.cache
+|   |           |   HnSqlite.Core.csproj.CoreCompileInputs.cache
+|   |           |   HnSqlite.Core.csproj.FileListAbsolute.txt
+|   |           |   HnSqlite.Core.dll
+|   |           |   HnSqlite.Core.GeneratedMSBuildEditorConfig.editorconfig
+|   |           |   HnSqlite.Core.GlobalUsings.g.cs
+|   |           |   HnSqlite.Core.pdb
+|   |           |   HnSqlite.Core.sourcelink.json
+|   |           |   
+|   |           +---ref
+|   |           |       HnSqlite.Core.dll
+|   |           |       
+|   |           \---refint
+|   |                   HnSqlite.Core.dll
+|   |                   
 |   \---Storage
 |           FailedItem.cs
 |           ItemFailure.cs
@@ -271,6 +340,159 @@ C:\USERS\KUSHAL\SOURCE\REPOS\HNSQLITE-SHA256
     |   HnSqlite.Tests.csproj
     |   xunit.runner.json
     |   
+    +---bin
+    |   \---Debug
+    |       \---net11.0
+    |           |   HnSqlite.Core.dll
+    |           |   HnSqlite.Core.pdb
+    |           |   HnSqlite.Tests.deps.json
+    |           |   HnSqlite.Tests.dll
+    |           |   HnSqlite.Tests.exe
+    |           |   HnSqlite.Tests.pdb
+    |           |   HnSqlite.Tests.runtimeconfig.dev.json
+    |           |   HnSqlite.Tests.runtimeconfig.json
+    |           |   Microsoft.ApplicationInsights.dll
+    |           |   Microsoft.Bcl.AsyncInterfaces.dll
+    |           |   Microsoft.Data.Sqlite.dll
+    |           |   Microsoft.Testing.Extensions.MSBuild.dll
+    |           |   Microsoft.Testing.Extensions.Telemetry.dll
+    |           |   Microsoft.Testing.Extensions.TrxReport.Abstractions.dll
+    |           |   Microsoft.Testing.Platform.dll
+    |           |   SQLitePCLRaw.batteries_v2.dll
+    |           |   SQLitePCLRaw.core.dll
+    |           |   SQLitePCLRaw.provider.e_sqlite3.dll
+    |           |   xunit.abstractions.dll
+    |           |   xunit.runner.json
+    |           |   xunit.v3.assert.dll
+    |           |   xunit.v3.common.dll
+    |           |   xunit.v3.core.dll
+    |           |   xunit.v3.mtp-v2.dll
+    |           |   xunit.v3.runner.common.dll
+    |           |   xunit.v3.runner.inproc.console.dll
+    |           |   xunit.v3.runner.utility.netcore.dll
+    |           |   
+    |           \---runtimes
+    |               +---android-arm
+    |               |   \---native
+    |               |           libe_sqlite3.so
+    |               |           
+    |               +---android-arm64
+    |               |   \---native
+    |               |           libe_sqlite3.so
+    |               |           
+    |               +---android-x64
+    |               |   \---native
+    |               |           libe_sqlite3.so
+    |               |           
+    |               +---android-x86
+    |               |   \---native
+    |               |           libe_sqlite3.so
+    |               |           
+    |               +---browser-wasm
+    |               |   \---nativeassets
+    |               |       \---net9.0
+    |               |               e_sqlite3.a
+    |               |               
+    |               +---ios-arm
+    |               |   \---native
+    |               |           e_sqlite3.a
+    |               |           
+    |               +---ios-arm64
+    |               |   \---native
+    |               |           e_sqlite3.a
+    |               |           
+    |               +---iossimulator-arm64
+    |               |   \---native
+    |               |           e_sqlite3.a
+    |               |           
+    |               +---iossimulator-x64
+    |               |   \---native
+    |               |           e_sqlite3.a
+    |               |           
+    |               +---linux-arm
+    |               |   \---native
+    |               |           libe_sqlite3.so
+    |               |           
+    |               +---linux-arm64
+    |               |   \---native
+    |               |           libe_sqlite3.so
+    |               |           
+    |               +---linux-armel
+    |               |   \---native
+    |               |           libe_sqlite3.so
+    |               |           
+    |               +---linux-mips64
+    |               |   \---native
+    |               |           libe_sqlite3.so
+    |               |           
+    |               +---linux-musl-arm
+    |               |   \---native
+    |               |           libe_sqlite3.so
+    |               |           
+    |               +---linux-musl-arm64
+    |               |   \---native
+    |               |           libe_sqlite3.so
+    |               |           
+    |               +---linux-musl-riscv64
+    |               |   \---native
+    |               |           libe_sqlite3.so
+    |               |           
+    |               +---linux-musl-s390x
+    |               |   \---native
+    |               |           libe_sqlite3.so
+    |               |           
+    |               +---linux-musl-x64
+    |               |   \---native
+    |               |           libe_sqlite3.so
+    |               |           
+    |               +---linux-ppc64le
+    |               |   \---native
+    |               |           libe_sqlite3.so
+    |               |           
+    |               +---linux-riscv64
+    |               |   \---native
+    |               |           libe_sqlite3.so
+    |               |           
+    |               +---linux-s390x
+    |               |   \---native
+    |               |           libe_sqlite3.so
+    |               |           
+    |               +---linux-x64
+    |               |   \---native
+    |               |           libe_sqlite3.so
+    |               |           
+    |               +---linux-x86
+    |               |   \---native
+    |               |           libe_sqlite3.so
+    |               |           
+    |               +---maccatalyst-arm64
+    |               |   \---native
+    |               |           libe_sqlite3.dylib
+    |               |           
+    |               +---maccatalyst-x64
+    |               |   \---native
+    |               |           libe_sqlite3.dylib
+    |               |           
+    |               +---osx-arm64
+    |               |   \---native
+    |               |           libe_sqlite3.dylib
+    |               |           
+    |               +---osx-x64
+    |               |   \---native
+    |               |           libe_sqlite3.dylib
+    |               |           
+    |               +---win-arm64
+    |               |   \---native
+    |               |           e_sqlite3.dll
+    |               |           
+    |               +---win-x64
+    |               |   \---native
+    |               |           e_sqlite3.dll
+    |               |           
+    |               \---win-x86
+    |                   \---native
+    |                           e_sqlite3.dll
+    |                           
     +---Configuration
     |       HnSqliteOptionsValidatorTests.cs
     |       
@@ -301,6 +523,42 @@ C:\USERS\KUSHAL\SOURCE\REPOS\HNSQLITE-SHA256
     |       FileLoggingOptionsValidatorTests.cs
     |       FileLogNamingTests.cs
     |       
+    +---obj
+    |   |   HnSqlite.Tests.csproj.nuget.dgspec.json
+    |   |   HnSqlite.Tests.csproj.nuget.g.props
+    |   |   HnSqlite.Tests.csproj.nuget.g.targets
+    |   |   project.assets.json
+    |   |   project.nuget.cache
+    |   |   
+    |   \---Debug
+    |       \---net11.0
+    |           |   .NETCoreApp,Version=v11.0.AssemblyAttributes.cs
+    |           |   apphost.exe
+    |           |   HnSqlite.003F0CD0.Up2Date
+    |           |   HnSqlite.Tests.AssemblyInfo.cs
+    |           |   HnSqlite.Tests.AssemblyInfoInputs.cache
+    |           |   HnSqlite.Tests.assets.cache
+    |           |   HnSqlite.Tests.csproj.AssemblyReference.cache
+    |           |   HnSqlite.Tests.csproj.CoreCompileInputs.cache
+    |           |   HnSqlite.Tests.csproj.FileListAbsolute.txt
+    |           |   HnSqlite.Tests.dll
+    |           |   HnSqlite.Tests.genautoregisteredextensionsinputcache.cache
+    |           |   HnSqlite.Tests.GeneratedMSBuildEditorConfig.editorconfig
+    |           |   HnSqlite.Tests.genruntimeconfig.cache
+    |           |   HnSqlite.Tests.gentestingplatformentrypointinputcache.cache
+    |           |   HnSqlite.Tests.GlobalUsings.g.cs
+    |           |   HnSqlite.Tests.pdb
+    |           |   HnSqlite.Tests.sourcelink.json
+    |           |   HnSqlite.Tests.xUnit.v3.EntryPoint.cache
+    |           |   SelfRegisteredExtensions.cs
+    |           |   XunitAutoGeneratedEntryPoint.cs
+    |           |   
+    |           +---ref
+    |           |       HnSqlite.Tests.dll
+    |           |       
+    |           \---refint
+    |                   HnSqlite.Tests.dll
+    |                   
     \---Storage
             ItemStoreTests.cs
             SchemaMigrationsTests.cs
@@ -5549,7 +5807,7 @@ MODIFIED: 12/14/2026 15:27:49
 
 
 ===============================================================================
-EXPORT COMPLETED: 12/14/2026 15:29:02
+EXPORT COMPLETED: 12/14/2026 15:45:45
 Total Files Exported: 59
 Output File: .\docs\llm\dump.txt
 ===============================================================================
