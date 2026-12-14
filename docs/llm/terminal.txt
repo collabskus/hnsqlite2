@@ -95,4 +95,170 @@ The following sources were used:
 The given project `HnSqlite.Console` has no updates given the current sources.
 PS C:\Users\kushal\source\repos\hnsqlite-sha256> git am --3way C:\Users\kushal\Downloads\hnsqlite2-dotnet11-rewrite.patch
 Applying: Rewrite HnSqlite for .NET 11
-PS C:\Users\kushal\source\repos\hnsqlite-sha256>                                                                                                                                                                                                                                                                                                                                                                                  
+PS C:\Users\kushal\source\repos\hnsqlite-sha256> Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; Set-Location "C:\Users\kushal\source\repos\hnsqlite-sha256"; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git status; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git remote show origin; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git add .; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git commit --message "add all files"; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; .\export.ps1; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git add .; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git commit --message "add dump"; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git push origin --all; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git status; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; dotnet clean; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; dotnet build; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; dotnet package list; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; dotnet package list --outdated;
+2026-12-14-15-28-45
+2026-12-14-15-28-45
+On branch main
+Your branch is ahead of 'origin/main' by 2 commits.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+2026-12-14-15-28-45
+* remote origin
+  Fetch URL: https://github.com/collabskus/hnsqlite2.git
+  Push  URL: https://github.com/collabskus/hnsqlite2.git
+  HEAD branch: main
+  Remote branch:
+    main tracked
+  Local branch configured for 'git pull':
+    main merges with remote main
+  Local ref configured for 'git push':
+    main pushes to main (fast-forwardable)
+2026-12-14-15-28-45
+2026-12-14-15-28-45
+On branch main
+Your branch is ahead of 'origin/main' by 2 commits.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+2026-12-14-15-28-45
+Starting project export...
+Project Path: .
+Output File: docs/llm/dump.txt
+Generating directory structure...
+Collecting files...
+Found 59 files to export
+Processing (1/59): :\Users\kushal\source\repos\hnsqlite-sha256\.gitattributes
+Processing (2/59): :\Users\kushal\source\repos\hnsqlite-sha256\.github\workflows\build-platform.yml
+Processing (3/59): :\Users\kushal\source\repos\hnsqlite-sha256\.github\workflows\ci.yml
+Processing (4/59): :\Users\kushal\source\repos\hnsqlite-sha256\.github\workflows\release.yml
+Processing (5/59): :\Users\kushal\source\repos\hnsqlite-sha256\.gitignore
+Processing (6/59): :\Users\kushal\source\repos\hnsqlite-sha256\Directory.Build.props
+Processing (7/59): :\Users\kushal\source\repos\hnsqlite-sha256\Directory.Packages.props
+Processing (8/59): :\Users\kushal\source\repos\hnsqlite-sha256\global.json
+Processing (9/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\appsettings.json
+Processing (10/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\HnSqlite.Console.csproj
+Processing (11/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\Program.cs
+Processing (12/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Configuration\HnSqliteOptions.cs
+Processing (13/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Configuration\HnSqliteOptionsValidator.cs
+Processing (14/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\DependencyInjection\FileLoggingBuilderExtensions.cs
+Processing (15/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\DependencyInjection\HnSqliteServiceCollectionExtensions.cs
+Processing (16/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Diagnostics\LogMessages.cs
+Processing (17/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\HackerNews\HackerNewsClient.cs
+Processing (18/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\HackerNews\HackerNewsItem.cs
+Processing (19/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\HackerNews\HackerNewsJsonContext.cs
+Processing (20/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\HackerNews\TransientFailurePolicy.cs
+Processing (21/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\HnSqlite.Core.csproj
+Processing (22/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Ingestion\BatchOutcome.cs
+Processing (23/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Ingestion\IngestionResult.cs
+Processing (24/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Ingestion\IngestionWorker.cs
+Processing (25/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Ingestion\ItemIngestor.cs
+Processing (26/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Logging\FileLogEntry.cs
+Processing (27/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Logging\FileLogFormatter.cs
+Processing (28/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Logging\FileLogger.cs
+Processing (29/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Logging\FileLoggerProvider.cs
+Processing (30/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Logging\FileLoggingOptions.cs
+Processing (31/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Logging\FileLoggingOptionsValidator.cs
+Processing (32/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Logging\FileLogNaming.cs
+Processing (33/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Storage\FailedItem.cs
+Processing (34/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Storage\ItemFailure.cs
+Processing (35/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Storage\ItemStore.cs
+Processing (36/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Storage\SchemaMigration.cs
+Processing (37/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Storage\SchemaMigrations.cs
+Processing (38/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Configuration\HnSqliteOptionsValidatorTests.cs
+Processing (39/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\DependencyInjection\ServiceRegistrationTests.cs
+Processing (40/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\HackerNews\HackerNewsClientTests.cs
+Processing (41/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\HackerNews\HackerNewsJsonContextTests.cs
+Processing (42/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\HackerNews\TransientFailurePolicyTests.cs
+Processing (43/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\HnSqlite.Tests.csproj
+Processing (44/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Infrastructure\Eventually.cs
+Processing (45/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Infrastructure\HackerNewsTestServer.cs
+Processing (46/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Infrastructure\IngestionHarness.cs
+Processing (47/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Infrastructure\LegacyDatabase.cs
+Processing (48/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Infrastructure\SampleItems.cs
+Processing (49/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Infrastructure\TemporaryDirectory.cs
+Processing (50/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Infrastructure\TestSettings.cs
+Processing (51/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Ingestion\IngestionWorkerTests.cs
+Processing (52/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Ingestion\ItemIngestorTests.cs
+Processing (53/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Logging\FileLogFormatterTests.cs
+Processing (54/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Logging\FileLoggerProviderTests.cs
+Processing (55/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Logging\FileLoggingOptionsValidatorTests.cs
+Processing (56/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Logging\FileLogNamingTests.cs
+Processing (57/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Storage\ItemStoreTests.cs
+Processing (58/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Storage\SchemaMigrationsTests.cs
+Processing (59/59): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\xunit.runner.json
+
+Export completed successfully!
+Output file: .\docs\llm\dump.txt
+Total files exported: 59
+Output file size: 0.19 MB
+2026-12-14-15-29-02
+2026-12-14-15-29-02
+[main b25d9b6] add dump
+ 1 file changed, 4984 insertions(+), 387 deletions(-)
+2026-12-14-15-29-02
+Enumerating objects: 119, done.
+Counting objects: 100% (119/119), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (102/102), done.
+Writing objects: 100% (104/104), 152.21 KiB | 1.26 MiB/s, done.
+Total 104 (delta 14), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (14/14), completed with 2 local objects.
+To https://github.com/collabskus/hnsqlite2.git
+   92703d4..b25d9b6  main -> main
+2026-12-14-15-29-05
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+2026-12-14-15-29-05
+
+Build succeeded in 1.8s
+2026-12-14-15-29-08
+Restore succeeded with 1 warning(s) in 4.7s
+    C:\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\HnSqlite.Core.csproj : warning NU1510: PackageReference Microsoft.Extensions.Hosting.Abstractions will not be pruned. This package is automatically available and does not need to be referenced explicitly. Remove the PackageReference item.
+  HnSqlite.Core net11.0 succeeded with 1 warning(s) (6.2s) → HnSqlite.Core\bin\Debug\net11.0\HnSqlite.Core.dll
+    C:\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\HnSqlite.Core.csproj : warning NU1510: PackageReference Microsoft.Extensions.Hosting.Abstractions will not be pruned. This package is automatically available and does not need to be referenced explicitly. Remove the PackageReference item.
+  HnSqlite.Console net11.0 succeeded (2.3s) → HnSqlite.Console\bin\Debug\net11.0\HnSqlite.Console.dll
+  HnSqlite.Tests net11.0 succeeded (3.9s) → HnSqlite.Tests\bin\Debug\net11.0\HnSqlite.Tests.dll
+
+Build succeeded with 2 warning(s) in 15.1s
+2026-12-14-15-29-24
+Restore succeeded with 1 warning(s) in 0.7s
+    C:\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\HnSqlite.Core.csproj : warning NU1510: PackageReference Microsoft.Extensions.Hosting.Abstractions will not be pruned. This package is automatically available and does not need to be referenced explicitly. Remove the PackageReference item.
+
+Build succeeded with 1 warning(s) in 0.8s
+Project 'HnSqlite.Console' has the following package references
+   [net11.0]:
+   Top-level Package                                   Requested   Resolved
+   > Microsoft.Extensions.Hosting                      11.0.1      11.0.1
+   > Microsoft.Extensions.Hosting.Systemd              11.0.1      11.0.1
+   > Microsoft.Extensions.Hosting.WindowsServices      11.0.1      11.0.1
+
+Project 'HnSqlite.Core' has the following package references
+   [net11.0]:
+   Top-level Package                                           Requested   Resolved
+   > Microsoft.Data.Sqlite                                     11.0.1      11.0.1
+   > Microsoft.Extensions.Hosting.Abstractions                 11.0.1      11.0.1
+   > Microsoft.Extensions.Logging                              11.0.1      11.0.1
+   > Microsoft.Extensions.Options.ConfigurationExtensions      11.0.1      11.0.1
+
+Project 'HnSqlite.Tests' has the following package references
+   [net11.0]:
+   Top-level Package      Requested   Resolved
+   > xunit.v3.mtp-v2      4.0.4       4.0.4
+
+2026-12-14-15-29-29
+Restore succeeded with 1 warning(s) in 0.6s
+    C:\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\HnSqlite.Core.csproj : warning NU1510: PackageReference Microsoft.Extensions.Hosting.Abstractions will not be pruned. This package is automatically available and does not need to be referenced explicitly. Remove the PackageReference item.
+
+Build succeeded with 1 warning(s) in 0.7s
+
+The following sources were used:
+   https://api.nuget.org/v3/index.json
+   C:\Program Files (x86)\Microsoft SDKs\NuGetPackages\
+
+The given project `HnSqlite.Console` has no updates given the current sources.
+The given project `HnSqlite.Core` has no updates given the current sources.
+The given project `HnSqlite.Tests` has no updates given the current sources.
+PS C:\Users\kushal\source\repos\hnsqlite-sha256>
