@@ -1,7 +1,7 @@
 
 ===============================================================================
 ASP.NET PROJECT EXPORT
-Generated: 12/14/2026 14:32:25
+Generated: 12/14/2026 14:36:35
 Project Path: C:\Users\kushal\source\repos\hnsqlite-sha256
 ===============================================================================
 
@@ -13,8 +13,11 @@ Volume serial number is A455-497E
 C:\USERS\KUSHAL\SOURCE\REPOS\HNSQLITE-SHA256
 |   .gitattributes
 |   .gitignore
+|   Directory.Build.props
+|   Directory.Build.targets
+|   Directory.Packages.props
 |   Export.ps1
-|   HnSqlite.sln
+|   HnSqlite.slnx
 |   LICENSE.txt
 |   README.md
 |   
@@ -477,23 +480,106 @@ FodyWeavers.xsd
 
 
 ================================================================================
+FILE: :\Users\kushal\source\repos\hnsqlite-sha256\Directory.Build.props
+SIZE: 0.68 KB
+MODIFIED: 04/24/2026 10:57:59
+================================================================================
+
+<Project>
+  <PropertyGroup>
+    <!--
+      Required for `dotnet test` to use Microsoft.Testing.Platform (TUnit) instead of VSTest.
+      Must live in Directory.Build.props, not individual .csproj files: the CollabsKus.Tests
+      project references the Blazor WASM project, which causes MSBuild to enter an outer/
+      multi-targeting build phase. In that phase, .csproj-level properties are not yet
+      evaluated, so dotnet test falls back to the VSTest path and the error fires.
+      Directory.Build.props is imported before everything else and is visible in all phases.
+    -->
+    <TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport>
+  </PropertyGroup>
+</Project>
+
+
+
+================================================================================
+FILE: :\Users\kushal\source\repos\hnsqlite-sha256\Directory.Build.targets
+SIZE: 1.84 KB
+MODIFIED: 04/24/2026 11:06:21
+================================================================================
+
+<Project>
+  <!--
+    Workaround for a bug in microsoft.testing.platform.msbuild 2.1.0 on .NET 10 SDK.
+
+    The package's _MTPBeforeVSTest target (BeforeTargets="VSTest") throws an error for any
+    MTP project on .NET 10+ SDK:
+
+        Condition="'$(IsTestingPlatformApplication)'=='true'
+                   AND '$(TargetFramework)'!=''
+                   AND '$(_SupportsGlobalJsonTestRunner)'=='true'"
+
+    The condition is missing the TestingPlatformDotnetTestSupport check. When that property
+    is true, the VSTest target is correctly overridden to call InvokeTestingPlatform, so
+    VSTest being called is intentional — not an error. But the error fires anyway.
+
+    Directory.Build.targets is imported after all NuGet package targets, so this
+    redefinition wins over the one in the package. We reproduce the original logic exactly
+    but add the missing AND clause to the error condition.
+  -->
+  <Target Name="_MTPBeforeVSTest" BeforeTargets="VSTest">
+    <PropertyGroup>
+      <_SdkMajorVersion>$(NETCoreSdkVersion.Split('.')[0])</_SdkMajorVersion>
+      <_SupportsGlobalJsonTestRunner Condition="'$(NETCoreSdkVersion)' != '' AND '$(_SdkMajorVersion)' >= '10'">true</_SupportsGlobalJsonTestRunner>
+    </PropertyGroup>
+
+    <Error
+      Text="Testing with VSTest target is no longer supported by Microsoft.Testing.Platform on .NET 10 SDK and later. If you use dotnet test, you should opt-in to the new dotnet test experience. For more information, see https://aka.ms/dotnet-test-mtp-error"
+      Condition="'$(IsTestingPlatformApplication)'=='true'
+                 AND '$(TargetFramework)'!=''
+                 AND '$(_SupportsGlobalJsonTestRunner)'=='true'
+                 AND '$(TestingPlatformDotnetTestSupport)'!='true'" />
+
+    <CallTarget Condition="'$(VSTestNoBuild)' != 'true' AND '$(TargetFramework)'!=''" Targets="BuildProject" />
+  </Target>
+</Project>
+
+
+
+================================================================================
+FILE: :\Users\kushal\source\repos\hnsqlite-sha256\Directory.Packages.props
+SIZE: 0.3 KB
+MODIFIED: 12/14/2026 14:35:27
+================================================================================
+
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.Data.Sqlite" Version="9.0.10" />
+    <PackageVersion Include="System.Net.Http.Json" Version="9.0.10" />
+  </ItemGroup>
+</Project>
+
+
+================================================================================
 FILE: :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\HnSqlite.Console.csproj
-SIZE: 0.42 KB
-MODIFIED: 12/14/2026 14:26:07
+SIZE: 0.39 KB
+MODIFIED: 12/14/2026 14:36:03
 ================================================================================
 
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.10" />
-    <PackageReference Include="System.Net.Http.Json" Version="9.0.10" />
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+    <PackageReference Include="System.Net.Http.Json" />
   </ItemGroup>
 
 </Project>
@@ -691,42 +777,8 @@ public class HnItem
 
 
 
-================================================================================
-FILE: :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.sln
-SIZE: 1.13 KB
-MODIFIED: 12/14/2026 14:26:07
-================================================================================
-
-
-Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.14.36518.9 d17.14
-MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HnSqlite.Console", "HnSqlite.Console\HnSqlite.Console.csproj", "{2F759ED2-6424-4762-9E67-B82369316AD0}"
-EndProject
-Global
-	GlobalSection(SolutionConfigurationPlatforms) = preSolution
-		Debug|Any CPU = Debug|Any CPU
-		Release|Any CPU = Release|Any CPU
-	EndGlobalSection
-	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{2F759ED2-6424-4762-9E67-B82369316AD0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{2F759ED2-6424-4762-9E67-B82369316AD0}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{2F759ED2-6424-4762-9E67-B82369316AD0}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{2F759ED2-6424-4762-9E67-B82369316AD0}.Release|Any CPU.Build.0 = Release|Any CPU
-	EndGlobalSection
-	GlobalSection(SolutionProperties) = preSolution
-		HideSolutionNode = FALSE
-	EndGlobalSection
-	GlobalSection(ExtensibilityGlobals) = postSolution
-		SolutionGuid = {2CD27998-330C-4417-848A-EAC5CE737BA3}
-	EndGlobalSection
-EndGlobal
-
-
-
 ===============================================================================
-EXPORT COMPLETED: 12/14/2026 14:32:26
-Total Files Exported: 5
+EXPORT COMPLETED: 12/14/2026 14:36:36
+Total Files Exported: 7
 Output File: .\docs\llm\dump.txt
 ===============================================================================
