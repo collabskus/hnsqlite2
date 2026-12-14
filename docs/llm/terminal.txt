@@ -1,5 +1,3 @@
-Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; Set-Location "C:\Users\kushal\source\repos\hnsqlite-sha256"; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git status; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git remote show origin; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git add .; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git commit --message "add all files"; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; .\export.ps1; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git add .; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git commit --message "add dump"; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git push origin --all; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git status; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; dotnet clean; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; dotnet build; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; cd C:\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\; dotnet run
-
 PowerShell 7.7.1
 PS C:\Users\kushal> Get-Date -Format "yyyy-MM-dd-HH-mm-ss"
 2026-12-14-14-16-44
@@ -499,3 +497,221 @@ Your branch is up to date with 'origin/main'.
 nothing to commit, working tree clean
 2026-12-14-14-36-38
 PS C:\Users\kushal\source\repos\hnsqlite-sha256> Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; Set-Location "C:\Users\kushal\source\repos\hnsqlite-sha256"; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git status; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git remote show origin; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git add .; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git commit --message "add all files"; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; .\export.ps1; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git add .; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git commit --message "add dump"; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git push origin --all; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git status; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; dotnet clean; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; dotnet build; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; cd C:\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\; dotnet run
+2026-12-14-14-38-21
+2026-12-14-14-38-21
+On branch main
+Your branch is ahead of 'origin/main' by 2 commits.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+2026-12-14-14-38-21
+* remote origin
+  Fetch URL: https://github.com/collabskus/hnsqlite2.git
+  Push  URL: https://github.com/collabskus/hnsqlite2.git
+  HEAD branch: main
+  Remote branch:
+    main tracked
+  Local branch configured for 'git pull':
+    main merges with remote main
+  Local ref configured for 'git push':
+    main pushes to main (fast-forwardable)
+2026-12-14-14-38-22
+2026-12-14-14-38-22
+On branch main
+Your branch is ahead of 'origin/main' by 2 commits.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+2026-12-14-14-38-22
+Starting project export...
+Project Path: .
+Output File: docs/llm/dump.txt
+Generating directory structure...
+Collecting files...
+Found 7 files to export
+Processing (1/7): :\Users\kushal\source\repos\hnsqlite-sha256\.gitattributes
+Processing (2/7): :\Users\kushal\source\repos\hnsqlite-sha256\.gitignore
+Processing (3/7): :\Users\kushal\source\repos\hnsqlite-sha256\Directory.Build.props
+Processing (4/7): :\Users\kushal\source\repos\hnsqlite-sha256\Directory.Build.targets
+Processing (5/7): :\Users\kushal\source\repos\hnsqlite-sha256\Directory.Packages.props
+Processing (6/7): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\HnSqlite.Console.csproj
+Processing (7/7): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\Program.cs
+
+Export completed successfully!
+Output file: .\docs\llm\dump.txt
+Total files exported: 7
+Output file size: 0.02 MB
+2026-12-14-14-38-23
+warning: in the working copy of 'docs/llm/dump.txt', LF will be replaced by CRLF the next time Git touches it
+2026-12-14-14-38-23
+[main 19e894a] add dump
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+2026-12-14-14-38-23
+Enumerating objects: 20, done.
+Counting objects: 100% (20/20), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (12/12), done.
+Writing objects: 100% (15/15), 2.36 KiB | 483.00 KiB/s, done.
+Total 15 (delta 6), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (6/6), completed with 3 local objects.
+To https://github.com/collabskus/hnsqlite2.git
+   22ec827..19e894a  main -> main
+2026-12-14-14-38-25
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+2026-12-14-14-38-25
+
+Build succeeded in 0.9s
+2026-12-14-14-38-27
+Restore succeeded with 2 warning(s) in 4.1s
+    C:\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\HnSqlite.Console.csproj : warning NU1510: PackageReference System.Net.Http.Json will not be pruned. This package is automatically available and does not need to be referenced explicitly. Remove the PackageReference item.
+    C:\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\HnSqlite.Console.csproj : warning NU1903: Package 'SQLitePCLRaw.lib.e_sqlite3' 2.1.10 has a known high severity vulnerability, https://github.com/advisories/GHSA-2m69-gcr7-jv3q
+  HnSqlite.Console net11.0 succeeded with 2 warning(s) (3.8s) → HnSqlite.Console\bin\Debug\net11.0\HnSqlite.Console.dll
+    C:\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\HnSqlite.Console.csproj : warning NU1510: PackageReference System.Net.Http.Json will not be pruned. This package is automatically available and does not need to be referenced explicitly. Remove the PackageReference item.
+    C:\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\HnSqlite.Console.csproj : warning NU1903: Package 'SQLitePCLRaw.lib.e_sqlite3' 2.1.10 has a known high severity vulnerability, https://github.com/advisories/GHSA-2m69-gcr7-jv3q
+
+Build succeeded with 4 warning(s) in 8.3s
+2026-12-14-14-38-36
+Restore succeeded with 2 warning(s) in 0.1s
+    C:\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\HnSqlite.Console.csproj : warning NU1510: PackageReference System.Net.Http.Json will not be pruned. This package is automatically available and does not need to be referenced explicitly. Remove the PackageReference item.
+    C:\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\HnSqlite.Console.csproj : warning NU1903: Package 'SQLitePCLRaw.lib.e_sqlite3' 2.1.10 has a known high severity vulnerability, https://github.com/advisories/GHSA-2m69-gcr7-jv3q
+  HnSqlite.Console net11.0 succeeded with 2 warning(s) (0.2s)
+    C:\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\HnSqlite.Console.csproj : warning NU1510: PackageReference System.Net.Http.Json will not be pruned. This package is automatically available and does not need to be referenced explicitly. Remove the PackageReference item.
+    C:\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\HnSqlite.Console.csproj : warning NU1903: Package 'SQLitePCLRaw.lib.e_sqlite3' 2.1.10 has a known high severity vulnerability, https://github.com/advisories/GHSA-2m69-gcr7-jv3q
+Database initialized. Last known item ID: 45584460
+Monitoring Hacker News for new items. Press Ctrl+C to exit.
+New items found. Fetching from 45584461 to 50895700.
+Upserted item 45584461 (comment)
+Upserted item 45584462 (story)
+Upserted item 45584463 (comment)
+Upserted item 45584464 (story)
+Upserted item 45584465 (comment)
+Upserted item 45584466 (comment)
+Upserted item 45584467 (comment)
+Upserted item 45584468 (comment)
+Upserted item 45584469 (comment)
+Upserted item 45584470 (comment)
+Upserted item 45584471 (comment)
+Upserted item 45584473 (story)
+Upserted item 45584474 (comment)
+Upserted item 45584475 (comment)
+Upserted item 45584476 (comment)
+Upserted item 45584477 (comment)
+Upserted item 45584478 (comment)
+Upserted item 45584479 (comment)
+Upserted item 45584480 (comment)
+Upserted item 45584481 (comment)
+Upserted item 45584482 (comment)
+Upserted item 45584483 (comment)
+Upserted item 45584484 (comment)
+Upserted item 45584485 (story)
+Upserted item 45584486 (comment)
+Upserted item 45584487 (comment)
+Upserted item 45584488 (comment)
+Upserted item 45584489 (comment)
+Upserted item 45584490 (comment)
+Upserted item 45584493 (comment)
+Upserted item 45584494 (comment)
+Upserted item 45584495 (comment)
+Upserted item 45584496 (comment)
+Upserted item 45584498 (story)
+Upserted item 45584500 (story)
+Upserted item 45584501 (story)
+Upserted item 45584502 (comment)
+Upserted item 45584503 (comment)
+Upserted item 45584504 (comment)
+Upserted item 45584505 (comment)
+Upserted item 45584506 (comment)
+Upserted item 45584507 (comment)
+Upserted item 45584508 (comment)
+Upserted item 45584509 (comment)
+Upserted item 45584510 (comment)
+Upserted item 45584511 (comment)
+Upserted item 45584512 (comment)
+Upserted item 45584513 (comment)
+Upserted item 45584514 (comment)
+Upserted item 45584515 (comment)
+Upserted item 45584516 (comment)
+Upserted item 45584517 (comment)
+Upserted item 45584518 (comment)
+Upserted item 45584519 (comment)
+Upserted item 45584520 (comment)
+Upserted item 45584521 (comment)
+Upserted item 45584522 (comment)
+Upserted item 45584523 (comment)
+Upserted item 45584524 (comment)
+Upserted item 45584525 (comment)
+Upserted item 45584526 (comment)
+Upserted item 45584527 (comment)
+Upserted item 45584528 (comment)
+Upserted item 45584529 (comment)
+Upserted item 45584530 (comment)
+Upserted item 45584531 (comment)
+Upserted item 45584532 (comment)
+Upserted item 45584533 (comment)
+Upserted item 45584534 (story)
+Upserted item 45584535 (comment)
+Upserted item 45584536 (comment)
+Upserted item 45584537 (comment)
+Upserted item 45584538 (comment)
+Upserted item 45584539 (comment)
+Upserted item 45584540 (comment)
+Upserted item 45584541 (story)
+Upserted item 45584542 (comment)
+Upserted item 45584543 (comment)
+Upserted item 45584544 (comment)
+Upserted item 45584545 (comment)
+Upserted item 45584546 (comment)
+Upserted item 45584547 (comment)
+Upserted item 45584548 (comment)
+Upserted item 45584549 (comment)
+Upserted item 45584550 (story)
+Upserted item 45584551 (comment)
+Upserted item 45584552 (comment)
+Upserted item 45584553 (comment)
+Upserted item 45584554 (story)
+Upserted item 45584555 (comment)
+Upserted item 45584556 (comment)
+Upserted item 45584557 (comment)
+Upserted item 45584558 (comment)
+Upserted item 45584559 (comment)
+Upserted item 45584560 (comment)
+Upserted item 45584561 (comment)
+Upserted item 45584562 (comment)
+Upserted item 45584563 (comment)
+Upserted item 45584564 (comment)
+Upserted item 45584565 (comment)
+Upserted item 45584566 (comment)
+Upserted item 45584567 (comment)
+Upserted item 45584568 (comment)
+Upserted item 45584569 (comment)
+Upserted item 45584570 (comment)
+Upserted item 45584571 (comment)
+Upserted item 45584572 (comment)
+Upserted item 45584573 (comment)
+Upserted item 45584574 (comment)
+Upserted item 45584575 (comment)
+Upserted item 45584576 (comment)
+Upserted item 45584577 (story)
+Upserted item 45584578 (comment)
+Upserted item 45584579 (comment)
+Upserted item 45584580 (comment)
+Upserted item 45584581 (comment)
+Upserted item 45584582 (comment)
+Upserted item 45584583 (comment)
+Upserted item 45584584 (comment)
+Upserted item 45584585 (comment)
+Upserted item 45584586 (comment)
+Upserted item 45584587 (comment)
+Upserted item 45584588 (comment)
+Upserted item 45584589 (comment)
+Upserted item 45584590 (comment)
+Upserted item 45584591 (comment)
+Upserted item 45584592 (comment)
+Upserted item 45584593 (comment)
+Upserted item 45584594 (comment)
+Upserted item 45584595 (comment)
+Upserted item 45584596 (comment)
+PS C:\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console> Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; Set-Location "C:\Users\kushal\source\repos\hnsqlite-sha256"; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git status; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git remote show origin; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git add .; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git commit --message "add all files"; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; .\export.ps1; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git add .; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git commit --message "add dump"; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git push origin --all; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git status; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; dotnet clean; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; dotnet build; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; cd C:\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\; dotnet run
