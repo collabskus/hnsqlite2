@@ -134,4 +134,124 @@ Project `HnSqlite.Console` has the following updates to its packages
    > Microsoft.Data.Sqlite      9.0.10      9.0.10     11.0.1
    > System.Net.Http.Json       9.0.10      9.0.10     11.0.1
 
-PS C:\Users\kushal\source\repos\hnsqlite-sha256>
+PS C:\Users\kushal\source\repos\hnsqlite-sha256> Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; Set-Location "C:\Users\kushal\source\repos\hnsqlite-sha256"; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git status; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git remote show origin; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git add .; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git commit --message "add all files"; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; .\export.ps1; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git add .; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git commit --message "add dump"; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git push origin --all; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git status; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; dotnet clean; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; dotnet build; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; dotnet package; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; dotnet package list; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; dotnet package list --outdated;
+2026-12-14-14-43-26
+2026-12-14-14-43-26
+On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+2026-12-14-14-43-26
+* remote origin
+  Fetch URL: https://github.com/collabskus/hnsqlite2.git
+  Push  URL: https://github.com/collabskus/hnsqlite2.git
+  HEAD branch: main
+  Remote branch:
+    main tracked
+  Local branch configured for 'git pull':
+    main merges with remote main
+  Local ref configured for 'git push':
+    main pushes to main (fast-forwardable)
+2026-12-14-14-43-26
+2026-12-14-14-43-26
+On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+2026-12-14-14-43-26
+Starting project export...
+Project Path: .
+Output File: docs/llm/dump.txt
+Generating directory structure...
+Collecting files...
+Found 7 files to export
+Processing (1/7): :\Users\kushal\source\repos\hnsqlite-sha256\.gitattributes
+Processing (2/7): :\Users\kushal\source\repos\hnsqlite-sha256\.gitignore
+Processing (3/7): :\Users\kushal\source\repos\hnsqlite-sha256\Directory.Build.props
+Processing (4/7): :\Users\kushal\source\repos\hnsqlite-sha256\Directory.Build.targets
+Processing (5/7): :\Users\kushal\source\repos\hnsqlite-sha256\Directory.Packages.props
+Processing (6/7): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\HnSqlite.Console.csproj
+Processing (7/7): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\Program.cs
+
+Export completed successfully!
+Output file: .\docs\llm\dump.txt
+Total files exported: 7
+Output file size: 0.03 MB
+2026-12-14-14-43-36
+warning: in the working copy of 'docs/llm/dump.txt', LF will be replaced by CRLF the next time Git touches it
+2026-12-14-14-43-36
+[main b9fb304] add dump
+ 1 file changed, 7 insertions(+), 9 deletions(-)
+2026-12-14-14-43-36
+Enumerating objects: 21, done.
+Counting objects: 100% (21/21), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (11/11), done.
+Writing objects: 100% (13/13), 5.08 KiB | 1.27 MiB/s, done.
+Total 13 (delta 7), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (7/7), completed with 6 local objects.
+To https://github.com/collabskus/hnsqlite2.git
+   ace30fa..b9fb304  main -> main
+2026-12-14-14-43-39
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+2026-12-14-14-43-39
+
+Build succeeded in 0.2s
+2026-12-14-14-43-40
+Restore complete (0.8s)
+  HnSqlite.Console net11.0 succeeded (1.0s) → HnSqlite.Console\bin\Debug\net11.0\HnSqlite.Console.dll
+
+Build succeeded in 2.1s
+2026-12-14-14-43-42
+Required command was not provided.
+Description:
+
+Usage:
+  dotnet package [command] [options]
+
+Options:
+  -?, -h, --help  Show command line help.
+
+Commands:
+  search <SearchTerm>                                                                                     Searches one or more package sources for packages that match a search term. If no sources are
+                                                                                                          specified, all sources defined in the NuGet.Config are used.
+  add                                                                                                     Add a NuGet package reference to the project.
+  <AWSSDK.Core|Azure.Core|Azure.Identity|coverlet.collector|Microsoft.Bcl.AsyncInterfaces|Microsoft.Enti
+  tyFrameworkCore|Microsoft.Extensions.DependencyInjection|Microsoft.Extensions.Diagnostics.Abstractions
+  |Microsoft.Extensions.Http|Microsoft.Extensions.Logging|Microsoft.Identity.Client|Microsoft.IdentityMo
+  del.Abstractions|Microsoft.Win32.SystemEvents|microsoft.win32.systemevents|mstest.testadapter|mstest.t
+  estframework|Newtonsoft.Json|newtonsoft.json|Serilog|System.Diagnostics.EventLog|System.Drawing.Common
+  |system.drawing.common|System.Memory.Data|system.reflection.emit|system.reflection.metadata|system.sec
+  urity.accesscontrol|System.Security.Cryptography.Pkcs|system.security.permissions|System.Text.Json|Sys
+  tem.Windows.Extensions|system.windows.extensions>
+  list                                                                                                    List all package references of the project or solution.
+  remove <PACKAGE_NAME>                                                                                   Remove a NuGet package reference from the project.
+  stage                                                                                                   Manages packages in a staging environment.
+  update <packages>                                                                                       Update referenced packages in a project or solution.
+  download <packages>                                                                                     Downloads a NuGet package to a local folder without requiring a project file.
+
+2026-12-14-14-43-43
+Restore complete (0.2s)
+
+Build succeeded in 0.2s
+Project 'HnSqlite.Console' has the following package references
+   [net11.0]:
+   Top-level Package            Requested   Resolved
+   > Microsoft.Data.Sqlite      11.0.1      11.0.1
+
+2026-12-14-14-43-45
+Restore complete (0.2s)
+
+Build succeeded in 0.2s
+
+The following sources were used:
+   https://api.nuget.org/v3/index.json
+   C:\Program Files (x86)\Microsoft SDKs\NuGetPackages\
+
+The given project `HnSqlite.Console` has no updates given the current sources.
+PS C:\Users\kushal\source\repos\hnsqlite-sha256>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
