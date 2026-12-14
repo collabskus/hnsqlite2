@@ -1,7 +1,7 @@
 
 ===============================================================================
 ASP.NET PROJECT EXPORT
-Generated: 12/14/2026 14:44:49
+Generated: 12/14/2026 14:51:29
 Project Path: C:\Users\kushal\source\repos\hnsqlite-sha256
 ===============================================================================
 
@@ -23,9 +23,12 @@ C:\USERS\KUSHAL\SOURCE\REPOS\HNSQLITE-SHA256
 |   
 +---docs
 |   \---llm
-|           dump.txt
-|           terminal.txt
-|           
+|       |   dump.txt
+|       |   terminal.txt
+|       |   
+|       \---claude
+|               1.md
+|               
 \---HnSqlite.Console
     |   hackernews.sqlite
     |   hackernews.sqlite-journal
@@ -949,7 +952,7 @@ public class HnItem
 
 
 ===============================================================================
-EXPORT COMPLETED: 12/14/2026 14:45:03
+EXPORT COMPLETED: 12/14/2026 14:51:42
 Total Files Exported: 7
 Output File: .\docs\llm\dump.txt
 ===============================================================================
