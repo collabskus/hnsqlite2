@@ -1,0 +1,109 @@
+name: Build platform
+
+on:
+  workflow_call:
+    inputs:
+      platform:
+        type: string
+        required: true
+      runner:
+        type: string
+        required: true
+      runtimes:
+        type: string
+        required: true
+      version:
+        type: string
+        required: true
+      tag:
+        type: string
+        required: true
+
+permissions:
+  contents: write
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+
+jobs:
+  test:
+    name: Test on ${{ inputs.platform }}
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 30
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore HnSqlite.slnx
+
+      - name: Build
+        run: dotnet build HnSqlite.slnx --configuration Release --no-restore -p:Version=${{ inputs.version }}
+
+      - name: Test
+        run: dotnet test --solution HnSqlite.slnx --configuration Release --no-build
+
+  publish:
+    name: Publish ${{ matrix.runtime }}
+    needs: test
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        runtime: ${{ fromJSON(inputs.runtimes) }}
+    env:
+      ARCHIVE_BASE: hnsqlite-${{ inputs.version }}-${{ matrix.runtime }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Publish
+        shell: bash
+        run: >
+          dotnet publish HnSqlite.Console/HnSqlite.Console.csproj
+          --configuration Release
+          --runtime ${{ matrix.runtime }}
+          --self-contained true
+          --output "artifacts/publish/${{ matrix.runtime }}"
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:DebugType=embedded
+          -p:Version=${{ inputs.version }}
+
+      - name: Package zip
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: Compress-Archive -Path "artifacts/publish/${{ matrix.runtime }}/*" -DestinationPath "artifacts/${env:ARCHIVE_BASE}.zip"
+
+      - name: Package tarball
+        if: runner.os != 'Windows'
+        shell: bash
+        run: tar -czf "artifacts/${ARCHIVE_BASE}.tar.gz" -C "artifacts/publish/${{ matrix.runtime }}" .
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.ARCHIVE_BASE }}
+          path: artifacts/${{ env.ARCHIVE_BASE }}.*
+          if-no-files-found: error
+
+      - name: Attach to release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.tag }}
+        run: gh release upload "$TAG" artifacts/"${ARCHIVE_BASE}".* --clobber

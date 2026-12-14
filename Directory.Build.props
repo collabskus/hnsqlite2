@@ -1,13 +1,18 @@
 <Project>
   <PropertyGroup>
-    <!--
-      Required for `dotnet test` to use Microsoft.Testing.Platform (TUnit) instead of VSTest.
-      Must live in Directory.Build.props, not individual .csproj files: the CollabsKus.Tests
-      project references the Blazor WASM project, which causes MSBuild to enter an outer/
-      multi-targeting build phase. In that phase, .csproj-level properties are not yet
-      evaluated, so dotnet test falls back to the VSTest path and the error fires.
-      Directory.Build.props is imported before everything else and is visible in all phases.
-    -->
-    <TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport>
+    <TargetFramework>net11.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <VersionPrefix>2.0.0</VersionPrefix>
+    <Authors>collabskus</Authors>
+    <Company>collabskus</Company>
+    <Product>HnSqlite</Product>
+    <RepositoryUrl>https://github.com/collabskus/hnsqlite2</RepositoryUrl>
+    <Deterministic>true</Deterministic>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true'">
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
   </PropertyGroup>
 </Project>

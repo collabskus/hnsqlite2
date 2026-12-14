@@ -1,0 +1,89 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Create release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      tag: ${{ steps.version.outputs.tag }}
+    steps:
+      - name: Compute version
+        id: version
+        shell: bash
+        run: |
+          version="2.0.${{ github.run_number }}"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+          echo "tag=v${version}" >> "$GITHUB_OUTPUT"
+
+      - name: Create full release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ steps.version.outputs.tag }}
+          VERSION: ${{ steps.version.outputs.version }}
+          TARGET: ${{ github.sha }}
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "Release $TAG already exists"
+          else
+            gh release create "$TAG" \
+              --target "$TARGET" \
+              --title "HnSqlite $VERSION" \
+              --generate-notes \
+              --latest
+          fi
+
+  windows:
+    name: Windows
+    needs: prepare
+    permissions:
+      contents: write
+    uses: ./.github/workflows/build-platform.yml
+    with:
+      platform: windows
+      runner: windows-latest
+      runtimes: '["win-x64","win-arm64"]'
+      version: ${{ needs.prepare.outputs.version }}
+      tag: ${{ needs.prepare.outputs.tag }}
+
+  linux:
+    name: Linux
+    needs: prepare
+    permissions:
+      contents: write
+    uses: ./.github/workflows/build-platform.yml
+    with:
+      platform: linux
+      runner: ubuntu-latest
+      runtimes: '["linux-x64","linux-arm64","linux-musl-x64"]'
+      version: ${{ needs.prepare.outputs.version }}
+      tag: ${{ needs.prepare.outputs.tag }}
+
+  macos:
+    name: macOS
+    needs: prepare
+    permissions:
+      contents: write
+    uses: ./.github/workflows/build-platform.yml
+    with:
+      platform: macos
+      runner: macos-latest
+      runtimes: '["osx-arm64","osx-x64"]'
+      version: ${{ needs.prepare.outputs.version }}
+      tag: ${{ needs.prepare.outputs.tag }}
