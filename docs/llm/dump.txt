@@ -1,7 +1,7 @@
 
 ===============================================================================
 ASP.NET PROJECT EXPORT
-Generated: 12/15/2026 09:43:37
+Generated: 12/15/2026 10:25:46
 Project Path: C:\Users\kushal\source\repos\hnsqlite-sha256
 ===============================================================================
 
@@ -22,10 +22,14 @@ C:\USERS\KUSHAL\SOURCE\REPOS\HNSQLITE-SHA256
 |   README.md
 |   
 +---.github
+|   |   dependabot.yml
+|   |   
 |   \---workflows
 |           build-platform.yml
 |           ci.yml
+|           dependabot-auto-merge.yml
 |           release.yml
+|           security.yml
 |           
 +---docs
 |   |   architecture.md
@@ -48,10 +52,10 @@ C:\USERS\KUSHAL\SOURCE\REPOS\HNSQLITE-SHA256
 |               2.md
 |               
 +---HnSqlite.Console
+|   |   ApplicationInfo.cs
 |   |   appsettings.json
-|   |   hackernews.sqlite
-|   |   hackernews.sqlite-journal
 |   |   HnSqlite.Console.csproj
+|   |   PathReport.cs
 |   |   Program.cs
 |   |   
 |   +---bin
@@ -271,6 +275,7 @@ C:\USERS\KUSHAL\SOURCE\REPOS\HNSQLITE-SHA256
 |   |               
 |   +---Configuration
 |   |       HnSqliteOptions.cs
+|   |       HnSqliteOptionsPathResolver.cs
 |   |       HnSqliteOptionsValidator.cs
 |   |       
 |   +---DependencyInjection
@@ -279,6 +284,7 @@ C:\USERS\KUSHAL\SOURCE\REPOS\HNSQLITE-SHA256
 |   |       
 |   +---Diagnostics
 |   |       LogMessages.cs
+|   |       StartupReporter.cs
 |   |       
 |   +---HackerNews
 |   |       HackerNewsClient.cs
@@ -298,6 +304,7 @@ C:\USERS\KUSHAL\SOURCE\REPOS\HNSQLITE-SHA256
 |   |       FileLogger.cs
 |   |       FileLoggerProvider.cs
 |   |       FileLoggingOptions.cs
+|   |       FileLoggingOptionsPathResolver.cs
 |   |       FileLoggingOptionsValidator.cs
 |   |       FileLogNaming.cs
 |   |       
@@ -330,6 +337,12 @@ C:\USERS\KUSHAL\SOURCE\REPOS\HNSQLITE-SHA256
 |   |           \---refint
 |   |                   HnSqlite.Core.dll
 |   |                   
+|   +---Paths
+|   |       HnSqlitePaths.cs
+|   |       HostFolders.cs
+|   |       PathLocation.cs
+|   |       ResolvedPath.cs
+|   |       
 |   \---Storage
 |           FailedItem.cs
 |           ItemFailure.cs
@@ -337,232 +350,244 @@ C:\USERS\KUSHAL\SOURCE\REPOS\HNSQLITE-SHA256
 |           SchemaMigration.cs
 |           SchemaMigrations.cs
 |           
-\---HnSqlite.Tests
-    |   HnSqlite.Tests.csproj
-    |   xunit.runner.json
-    |   
-    +---bin
-    |   \---Debug
-    |       \---net11.0
-    |           |   HnSqlite.Core.dll
-    |           |   HnSqlite.Core.pdb
-    |           |   HnSqlite.Tests.deps.json
-    |           |   HnSqlite.Tests.dll
-    |           |   HnSqlite.Tests.exe
-    |           |   HnSqlite.Tests.pdb
-    |           |   HnSqlite.Tests.runtimeconfig.dev.json
-    |           |   HnSqlite.Tests.runtimeconfig.json
-    |           |   Microsoft.ApplicationInsights.dll
-    |           |   Microsoft.Bcl.AsyncInterfaces.dll
-    |           |   Microsoft.Data.Sqlite.dll
-    |           |   Microsoft.Testing.Extensions.MSBuild.dll
-    |           |   Microsoft.Testing.Extensions.Telemetry.dll
-    |           |   Microsoft.Testing.Extensions.TrxReport.Abstractions.dll
-    |           |   Microsoft.Testing.Platform.dll
-    |           |   SQLitePCLRaw.batteries_v2.dll
-    |           |   SQLitePCLRaw.core.dll
-    |           |   SQLitePCLRaw.provider.e_sqlite3.dll
-    |           |   xunit.abstractions.dll
-    |           |   xunit.runner.json
-    |           |   xunit.v3.assert.dll
-    |           |   xunit.v3.common.dll
-    |           |   xunit.v3.core.dll
-    |           |   xunit.v3.mtp-v2.dll
-    |           |   xunit.v3.runner.common.dll
-    |           |   xunit.v3.runner.inproc.console.dll
-    |           |   xunit.v3.runner.utility.netcore.dll
-    |           |   
-    |           \---runtimes
-    |               +---android-arm
-    |               |   \---native
-    |               |           libe_sqlite3.so
-    |               |           
-    |               +---android-arm64
-    |               |   \---native
-    |               |           libe_sqlite3.so
-    |               |           
-    |               +---android-x64
-    |               |   \---native
-    |               |           libe_sqlite3.so
-    |               |           
-    |               +---android-x86
-    |               |   \---native
-    |               |           libe_sqlite3.so
-    |               |           
-    |               +---browser-wasm
-    |               |   \---nativeassets
-    |               |       \---net9.0
-    |               |               e_sqlite3.a
-    |               |               
-    |               +---ios-arm
-    |               |   \---native
-    |               |           e_sqlite3.a
-    |               |           
-    |               +---ios-arm64
-    |               |   \---native
-    |               |           e_sqlite3.a
-    |               |           
-    |               +---iossimulator-arm64
-    |               |   \---native
-    |               |           e_sqlite3.a
-    |               |           
-    |               +---iossimulator-x64
-    |               |   \---native
-    |               |           e_sqlite3.a
-    |               |           
-    |               +---linux-arm
-    |               |   \---native
-    |               |           libe_sqlite3.so
-    |               |           
-    |               +---linux-arm64
-    |               |   \---native
-    |               |           libe_sqlite3.so
-    |               |           
-    |               +---linux-armel
-    |               |   \---native
-    |               |           libe_sqlite3.so
-    |               |           
-    |               +---linux-mips64
-    |               |   \---native
-    |               |           libe_sqlite3.so
-    |               |           
-    |               +---linux-musl-arm
-    |               |   \---native
-    |               |           libe_sqlite3.so
-    |               |           
-    |               +---linux-musl-arm64
-    |               |   \---native
-    |               |           libe_sqlite3.so
-    |               |           
-    |               +---linux-musl-riscv64
-    |               |   \---native
-    |               |           libe_sqlite3.so
-    |               |           
-    |               +---linux-musl-s390x
-    |               |   \---native
-    |               |           libe_sqlite3.so
-    |               |           
-    |               +---linux-musl-x64
-    |               |   \---native
-    |               |           libe_sqlite3.so
-    |               |           
-    |               +---linux-ppc64le
-    |               |   \---native
-    |               |           libe_sqlite3.so
-    |               |           
-    |               +---linux-riscv64
-    |               |   \---native
-    |               |           libe_sqlite3.so
-    |               |           
-    |               +---linux-s390x
-    |               |   \---native
-    |               |           libe_sqlite3.so
-    |               |           
-    |               +---linux-x64
-    |               |   \---native
-    |               |           libe_sqlite3.so
-    |               |           
-    |               +---linux-x86
-    |               |   \---native
-    |               |           libe_sqlite3.so
-    |               |           
-    |               +---maccatalyst-arm64
-    |               |   \---native
-    |               |           libe_sqlite3.dylib
-    |               |           
-    |               +---maccatalyst-x64
-    |               |   \---native
-    |               |           libe_sqlite3.dylib
-    |               |           
-    |               +---osx-arm64
-    |               |   \---native
-    |               |           libe_sqlite3.dylib
-    |               |           
-    |               +---osx-x64
-    |               |   \---native
-    |               |           libe_sqlite3.dylib
-    |               |           
-    |               +---win-arm64
-    |               |   \---native
-    |               |           e_sqlite3.dll
-    |               |           
-    |               +---win-x64
-    |               |   \---native
-    |               |           e_sqlite3.dll
-    |               |           
-    |               \---win-x86
-    |                   \---native
-    |                           e_sqlite3.dll
-    |                           
-    +---Configuration
-    |       HnSqliteOptionsValidatorTests.cs
-    |       
-    +---DependencyInjection
-    |       ServiceRegistrationTests.cs
-    |       
-    +---HackerNews
-    |       HackerNewsClientTests.cs
-    |       HackerNewsJsonContextTests.cs
-    |       TransientFailurePolicyTests.cs
-    |       
-    +---Infrastructure
-    |       Eventually.cs
-    |       HackerNewsTestServer.cs
-    |       IngestionHarness.cs
-    |       LegacyDatabase.cs
-    |       SampleItems.cs
-    |       TemporaryDirectory.cs
-    |       TestSettings.cs
-    |       
-    +---Ingestion
-    |       IngestionWorkerTests.cs
-    |       ItemIngestorTests.cs
-    |       
-    +---Logging
-    |       FileLogFormatterTests.cs
-    |       FileLoggerProviderTests.cs
-    |       FileLoggingOptionsValidatorTests.cs
-    |       FileLogNamingTests.cs
-    |       
-    +---obj
-    |   |   HnSqlite.Tests.csproj.nuget.dgspec.json
-    |   |   HnSqlite.Tests.csproj.nuget.g.props
-    |   |   HnSqlite.Tests.csproj.nuget.g.targets
-    |   |   project.assets.json
-    |   |   project.nuget.cache
-    |   |   
-    |   \---Debug
-    |       \---net11.0
-    |           |   .NETCoreApp,Version=v11.0.AssemblyAttributes.cs
-    |           |   apphost.exe
-    |           |   HnSqlite.003F0CD0.Up2Date
-    |           |   HnSqlite.Tests.AssemblyInfo.cs
-    |           |   HnSqlite.Tests.AssemblyInfoInputs.cache
-    |           |   HnSqlite.Tests.assets.cache
-    |           |   HnSqlite.Tests.csproj.AssemblyReference.cache
-    |           |   HnSqlite.Tests.csproj.CoreCompileInputs.cache
-    |           |   HnSqlite.Tests.csproj.FileListAbsolute.txt
-    |           |   HnSqlite.Tests.dll
-    |           |   HnSqlite.Tests.genautoregisteredextensionsinputcache.cache
-    |           |   HnSqlite.Tests.GeneratedMSBuildEditorConfig.editorconfig
-    |           |   HnSqlite.Tests.genruntimeconfig.cache
-    |           |   HnSqlite.Tests.gentestingplatformentrypointinputcache.cache
-    |           |   HnSqlite.Tests.GlobalUsings.g.cs
-    |           |   HnSqlite.Tests.pdb
-    |           |   HnSqlite.Tests.sourcelink.json
-    |           |   HnSqlite.Tests.xUnit.v3.EntryPoint.cache
-    |           |   SelfRegisteredExtensions.cs
-    |           |   XunitAutoGeneratedEntryPoint.cs
-    |           |   
-    |           +---ref
-    |           |       HnSqlite.Tests.dll
-    |           |       
-    |           \---refint
-    |                   HnSqlite.Tests.dll
-    |                   
-    \---Storage
-            ItemStoreTests.cs
-            SchemaMigrationsTests.cs
++---HnSqlite.Tests
+|   |   HnSqlite.Tests.csproj
+|   |   xunit.runner.json
+|   |   
+|   +---bin
+|   |   \---Debug
+|   |       \---net11.0
+|   |           |   HnSqlite.Core.dll
+|   |           |   HnSqlite.Core.pdb
+|   |           |   HnSqlite.Tests.deps.json
+|   |           |   HnSqlite.Tests.dll
+|   |           |   HnSqlite.Tests.exe
+|   |           |   HnSqlite.Tests.pdb
+|   |           |   HnSqlite.Tests.runtimeconfig.dev.json
+|   |           |   HnSqlite.Tests.runtimeconfig.json
+|   |           |   Microsoft.ApplicationInsights.dll
+|   |           |   Microsoft.Bcl.AsyncInterfaces.dll
+|   |           |   Microsoft.Data.Sqlite.dll
+|   |           |   Microsoft.Testing.Extensions.MSBuild.dll
+|   |           |   Microsoft.Testing.Extensions.Telemetry.dll
+|   |           |   Microsoft.Testing.Extensions.TrxReport.Abstractions.dll
+|   |           |   Microsoft.Testing.Platform.dll
+|   |           |   SQLitePCLRaw.batteries_v2.dll
+|   |           |   SQLitePCLRaw.core.dll
+|   |           |   SQLitePCLRaw.provider.e_sqlite3.dll
+|   |           |   xunit.abstractions.dll
+|   |           |   xunit.runner.json
+|   |           |   xunit.v3.assert.dll
+|   |           |   xunit.v3.common.dll
+|   |           |   xunit.v3.core.dll
+|   |           |   xunit.v3.mtp-v2.dll
+|   |           |   xunit.v3.runner.common.dll
+|   |           |   xunit.v3.runner.inproc.console.dll
+|   |           |   xunit.v3.runner.utility.netcore.dll
+|   |           |   
+|   |           \---runtimes
+|   |               +---android-arm
+|   |               |   \---native
+|   |               |           libe_sqlite3.so
+|   |               |           
+|   |               +---android-arm64
+|   |               |   \---native
+|   |               |           libe_sqlite3.so
+|   |               |           
+|   |               +---android-x64
+|   |               |   \---native
+|   |               |           libe_sqlite3.so
+|   |               |           
+|   |               +---android-x86
+|   |               |   \---native
+|   |               |           libe_sqlite3.so
+|   |               |           
+|   |               +---browser-wasm
+|   |               |   \---nativeassets
+|   |               |       \---net9.0
+|   |               |               e_sqlite3.a
+|   |               |               
+|   |               +---ios-arm
+|   |               |   \---native
+|   |               |           e_sqlite3.a
+|   |               |           
+|   |               +---ios-arm64
+|   |               |   \---native
+|   |               |           e_sqlite3.a
+|   |               |           
+|   |               +---iossimulator-arm64
+|   |               |   \---native
+|   |               |           e_sqlite3.a
+|   |               |           
+|   |               +---iossimulator-x64
+|   |               |   \---native
+|   |               |           e_sqlite3.a
+|   |               |           
+|   |               +---linux-arm
+|   |               |   \---native
+|   |               |           libe_sqlite3.so
+|   |               |           
+|   |               +---linux-arm64
+|   |               |   \---native
+|   |               |           libe_sqlite3.so
+|   |               |           
+|   |               +---linux-armel
+|   |               |   \---native
+|   |               |           libe_sqlite3.so
+|   |               |           
+|   |               +---linux-mips64
+|   |               |   \---native
+|   |               |           libe_sqlite3.so
+|   |               |           
+|   |               +---linux-musl-arm
+|   |               |   \---native
+|   |               |           libe_sqlite3.so
+|   |               |           
+|   |               +---linux-musl-arm64
+|   |               |   \---native
+|   |               |           libe_sqlite3.so
+|   |               |           
+|   |               +---linux-musl-riscv64
+|   |               |   \---native
+|   |               |           libe_sqlite3.so
+|   |               |           
+|   |               +---linux-musl-s390x
+|   |               |   \---native
+|   |               |           libe_sqlite3.so
+|   |               |           
+|   |               +---linux-musl-x64
+|   |               |   \---native
+|   |               |           libe_sqlite3.so
+|   |               |           
+|   |               +---linux-ppc64le
+|   |               |   \---native
+|   |               |           libe_sqlite3.so
+|   |               |           
+|   |               +---linux-riscv64
+|   |               |   \---native
+|   |               |           libe_sqlite3.so
+|   |               |           
+|   |               +---linux-s390x
+|   |               |   \---native
+|   |               |           libe_sqlite3.so
+|   |               |           
+|   |               +---linux-x64
+|   |               |   \---native
+|   |               |           libe_sqlite3.so
+|   |               |           
+|   |               +---linux-x86
+|   |               |   \---native
+|   |               |           libe_sqlite3.so
+|   |               |           
+|   |               +---maccatalyst-arm64
+|   |               |   \---native
+|   |               |           libe_sqlite3.dylib
+|   |               |           
+|   |               +---maccatalyst-x64
+|   |               |   \---native
+|   |               |           libe_sqlite3.dylib
+|   |               |           
+|   |               +---osx-arm64
+|   |               |   \---native
+|   |               |           libe_sqlite3.dylib
+|   |               |           
+|   |               +---osx-x64
+|   |               |   \---native
+|   |               |           libe_sqlite3.dylib
+|   |               |           
+|   |               +---win-arm64
+|   |               |   \---native
+|   |               |           e_sqlite3.dll
+|   |               |           
+|   |               +---win-x64
+|   |               |   \---native
+|   |               |           e_sqlite3.dll
+|   |               |           
+|   |               \---win-x86
+|   |                   \---native
+|   |                           e_sqlite3.dll
+|   |                           
+|   +---Configuration
+|   |       HnSqliteOptionsValidatorTests.cs
+|   |       
+|   +---DependencyInjection
+|   |       ServiceRegistrationTests.cs
+|   |       
+|   +---Diagnostics
+|   |       StartupReporterTests.cs
+|   |       
+|   +---HackerNews
+|   |       HackerNewsClientTests.cs
+|   |       HackerNewsJsonContextTests.cs
+|   |       TransientFailurePolicyTests.cs
+|   |       
+|   +---Infrastructure
+|   |       Eventually.cs
+|   |       HackerNewsTestServer.cs
+|   |       IngestionHarness.cs
+|   |       LegacyDatabase.cs
+|   |       SampleItems.cs
+|   |       TemporaryDirectory.cs
+|   |       TestPaths.cs
+|   |       TestSettings.cs
+|   |       
+|   +---Ingestion
+|   |       IngestionWorkerTests.cs
+|   |       ItemIngestorTests.cs
+|   |       
+|   +---Logging
+|   |       FileLogFormatterTests.cs
+|   |       FileLoggerProviderTests.cs
+|   |       FileLoggingOptionsValidatorTests.cs
+|   |       FileLogNamingTests.cs
+|   |       
+|   +---obj
+|   |   |   HnSqlite.Tests.csproj.nuget.dgspec.json
+|   |   |   HnSqlite.Tests.csproj.nuget.g.props
+|   |   |   HnSqlite.Tests.csproj.nuget.g.targets
+|   |   |   project.assets.json
+|   |   |   project.nuget.cache
+|   |   |   
+|   |   \---Debug
+|   |       \---net11.0
+|   |           |   .NETCoreApp,Version=v11.0.AssemblyAttributes.cs
+|   |           |   apphost.exe
+|   |           |   HnSqlite.003F0CD0.Up2Date
+|   |           |   HnSqlite.Tests.AssemblyInfo.cs
+|   |           |   HnSqlite.Tests.AssemblyInfoInputs.cache
+|   |           |   HnSqlite.Tests.assets.cache
+|   |           |   HnSqlite.Tests.csproj.AssemblyReference.cache
+|   |           |   HnSqlite.Tests.csproj.CoreCompileInputs.cache
+|   |           |   HnSqlite.Tests.csproj.FileListAbsolute.txt
+|   |           |   HnSqlite.Tests.dll
+|   |           |   HnSqlite.Tests.genautoregisteredextensionsinputcache.cache
+|   |           |   HnSqlite.Tests.GeneratedMSBuildEditorConfig.editorconfig
+|   |           |   HnSqlite.Tests.genruntimeconfig.cache
+|   |           |   HnSqlite.Tests.gentestingplatformentrypointinputcache.cache
+|   |           |   HnSqlite.Tests.GlobalUsings.g.cs
+|   |           |   HnSqlite.Tests.pdb
+|   |           |   HnSqlite.Tests.sourcelink.json
+|   |           |   HnSqlite.Tests.xUnit.v3.EntryPoint.cache
+|   |           |   SelfRegisteredExtensions.cs
+|   |           |   XunitAutoGeneratedEntryPoint.cs
+|   |           |   
+|   |           +---ref
+|   |           |       HnSqlite.Tests.dll
+|   |           |       
+|   |           \---refint
+|   |                   HnSqlite.Tests.dll
+|   |                   
+|   +---Paths
+|   |       HnSqlitePathsTests.cs
+|   |       
+|   \---Storage
+|           ItemStoreTests.cs
+|           SchemaMigrationsTests.cs
+|           
+\---packaging
+    \---linux
+            hnsqlite.service
+            install-hnsqlite.sh
             
 
 
@@ -571,14 +596,17 @@ FILE CONTENTS:
 
 ================================================================================
 FILE: :\Users\kushal\source\repos\hnsqlite-sha256\.gitattributes
-SIZE: 2.52 KB
-MODIFIED: 12/14/2026 14:26:07
+SIZE: 2.58 KB
+MODIFIED: 12/15/2026 10:25:18
 ================================================================================
 
 ###############################################################################
 # Set default behavior to automatically normalize line endings.
 ###############################################################################
 * text=auto
+*.sh text eol=lf
+*.service text eol=lf
+*.timer text eol=lf
 
 ###############################################################################
 # Set default behavior for command prompt diff.
@@ -642,9 +670,79 @@ MODIFIED: 12/14/2026 14:26:07
 
 
 ================================================================================
+FILE: :\Users\kushal\source\repos\hnsqlite-sha256\.github\dependabot.yml
+SIZE: 1.38 KB
+MODIFIED: 12/15/2026 10:25:18
+================================================================================
+
+version: 2
+
+updates:
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: America/New_York
+    open-pull-requests-limit: 10
+    cooldown:
+      default-days: 3
+    groups:
+      microsoft-extensions:
+        patterns:
+          - "Microsoft.Extensions.*"
+          - "Microsoft.Data.Sqlite*"
+      test-frameworks:
+        patterns:
+          - "xunit*"
+          - "Microsoft.Testing.*"
+    ignore:
+      - dependency-name: "Microsoft.Extensions.*"
+        update-types:
+          - version-update:semver-major
+      - dependency-name: "Microsoft.Data.Sqlite*"
+        update-types:
+          - version-update:semver-major
+    commit-message:
+      prefix: deps
+
+  - package-ecosystem: dotnet-sdk
+    directory: /
+    schedule:
+      interval: weekly
+      day: wednesday
+      time: "06:00"
+      timezone: America/New_York
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
+    commit-message:
+      prefix: sdk
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: America/New_York
+    cooldown:
+      default-days: 3
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: ci
+
+
+
+================================================================================
 FILE: :\Users\kushal\source\repos\hnsqlite-sha256\.github\workflows\build-platform.yml
-SIZE: 2.97 KB
-MODIFIED: 12/14/2026 15:27:48
+SIZE: 5.04 KB
+MODIFIED: 12/15/2026 10:25:18
 ================================================================================
 
 name: Build platform
@@ -667,9 +765,13 @@ on:
       tag:
         type: string
         required: true
+      optional:
+        type: boolean
+        required: false
+        default: false
 
 permissions:
-  contents: write
+  contents: read
 
 env:
   DOTNET_NOLOGO: true
@@ -681,9 +783,18 @@ jobs:
     name: Test on ${{ inputs.platform }}
     runs-on: ${{ inputs.runner }}
     timeout-minutes: 30
+    continue-on-error: ${{ inputs.optional }}
+    permissions:
+      contents: read
+    outputs:
+      passed: ${{ steps.result.outputs.passed }}
+    env:
+      VERSION: ${{ inputs.version }}
     steps:
       - name: Check out
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Set up .NET
         uses: actions/setup-dotnet@v6
@@ -694,25 +805,41 @@ jobs:
         run: dotnet restore HnSqlite.slnx
 
       - name: Build
-        run: dotnet build HnSqlite.slnx --configuration Release --no-restore -p:Version=${{ inputs.version }}
+        shell: bash
+        run: dotnet build HnSqlite.slnx --configuration Release --no-restore "-p:Version=${VERSION}"
 
       - name: Test
         run: dotnet test --solution HnSqlite.slnx --configuration Release --no-build
 
+      - name: Record result
+        id: result
+        shell: bash
+        run: echo "passed=true" >> "$GITHUB_OUTPUT"
+
   publish:
     name: Publish ${{ matrix.runtime }}
     needs: test
+    if: needs.test.outputs.passed == 'true'
     runs-on: ${{ inputs.runner }}
     timeout-minutes: 30
+    continue-on-error: ${{ inputs.optional }}
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
     strategy:
       fail-fast: false
       matrix:
         runtime: ${{ fromJSON(inputs.runtimes) }}
     env:
+      RUNTIME: ${{ matrix.runtime }}
+      VERSION: ${{ inputs.version }}
       ARCHIVE_BASE: hnsqlite-${{ inputs.version }}-${{ matrix.runtime }}
     steps:
       - name: Check out
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Set up .NET
         uses: actions/setup-dotnet@v6
@@ -724,23 +851,47 @@ jobs:
         run: >
           dotnet publish HnSqlite.Console/HnSqlite.Console.csproj
           --configuration Release
-          --runtime ${{ matrix.runtime }}
+          --runtime "${RUNTIME}"
           --self-contained true
-          --output "artifacts/publish/${{ matrix.runtime }}"
+          --output "artifacts/publish/${RUNTIME}"
           -p:PublishSingleFile=true
-          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:IncludeNativeLibrariesForSelfExtract=false
           -p:DebugType=embedded
-          -p:Version=${{ inputs.version }}
+          "-p:Version=${VERSION}"
+
+      - name: Add Linux installer and systemd unit
+        if: startsWith(matrix.runtime, 'linux-')
+        shell: bash
+        run: |
+          cp packaging/linux/install-hnsqlite.sh packaging/linux/hnsqlite.service "artifacts/publish/${RUNTIME}/"
+          chmod 0755 "artifacts/publish/${RUNTIME}/install-hnsqlite.sh" "artifacts/publish/${RUNTIME}/HnSqlite.Console"
+          chmod 0644 "artifacts/publish/${RUNTIME}/hnsqlite.service"
 
       - name: Package zip
         if: runner.os == 'Windows'
         shell: pwsh
-        run: Compress-Archive -Path "artifacts/publish/${{ matrix.runtime }}/*" -DestinationPath "artifacts/${env:ARCHIVE_BASE}.zip"
+        run: |
+          Compress-Archive -Path "artifacts/publish/${env:RUNTIME}/*" -DestinationPath "artifacts/${env:ARCHIVE_BASE}.zip"
+          $hash = (Get-FileHash -Algorithm SHA256 "artifacts/${env:ARCHIVE_BASE}.zip").Hash.ToLowerInvariant()
+          [System.IO.File]::WriteAllText("artifacts/${env:ARCHIVE_BASE}.zip.sha256", "$hash  ${env:ARCHIVE_BASE}.zip`n")
 
       - name: Package tarball
         if: runner.os != 'Windows'
         shell: bash
-        run: tar -czf "artifacts/${ARCHIVE_BASE}.tar.gz" -C "artifacts/publish/${{ matrix.runtime }}" .
+        run: |
+          chmod 0755 "artifacts/publish/${RUNTIME}/HnSqlite.Console"
+          tar --version | grep -q GNU && owner_flags=(--owner=0 --group=0 --numeric-owner) || owner_flags=(--uid 0 --gid 0)
+          tar "${owner_flags[@]}" -czf "artifacts/${ARCHIVE_BASE}.tar.gz" -C "artifacts/publish/${RUNTIME}" .
+          if command -v sha256sum > /dev/null; then
+            (cd artifacts && sha256sum "${ARCHIVE_BASE}.tar.gz" > "${ARCHIVE_BASE}.tar.gz.sha256")
+          else
+            (cd artifacts && shasum -a 256 "${ARCHIVE_BASE}.tar.gz" > "${ARCHIVE_BASE}.tar.gz.sha256")
+          fi
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v3
+        with:
+          subject-path: artifacts/${{ env.ARCHIVE_BASE }}.*
 
       - name: Upload workflow artifact
         uses: actions/upload-artifact@v7
@@ -761,8 +912,8 @@ jobs:
 
 ================================================================================
 FILE: :\Users\kushal\source\repos\hnsqlite-sha256\.github\workflows\ci.yml
-SIZE: 1.03 KB
-MODIFIED: 12/14/2026 15:27:48
+SIZE: 1.89 KB
+MODIFIED: 12/15/2026 10:25:18
 ================================================================================
 
 name: CI
@@ -788,19 +939,25 @@ env:
 
 jobs:
   test:
-    name: Test on ${{ matrix.os }}
+    name: Test on ${{ matrix.os }}${{ matrix.optional && ' (optional)' || '' }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
+    continue-on-error: ${{ matrix.optional }}
     strategy:
       fail-fast: false
       matrix:
-        os:
-          - ubuntu-latest
-          - windows-latest
-          - macos-latest
+        include:
+          - os: ubuntu-latest
+            optional: false
+          - os: windows-latest
+            optional: false
+          - os: macos-latest
+            optional: true
     steps:
       - name: Check out
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Set up .NET
         uses: actions/setup-dotnet@v6
@@ -816,12 +973,73 @@ jobs:
       - name: Test
         run: dotnet test --solution HnSqlite.slnx --configuration Release --no-build
 
+  installer:
+    name: Check Linux packaging
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: ShellCheck
+        run: shellcheck --severity=style packaging/linux/install-hnsqlite.sh
+
+      - name: Installer help
+        run: bash packaging/linux/install-hnsqlite.sh --help
+
+      - name: Verify systemd unit
+        run: |
+          sudo install -D -m 0755 /bin/true /opt/hnsqlite/current/HnSqlite.Console
+          systemd-analyze verify packaging/linux/hnsqlite.service
+
+
+
+================================================================================
+FILE: :\Users\kushal\source\repos\hnsqlite-sha256\.github\workflows\dependabot-auto-merge.yml
+SIZE: 0.93 KB
+MODIFIED: 12/15/2026 10:25:18
+================================================================================
+
+name: Dependabot auto-merge
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  auto-merge:
+    name: Enable auto-merge for patch and minor updates
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.repository == 'collabskus/hnsqlite2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Read Dependabot metadata
+        id: metadata
+        uses: dependabot/fetch-metadata@v2
+        with:
+          github-token: ${{ github.token }}
+
+      - name: Enable auto-merge
+        if: steps.metadata.outputs.update-type == 'version-update:semver-patch' || steps.metadata.outputs.update-type == 'version-update:semver-minor'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: gh pr merge --auto --squash "$PR_URL"
+
 
 
 ================================================================================
 FILE: :\Users\kushal\source\repos\hnsqlite-sha256\.github\workflows\release.yml
-SIZE: 2.31 KB
-MODIFIED: 12/14/2026 15:27:48
+SIZE: 4.53 KB
+MODIFIED: 12/15/2026 10:25:18
 ================================================================================
 
 name: Release
@@ -830,10 +1048,12 @@ on:
   push:
     branches:
       - main
+  schedule:
+    - cron: "41 11 * * *"
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: release-${{ github.sha }}
@@ -844,19 +1064,53 @@ jobs:
     name: Create release
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: write
     outputs:
       version: ${{ steps.version.outputs.version }}
       tag: ${{ steps.version.outputs.tag }}
+      skip: ${{ steps.existing.outputs.skip }}
     steps:
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Look for an existing release of this commit
+        id: existing
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TARGET: ${{ github.sha }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          existing="$(gh api --paginate "repos/${GH_REPO}/git/matching-refs/tags/v" --jq '.[] | select(.object.sha == env.TARGET) | .ref' | head -n 1)"
+          if [ "${EVENT}" = "schedule" ] && [ -n "${existing}" ]; then
+            echo "Commit ${TARGET} is already released as ${existing}; nothing to do."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check installer script
+        if: steps.existing.outputs.skip != 'true'
+        shell: bash
+        run: shellcheck --severity=style packaging/linux/install-hnsqlite.sh
+
       - name: Compute version
+        if: steps.existing.outputs.skip != 'true'
         id: version
         shell: bash
+        env:
+          RUN_NUMBER: ${{ github.run_number }}
         run: |
-          version="2.0.${{ github.run_number }}"
+          version="2.0.${RUN_NUMBER}"
           echo "version=${version}" >> "$GITHUB_OUTPUT"
           echo "tag=v${version}" >> "$GITHUB_OUTPUT"
 
       - name: Create full release
+        if: steps.existing.outputs.skip != 'true'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -875,11 +1129,27 @@ jobs:
               --latest
           fi
 
+      - name: Attach installer script
+        if: steps.existing.outputs.skip != 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          mkdir -p artifacts
+          cp packaging/linux/install-hnsqlite.sh artifacts/install-hnsqlite.sh
+          (cd artifacts && sha256sum install-hnsqlite.sh > install-hnsqlite.sh.sha256)
+          gh release upload "$TAG" artifacts/install-hnsqlite.sh artifacts/install-hnsqlite.sh.sha256 --clobber
+
   windows:
     name: Windows
     needs: prepare
+    if: needs.prepare.outputs.skip != 'true'
     permissions:
       contents: write
+      id-token: write
+      attestations: write
     uses: ./.github/workflows/build-platform.yml
     with:
       platform: windows
@@ -891,21 +1161,27 @@ jobs:
   linux:
     name: Linux
     needs: prepare
+    if: needs.prepare.outputs.skip != 'true'
     permissions:
       contents: write
+      id-token: write
+      attestations: write
     uses: ./.github/workflows/build-platform.yml
     with:
       platform: linux
       runner: ubuntu-latest
-      runtimes: '["linux-x64","linux-arm64","linux-musl-x64"]'
+      runtimes: '["linux-x64","linux-arm64","linux-arm","linux-musl-x64","linux-musl-arm64"]'
       version: ${{ needs.prepare.outputs.version }}
       tag: ${{ needs.prepare.outputs.tag }}
 
   macos:
-    name: macOS
+    name: macOS (optional)
     needs: prepare
+    if: needs.prepare.outputs.skip != 'true'
     permissions:
       contents: write
+      id-token: write
+      attestations: write
     uses: ./.github/workflows/build-platform.yml
     with:
       platform: macos
@@ -913,13 +1189,92 @@ jobs:
       runtimes: '["osx-arm64","osx-x64"]'
       version: ${{ needs.prepare.outputs.version }}
       tag: ${{ needs.prepare.outputs.tag }}
+      optional: true
+
+
+
+================================================================================
+FILE: :\Users\kushal\source\repos\hnsqlite-sha256\.github\workflows\security.yml
+SIZE: 1.89 KB
+MODIFIED: 12/15/2026 10:25:18
+================================================================================
+
+name: Security audit
+
+on:
+  schedule:
+    - cron: "17 10 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+
+jobs:
+  audit:
+    name: Vulnerable and outdated packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore HnSqlite.slnx
+
+      - name: Outdated packages
+        shell: bash
+        run: |
+          {
+            echo "## Outdated packages"
+            echo
+            echo '```'
+            dotnet package list --project HnSqlite.slnx --outdated --include-transitive
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Vulnerable packages
+        shell: bash
+        run: |
+          dotnet package list --project HnSqlite.slnx --vulnerable --include-transitive --format json > vulnerable.json
+          count="$(jq '[.. | objects | .vulnerabilities? // empty | .[]] | length' vulnerable.json)"
+          {
+            echo "## Vulnerable packages"
+            echo
+            echo "Found ${count} known vulnerabilities."
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "${count}" -gt 0 ]; then
+            jq . vulnerable.json
+            echo "::error::Found ${count} known vulnerabilities in NuGet dependencies"
+            exit 1
+          fi
+
+      - name: SDK version
+        shell: bash
+        run: |
+          {
+            echo "## .NET SDK"
+            echo
+            echo "global.json requests $(jq -r .sdk.version global.json); this run used $(dotnet --version)."
+          } >> "$GITHUB_STEP_SUMMARY"
 
 
 
 ================================================================================
 FILE: :\Users\kushal\source\repos\hnsqlite-sha256\.gitignore
-SIZE: 6.49 KB
-MODIFIED: 12/14/2026 15:27:48
+SIZE: 6.59 KB
+MODIFIED: 12/15/2026 10:25:18
 ================================================================================
 
 ## Ignore Visual Studio temporary files, build results, and
@@ -1290,6 +1645,14 @@ FodyWeavers.xsd
 *.sqlite-wal
 *.sqlite-shm
 
+# HnSqlite runtime files
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.db
+artifacts/
+
 
 
 ================================================================================
@@ -1321,8 +1684,8 @@ MODIFIED: 12/14/2026 15:27:48
 
 ================================================================================
 FILE: :\Users\kushal\source\repos\hnsqlite-sha256\Directory.Packages.props
-SIZE: 0.83 KB
-MODIFIED: 12/14/2026 15:27:48
+SIZE: 0.74 KB
+MODIFIED: 12/15/2026 10:25:18
 ================================================================================
 
 <Project>
@@ -1332,7 +1695,6 @@ MODIFIED: 12/14/2026 15:27:48
   <ItemGroup>
     <PackageVersion Include="Microsoft.Data.Sqlite" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Hosting" Version="11.0.1" />
-    <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Hosting.Systemd" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Hosting.WindowsServices" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Logging" Version="11.0.1" />
@@ -1358,6 +1720,43 @@ MODIFIED: 12/14/2026 15:27:49
   "test": {
     "runner": "Microsoft.Testing.Platform"
   }
+}
+
+
+
+================================================================================
+FILE: :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\ApplicationInfo.cs
+SIZE: 1.04 KB
+MODIFIED: 12/15/2026 10:25:18
+================================================================================
+
+using System.Reflection;
+
+namespace HnSqlite.Console;
+
+internal static class ApplicationInfo
+{
+    public const string Name = "HnSqlite";
+
+    public static string Version { get; } =
+        typeof(ApplicationInfo).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion
+        ?? typeof(ApplicationInfo).Assembly.GetName().Version?.ToString(3)
+        ?? "unknown";
+
+    public static string Usage { get; } =
+        $"""
+        {Name} {Version}
+        Archives Hacker News items into a local SQLite database.
+
+        Usage:
+          HnSqlite.Console [--Section:Key=Value ...]   Run the archiver until stopped
+          HnSqlite.Console --paths [--Section:Key=Value ...]
+                                                      Show where configuration, the database and logs live
+          HnSqlite.Console --version                  Show the version
+          HnSqlite.Console --help                     Show this help
+
+        Documentation: https://github.com/collabskus/hnsqlite2
+        """;
 }
 
 
@@ -1447,36 +1846,168 @@ MODIFIED: 12/14/2026 15:27:48
 
 
 ================================================================================
-FILE: :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\Program.cs
-SIZE: 0.57 KB
-MODIFIED: 12/14/2026 15:27:48
+FILE: :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\PathReport.cs
+SIZE: 2.7 KB
+MODIFIED: 12/15/2026 10:25:18
 ================================================================================
 
+using HnSqlite.Core.Configuration;
+using HnSqlite.Core.Logging;
+using HnSqlite.Core.Paths;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
+
+namespace HnSqlite.Console;
+
+internal static class PathReport
+{
+    public static void Write(TextWriter output, IServiceProvider services, HnSqlitePaths paths, string environmentName)
+    {
+        ArgumentNullException.ThrowIfNull(output);
+        ArgumentNullException.ThrowIfNull(services);
+        ArgumentNullException.ThrowIfNull(paths);
+
+        var settings = services.GetRequiredService<IOptions<HnSqliteOptions>>().Value;
+        var logging = services.GetRequiredService<IOptions<FileLoggingOptions>>().Value;
+
+        output.WriteLine($"{ApplicationInfo.Name} {ApplicationInfo.Version}");
+        output.WriteLine();
+        output.WriteLine($"Executable folder:  {paths.ApplicationDirectory}");
+        output.WriteLine($"Working directory:  {paths.WorkingDirectory} (not used for any file)");
+        output.WriteLine();
+        output.WriteLine("Configuration files, later files override earlier ones:");
+
+        string[] configurationFiles =
+        [
+            Path.Combine(paths.ApplicationDirectory, HnSqlitePaths.ConfigurationFileName),
+            Path.Combine(paths.ApplicationDirectory, $"appsettings.{environmentName}.json"),
+            .. paths.GetUserConfigurationFiles(environmentName),
+        ];
+
+        foreach (var file in configurationFiles)
+        {
+            output.WriteLine($"  {file} [{(File.Exists(file) ? "found" : "not present")}]");
+        }
+
+        output.WriteLine("  then environment variables, then command-line arguments");
+        output.WriteLine();
+        output.WriteLine($"Database:    {settings.DatabasePath}");
+        output.WriteLine($"             {Describe(settings.DatabaseLocation)}; {(File.Exists(settings.DatabasePath) ? "the file exists" : "the file will be created on first start")}");
+        output.WriteLine();
+
+        if (logging.Enabled)
+        {
+            output.WriteLine($"Log folder:  {logging.Directory}");
+            output.WriteLine($"             {Describe(logging.DirectoryLocation)}");
+        }
+        else
+        {
+            output.WriteLine("Log folder:  file logging is disabled");
+        }
+    }
+
+    private static string Describe(PathLocation location) => location switch
+    {
+        PathLocation.Explicit => "configured as an absolute path",
+        PathLocation.Standard => "standard per-user folder (XDG base directory)",
+        PathLocation.ApplicationDirectory => "next to the executable, because the standard folder is not writable or a file already exists here",
+        _ => location.ToString(),
+    };
+}
+
+
+
+================================================================================
+FILE: :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\Program.cs
+SIZE: 2.23 KB
+MODIFIED: 12/15/2026 10:25:18
+================================================================================
+
+using HnSqlite.Console;
 using HnSqlite.Core.DependencyInjection;
+using HnSqlite.Core.Ingestion;
+using HnSqlite.Core.Paths;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Options;
+
+if (args is ["--version"] or ["-v"])
+{
+    Console.WriteLine($"{ApplicationInfo.Name} {ApplicationInfo.Version}");
+    return 0;
+}
+
+if (args is ["--help"] or ["-h"] or ["-?"])
+{
+    Console.WriteLine(ApplicationInfo.Usage);
+    return 0;
+}
+
+var showPaths = args is ["--paths", ..];
+var hostArgs = showPaths ? args[1..] : args;
+var paths = HnSqlitePaths.FromEnvironment();
 
 var builder = Host.CreateApplicationBuilder(new HostApplicationBuilderSettings
 {
-    Args = args,
-    ContentRootPath = AppContext.BaseDirectory,
+    Args = hostArgs,
+    ContentRootPath = paths.ApplicationDirectory,
 });
 
+foreach (var file in paths.GetUserConfigurationFiles(builder.Environment.EnvironmentName))
+{
+    builder.Configuration.AddJsonFile(file, optional: true, reloadOnChange: false);
+}
+
+builder.Configuration.AddEnvironmentVariables();
+builder.Configuration.AddCommandLine(hostArgs);
+
+builder.Services.AddSingleton(paths);
 builder.Services.AddSystemd();
-builder.Services.AddWindowsService(options => options.ServiceName = "HnSqlite");
+builder.Services.AddWindowsService(options => options.ServiceName = ApplicationInfo.Name);
 builder.Services.AddHnSqlite(builder.Configuration);
 builder.Logging.AddHnSqliteFileLogging(builder.Configuration);
 
 using var host = builder.Build();
-await host.RunAsync();
+
+if (showPaths)
+{
+    try
+    {
+        PathReport.Write(Console.Out, host.Services, paths, builder.Environment.EnvironmentName);
+        return 0;
+    }
+    catch (Exception exception) when (exception is InvalidOperationException or OptionsValidationException)
+    {
+        Console.Error.WriteLine($"{ApplicationInfo.Name}: {exception.Message}");
+        return 1;
+    }
+}
+
+try
+{
+    await host.StartAsync();
+}
+catch (Exception exception) when (exception is not OperationCanceledException)
+{
+    Console.Error.WriteLine($"{ApplicationInfo.Name} failed to start: {exception.Message}");
+    return 1;
+}
+
+await host.WaitForShutdownAsync();
+
+var worker = host.Services.GetServices<IHostedService>().OfType<IngestionWorker>().FirstOrDefault();
+return worker?.ExecuteTask is { IsFaulted: true } ? 1 : 0;
 
 
 
 ================================================================================
 FILE: :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Configuration\HnSqliteOptions.cs
-SIZE: 0.79 KB
-MODIFIED: 12/14/2026 15:27:48
+SIZE: 0.88 KB
+MODIFIED: 12/15/2026 10:25:18
 ================================================================================
+
+using HnSqlite.Core.Paths;
 
 namespace HnSqlite.Core.Configuration;
 
@@ -1487,6 +2018,8 @@ public sealed class HnSqliteOptions
     public Uri BaseAddress { get; set; } = new("https://hacker-news.firebaseio.com/v0/");
 
     public string DatabasePath { get; set; } = "hackernews.sqlite";
+
+    public PathLocation DatabaseLocation { get; internal set; }
 
     public TimeSpan PollInterval { get; set; } = TimeSpan.FromSeconds(30);
 
@@ -1503,6 +2036,36 @@ public sealed class HnSqliteOptions
     public TimeSpan RetryBaseDelay { get; set; } = TimeSpan.FromSeconds(1);
 
     public TimeSpan RequestTimeout { get; set; } = TimeSpan.FromSeconds(30);
+}
+
+
+
+================================================================================
+FILE: :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Configuration\HnSqliteOptionsPathResolver.cs
+SIZE: 0.63 KB
+MODIFIED: 12/15/2026 10:25:18
+================================================================================
+
+using HnSqlite.Core.Paths;
+using Microsoft.Extensions.Options;
+
+namespace HnSqlite.Core.Configuration;
+
+public sealed class HnSqliteOptionsPathResolver(HnSqlitePaths paths) : IPostConfigureOptions<HnSqliteOptions>
+{
+    public void PostConfigure(string? name, HnSqliteOptions options)
+    {
+        ArgumentNullException.ThrowIfNull(options);
+
+        if (string.IsNullOrWhiteSpace(options.DatabasePath))
+        {
+            return;
+        }
+
+        var resolved = paths.ResolveDataFile(options.DatabasePath);
+        options.DatabasePath = resolved.FullPath;
+        options.DatabaseLocation = resolved.Location;
+    }
 }
 
 
@@ -1602,11 +2165,12 @@ public sealed class HnSqliteOptionsValidator : IValidateOptions<HnSqliteOptions>
 
 ================================================================================
 FILE: :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\DependencyInjection\FileLoggingBuilderExtensions.cs
-SIZE: 1.11 KB
-MODIFIED: 12/14/2026 15:27:48
+SIZE: 1.39 KB
+MODIFIED: 12/15/2026 10:25:18
 ================================================================================
 
 using HnSqlite.Core.Logging;
+using HnSqlite.Core.Paths;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -1627,6 +2191,8 @@ public static class FileLoggingBuilderExtensions
             .Bind(configuration.GetSection(FileLoggingOptions.SectionName))
             .ValidateOnStart();
 
+        builder.Services.TryAddSingleton<HnSqlitePaths>(static _ => HnSqlitePaths.FromEnvironment());
+        builder.Services.TryAddEnumerable(ServiceDescriptor.Singleton<IPostConfigureOptions<FileLoggingOptions>, FileLoggingOptionsPathResolver>());
         builder.Services.TryAddEnumerable(ServiceDescriptor.Singleton<IValidateOptions<FileLoggingOptions>, FileLoggingOptionsValidator>());
         builder.Services.TryAddSingleton(TimeProvider.System);
         builder.Services.TryAddEnumerable(ServiceDescriptor.Singleton<ILoggerProvider, FileLoggerProvider>());
@@ -1639,17 +2205,20 @@ public static class FileLoggingBuilderExtensions
 
 ================================================================================
 FILE: :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\DependencyInjection\HnSqliteServiceCollectionExtensions.cs
-SIZE: 1.47 KB
-MODIFIED: 12/14/2026 15:27:48
+SIZE: 1.89 KB
+MODIFIED: 12/15/2026 10:25:18
 ================================================================================
 
 using HnSqlite.Core.Configuration;
+using HnSqlite.Core.Diagnostics;
 using HnSqlite.Core.HackerNews;
 using HnSqlite.Core.Ingestion;
+using HnSqlite.Core.Paths;
 using HnSqlite.Core.Storage;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 
 namespace HnSqlite.Core.DependencyInjection;
@@ -1666,6 +2235,8 @@ public static class HnSqliteServiceCollectionExtensions
             .Bind(configuration.GetSection(HnSqliteOptions.SectionName))
             .ValidateOnStart();
 
+        services.TryAddSingleton<HnSqlitePaths>(static _ => HnSqlitePaths.FromEnvironment());
+        services.TryAddEnumerable(ServiceDescriptor.Singleton<IPostConfigureOptions<HnSqliteOptions>, HnSqliteOptionsPathResolver>());
         services.TryAddEnumerable(ServiceDescriptor.Singleton<IValidateOptions<HnSqliteOptions>, HnSqliteOptionsValidator>());
         services.TryAddSingleton(TimeProvider.System);
         services.TryAddKeyedSingleton<HttpClient>(
@@ -1674,6 +2245,7 @@ public static class HnSqliteServiceCollectionExtensions
         services.TryAddSingleton<HackerNewsClient>();
         services.TryAddSingleton<ItemStore>();
         services.TryAddSingleton<ItemIngestor>();
+        services.TryAddEnumerable(ServiceDescriptor.Singleton<IHostedService, StartupReporter>());
         services.AddHostedService<IngestionWorker>();
 
         return services;
@@ -1684,10 +2256,11 @@ public static class HnSqliteServiceCollectionExtensions
 
 ================================================================================
 FILE: :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Diagnostics\LogMessages.cs
-SIZE: 3.26 KB
-MODIFIED: 12/14/2026 15:27:48
+SIZE: 4.49 KB
+MODIFIED: 12/15/2026 10:25:18
 ================================================================================
 
+using HnSqlite.Core.Paths;
 using Microsoft.Extensions.Logging;
 
 namespace HnSqlite.Core.Diagnostics;
@@ -1696,6 +2269,15 @@ internal static partial class LogMessages
 {
     [LoggerMessage(EventId = 1000, Level = LogLevel.Warning, Message = "Transient failure while requesting {Operation} on attempt {Attempt}; retrying in {Delay}")]
     public static partial void TransientRequestFailure(this ILogger logger, string operation, int attempt, TimeSpan delay, Exception exception);
+
+    [LoggerMessage(EventId = 5000, Level = LogLevel.Information, Message = "Application folder {ApplicationDirectory}; user configuration {ConfigurationFile} (exists: {ConfigurationFileExists}); database {DatabasePath} ({DatabaseLocation})")]
+    public static partial void StorageLocations(this ILogger logger, string applicationDirectory, string configurationFile, bool configurationFileExists, string databasePath, PathLocation databaseLocation);
+
+    [LoggerMessage(EventId = 5001, Level = LogLevel.Warning, Message = "The database is stored next to the executable at {DatabasePath} instead of the standard data folder {DataDirectory}, because a database already exists there or the standard folder is not writable")]
+    public static partial void UsingApplicationDirectory(this ILogger logger, string dataDirectory, string databasePath);
+
+    [LoggerMessage(EventId = 5002, Level = LogLevel.Warning, Message = "Found {StrayPath} in the working directory, but this database is not used. HnSqlite stores its database at {DatabasePath}. Stop HnSqlite and move the file there to keep that archive")]
+    public static partial void StrayDatabaseFound(this ILogger logger, string strayPath, string databasePath);
 
     [LoggerMessage(EventId = 2000, Level = LogLevel.Information, Message = "Applied database migration {Version}: {Description}")]
     public static partial void MigrationApplied(this ILogger logger, int version, string description);
@@ -1729,6 +2311,68 @@ internal static partial class LogMessages
 
     [LoggerMessage(EventId = 4002, Level = LogLevel.Error, Message = "Ingestion cycle failed; the next cycle will try again")]
     public static partial void IngestionCycleFailed(this ILogger logger, Exception exception);
+}
+
+
+
+================================================================================
+FILE: :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Diagnostics\StartupReporter.cs
+SIZE: 1.87 KB
+MODIFIED: 12/15/2026 10:25:18
+================================================================================
+
+using HnSqlite.Core.Configuration;
+using HnSqlite.Core.Paths;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
+
+namespace HnSqlite.Core.Diagnostics;
+
+public sealed class StartupReporter(
+    HnSqlitePaths paths,
+    IOptions<HnSqliteOptions> options,
+    ILogger<StartupReporter> logger) : IHostedService
+{
+    public Task StartAsync(CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+
+        var settings = options.Value;
+        var userConfiguration = paths.ConfigurationDirectory is null
+            ? null
+            : Path.Combine(paths.ConfigurationDirectory, HnSqlitePaths.ConfigurationFileName);
+
+        logger.StorageLocations(
+            paths.ApplicationDirectory,
+            userConfiguration ?? "(none)",
+            userConfiguration is not null && File.Exists(userConfiguration),
+            settings.DatabasePath,
+            settings.DatabaseLocation);
+
+        if (settings.DatabaseLocation == PathLocation.ApplicationDirectory && paths.DataDirectory is not null)
+        {
+            logger.UsingApplicationDirectory(paths.DataDirectory, settings.DatabasePath);
+        }
+
+        var stray = FindStrayDatabase(settings.DatabasePath);
+        if (stray is not null)
+        {
+            logger.StrayDatabaseFound(stray, settings.DatabasePath);
+        }
+
+        return Task.CompletedTask;
+    }
+
+    public Task StopAsync(CancellationToken cancellationToken) => Task.CompletedTask;
+
+    public string? FindStrayDatabase(string databasePath)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(databasePath);
+
+        var candidate = Path.Combine(paths.WorkingDirectory, Path.GetFileName(databasePath));
+        return File.Exists(candidate) && !HnSqlitePaths.PathsEqual(candidate, databasePath) ? candidate : null;
+    }
 }
 
 
@@ -1943,8 +2587,8 @@ public static class TransientFailurePolicy
 
 ================================================================================
 FILE: :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\HnSqlite.Core.csproj
-SIZE: 0.54 KB
-MODIFIED: 12/14/2026 15:27:48
+SIZE: 0.46 KB
+MODIFIED: 12/15/2026 10:25:18
 ================================================================================
 
 <Project Sdk="Microsoft.NET.Sdk">
@@ -1955,7 +2599,6 @@ MODIFIED: 12/14/2026 15:27:48
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.Sqlite" />
-    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" />
     <PackageReference Include="Microsoft.Extensions.Logging" />
     <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" />
   </ItemGroup>
@@ -2552,9 +3195,11 @@ public sealed class FileLoggerProvider : ILoggerProvider
 
 ================================================================================
 FILE: :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Logging\FileLoggingOptions.cs
-SIZE: 0.42 KB
-MODIFIED: 12/14/2026 15:27:48
+SIZE: 0.52 KB
+MODIFIED: 12/15/2026 10:25:18
 ================================================================================
+
+using HnSqlite.Core.Paths;
 
 namespace HnSqlite.Core.Logging;
 
@@ -2566,11 +3211,43 @@ public sealed class FileLoggingOptions
 
     public string Directory { get; set; } = "logs";
 
+    public PathLocation DirectoryLocation { get; internal set; }
+
     public int RetainedFileCountLimit { get; set; } = 14;
 
     public long FileSizeLimitBytes { get; set; } = 50L * 1024 * 1024;
 
     public int QueueCapacity { get; set; } = 10_000;
+}
+
+
+
+================================================================================
+FILE: :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Logging\FileLoggingOptionsPathResolver.cs
+SIZE: 0.65 KB
+MODIFIED: 12/15/2026 10:25:18
+================================================================================
+
+using HnSqlite.Core.Paths;
+using Microsoft.Extensions.Options;
+
+namespace HnSqlite.Core.Logging;
+
+public sealed class FileLoggingOptionsPathResolver(HnSqlitePaths paths) : IPostConfigureOptions<FileLoggingOptions>
+{
+    public void PostConfigure(string? name, FileLoggingOptions options)
+    {
+        ArgumentNullException.ThrowIfNull(options);
+
+        if (!options.Enabled || string.IsNullOrWhiteSpace(options.Directory))
+        {
+            return;
+        }
+
+        var resolved = paths.ResolveStateDirectory(options.Directory);
+        options.Directory = resolved.FullPath;
+        options.DirectoryLocation = resolved.Location;
+    }
 }
 
 
@@ -2732,6 +3409,297 @@ public static class FileLogNaming
             .ToArray();
     }
 }
+
+
+
+================================================================================
+FILE: :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Paths\HnSqlitePaths.cs
+SIZE: 8.04 KB
+MODIFIED: 12/15/2026 10:25:18
+================================================================================
+
+using System.Diagnostics.CodeAnalysis;
+
+namespace HnSqlite.Core.Paths;
+
+public sealed class HnSqlitePaths
+{
+    public const string ApplicationFolderName = "hnsqlite";
+
+    public const string ConfigurationFileName = "appsettings.json";
+
+    public const string ConfigHomeVariable = "XDG_CONFIG_HOME";
+
+    public const string DataHomeVariable = "XDG_DATA_HOME";
+
+    public const string StateHomeVariable = "XDG_STATE_HOME";
+
+    private const string WriteProbePrefix = ".hnsqlite-write-probe-";
+
+    public HnSqlitePaths(
+        string applicationDirectory,
+        string workingDirectory,
+        string? home,
+        string? configurationDirectory,
+        string? dataDirectory,
+        string? stateDirectory)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(applicationDirectory);
+        ArgumentException.ThrowIfNullOrWhiteSpace(workingDirectory);
+
+        ApplicationDirectory = Path.TrimEndingDirectorySeparator(Path.GetFullPath(applicationDirectory));
+        WorkingDirectory = Path.TrimEndingDirectorySeparator(Path.GetFullPath(workingDirectory));
+        Home = NormalizeOptional(home);
+        ConfigurationDirectory = NormalizeOptional(configurationDirectory);
+        DataDirectory = NormalizeOptional(dataDirectory);
+        StateDirectory = NormalizeOptional(stateDirectory);
+    }
+
+    public string ApplicationDirectory { get; }
+
+    public string WorkingDirectory { get; }
+
+    public string? Home { get; }
+
+    public string? ConfigurationDirectory { get; }
+
+    public string? DataDirectory { get; }
+
+    public string? StateDirectory { get; }
+
+    public static HnSqlitePaths FromEnvironment() =>
+        Create(AppContext.BaseDirectory, Environment.CurrentDirectory, Environment.GetEnvironmentVariable, HostFolders.Current);
+
+    public static HnSqlitePaths Create(
+        string applicationDirectory,
+        string workingDirectory,
+        Func<string, string?> getEnvironmentVariable,
+        HostFolders folders)
+    {
+        ArgumentNullException.ThrowIfNull(getEnvironmentVariable);
+        ArgumentNullException.ThrowIfNull(folders);
+
+        var home = IsAbsolute(folders.Home) ? folders.Home : null;
+
+        return new HnSqlitePaths(
+            applicationDirectory,
+            workingDirectory,
+            home,
+            Locate(getEnvironmentVariable(ConfigHomeVariable), folders.IsWindows ? folders.RoamingAppData : Join(home, ".config")),
+            Locate(getEnvironmentVariable(DataHomeVariable), folders.IsWindows ? folders.LocalAppData : Join(home, ".local", "share")),
+            Locate(getEnvironmentVariable(StateHomeVariable), folders.IsWindows ? folders.LocalAppData : Join(home, ".local", "state")));
+    }
+
+    public IReadOnlyList<string> GetUserConfigurationFiles(string environmentName)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(environmentName);
+
+        if (ConfigurationDirectory is null || PathsEqual(ConfigurationDirectory, ApplicationDirectory))
+        {
+            return [];
+        }
+
+        return
+        [
+            Path.Combine(ConfigurationDirectory, ConfigurationFileName),
+            Path.Combine(ConfigurationDirectory, $"appsettings.{environmentName}.json"),
+        ];
+    }
+
+    public ResolvedPath ResolveDataFile(string path)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(path);
+
+        if (TryResolveExplicit(path, out var explicitPath))
+        {
+            return new ResolvedPath(explicitPath, PathLocation.Explicit);
+        }
+
+        var candidates = GetCandidates(DataDirectory, path);
+
+        foreach (var candidate in candidates)
+        {
+            if (File.Exists(candidate.FullPath))
+            {
+                return candidate;
+            }
+        }
+
+        foreach (var candidate in candidates)
+        {
+            if (TryEnsureWritableDirectory(Path.GetDirectoryName(candidate.FullPath)))
+            {
+                return candidate;
+            }
+        }
+
+        var tried = string.Join(", ", candidates.Select(static candidate => Path.GetDirectoryName(candidate.FullPath)));
+        throw new InvalidOperationException(
+            $"HnSqlite could not find a writable folder for '{path}'. Tried: {tried}. Set HnSqlite:DatabasePath to an absolute path in a folder the current user can write to.");
+    }
+
+    public ResolvedPath ResolveStateDirectory(string path)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(path);
+
+        if (TryResolveExplicit(path, out var explicitPath))
+        {
+            return new ResolvedPath(explicitPath, PathLocation.Explicit);
+        }
+
+        var candidates = GetCandidates(StateDirectory, path);
+
+        foreach (var candidate in candidates)
+        {
+            if (TryEnsureWritableDirectory(candidate.FullPath))
+            {
+                return candidate;
+            }
+        }
+
+        return candidates[^1];
+    }
+
+    public static bool TryEnsureWritableDirectory(string? directory)
+    {
+        if (string.IsNullOrWhiteSpace(directory))
+        {
+            return false;
+        }
+
+        try
+        {
+            if (OperatingSystem.IsWindows())
+            {
+                Directory.CreateDirectory(directory);
+            }
+            else
+            {
+                Directory.CreateDirectory(directory, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+            }
+
+            var probe = Path.Combine(directory, WriteProbePrefix + Guid.NewGuid().ToString("N"));
+            using (new FileStream(probe, FileMode.CreateNew, FileAccess.Write, FileShare.None, 1, FileOptions.DeleteOnClose))
+            {
+            }
+
+            return true;
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or NotSupportedException or ArgumentException)
+        {
+            return false;
+        }
+    }
+
+    public static bool PathsEqual(string left, string right) =>
+        string.Equals(
+            Path.TrimEndingDirectorySeparator(Path.GetFullPath(left)),
+            Path.TrimEndingDirectorySeparator(Path.GetFullPath(right)),
+            OperatingSystem.IsWindows() || OperatingSystem.IsMacOS() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal);
+
+    private ResolvedPath[] GetCandidates(string? standardDirectory, string path)
+    {
+        var application = new ResolvedPath(Path.GetFullPath(Path.Join(ApplicationDirectory, path)), PathLocation.ApplicationDirectory);
+
+        if (standardDirectory is null || PathsEqual(standardDirectory, ApplicationDirectory))
+        {
+            return [application];
+        }
+
+        return
+        [
+            new ResolvedPath(Path.GetFullPath(Path.Join(standardDirectory, path)), PathLocation.Standard),
+            application,
+        ];
+    }
+
+    private bool TryResolveExplicit(string path, out string fullPath)
+    {
+        if (Home is not null && (path == "~" || path.StartsWith("~/", StringComparison.Ordinal) || path.StartsWith("~\\", StringComparison.Ordinal)))
+        {
+            fullPath = Path.GetFullPath(Path.Join(Home, path[1..]));
+            return true;
+        }
+
+        if (Path.IsPathFullyQualified(path))
+        {
+            fullPath = Path.GetFullPath(path);
+            return true;
+        }
+
+        fullPath = string.Empty;
+        return false;
+    }
+
+    private static string? Locate(string? variableValue, string? fallbackBase)
+    {
+        var baseDirectory = IsAbsolute(variableValue) ? variableValue : fallbackBase;
+        return IsAbsolute(baseDirectory) ? Path.Combine(baseDirectory, ApplicationFolderName) : null;
+    }
+
+    private static string? Join(string? root, params string[] parts) =>
+        root is null ? null : Path.Combine([root, .. parts]);
+
+    private static bool IsAbsolute([NotNullWhen(true)] string? path) =>
+        !string.IsNullOrWhiteSpace(path) && Path.IsPathFullyQualified(path);
+
+    private static string? NormalizeOptional(string? path) =>
+        IsAbsolute(path) ? Path.TrimEndingDirectorySeparator(Path.GetFullPath(path)) : null;
+}
+
+
+
+================================================================================
+FILE: :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Paths\HostFolders.cs
+SIZE: 0.67 KB
+MODIFIED: 12/15/2026 10:25:18
+================================================================================
+
+namespace HnSqlite.Core.Paths;
+
+public sealed record HostFolders(bool IsWindows, string? Home, string? RoamingAppData, string? LocalAppData)
+{
+    public static HostFolders Current { get; } = new(
+        OperatingSystem.IsWindows(),
+        GetFolder(Environment.SpecialFolder.UserProfile),
+        GetFolder(Environment.SpecialFolder.ApplicationData),
+        GetFolder(Environment.SpecialFolder.LocalApplicationData));
+
+    private static string? GetFolder(Environment.SpecialFolder folder)
+    {
+        var path = Environment.GetFolderPath(folder, Environment.SpecialFolderOption.DoNotVerify);
+        return string.IsNullOrWhiteSpace(path) ? null : path;
+    }
+}
+
+
+
+================================================================================
+FILE: :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Paths\PathLocation.cs
+SIZE: 0.12 KB
+MODIFIED: 12/15/2026 10:25:18
+================================================================================
+
+namespace HnSqlite.Core.Paths;
+
+public enum PathLocation
+{
+    Explicit,
+    Standard,
+    ApplicationDirectory,
+}
+
+
+
+================================================================================
+FILE: :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Paths\ResolvedPath.cs
+SIZE: 0.12 KB
+MODIFIED: 12/15/2026 10:25:18
+================================================================================
+
+namespace HnSqlite.Core.Paths;
+
+public readonly record struct ResolvedPath(string FullPath, PathLocation Location);
 
 
 
@@ -3408,15 +4376,17 @@ public sealed class HnSqliteOptionsValidatorTests
 
 ================================================================================
 FILE: :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\DependencyInjection\ServiceRegistrationTests.cs
-SIZE: 6.64 KB
-MODIFIED: 12/14/2026 15:27:48
+SIZE: 7.27 KB
+MODIFIED: 12/15/2026 10:25:18
 ================================================================================
 
 using HnSqlite.Core.Configuration;
 using HnSqlite.Core.DependencyInjection;
+using HnSqlite.Core.Diagnostics;
 using HnSqlite.Core.HackerNews;
 using HnSqlite.Core.Ingestion;
 using HnSqlite.Core.Logging;
+using HnSqlite.Core.Paths;
 using HnSqlite.Core.Storage;
 using HnSqlite.Tests.Infrastructure;
 using Microsoft.Extensions.Configuration;
@@ -3443,6 +4413,7 @@ public sealed class ServiceRegistrationTests : IDisposable
         Assert.NotNull(provider.GetRequiredService<ItemIngestor>());
         Assert.Same(TimeProvider.System, provider.GetRequiredService<TimeProvider>());
         Assert.Contains(provider.GetServices<IHostedService>(), static service => service is IngestionWorker);
+        Assert.Contains(provider.GetServices<IHostedService>(), static service => service is StartupReporter);
     }
 
     [Fact]
@@ -3507,6 +4478,9 @@ public sealed class ServiceRegistrationTests : IDisposable
 
         Assert.Single(services, static descriptor => descriptor.ServiceType == typeof(ItemStore));
         Assert.Single(services, static descriptor => descriptor.ServiceType == typeof(IValidateOptions<HnSqliteOptions>));
+        Assert.Single(services, static descriptor => descriptor.ServiceType == typeof(IPostConfigureOptions<HnSqliteOptions>));
+        Assert.Single(services, static descriptor => descriptor.ImplementationType == typeof(StartupReporter));
+        Assert.Single(services, static descriptor => descriptor.ServiceType == typeof(HnSqlitePaths));
     }
 
     [Fact]
@@ -3538,6 +4512,7 @@ public sealed class ServiceRegistrationTests : IDisposable
             ["HnSqlite:RetryBaseDelay"] = "00:00:00.010",
             ["FileLogging:Directory"] = logDirectory,
         });
+        builder.Services.AddSingleton(TestPaths.Create(_directory));
         builder.Services.AddHnSqlite(builder.Configuration);
         builder.Logging.AddHnSqliteFileLogging(builder.Configuration);
 
@@ -3564,9 +4539,148 @@ public sealed class ServiceRegistrationTests : IDisposable
 
         var configuration = new ConfigurationBuilder().AddInMemoryCollection(values).Build();
         var services = new ServiceCollection();
+        services.AddSingleton(TestPaths.Create(_directory));
         services.AddLogging(logging => logging.AddHnSqliteFileLogging(configuration));
         services.AddHnSqlite(configuration);
 
+        return services.BuildServiceProvider(new ServiceProviderOptions { ValidateOnBuild = true, ValidateScopes = true });
+    }
+}
+
+
+
+================================================================================
+FILE: :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Diagnostics\StartupReporterTests.cs
+SIZE: 5.52 KB
+MODIFIED: 12/15/2026 10:25:18
+================================================================================
+
+using HnSqlite.Core.Configuration;
+using HnSqlite.Core.DependencyInjection;
+using HnSqlite.Core.Diagnostics;
+using HnSqlite.Core.Logging;
+using HnSqlite.Core.Paths;
+using HnSqlite.Tests.Infrastructure;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
+
+namespace HnSqlite.Tests.Diagnostics;
+
+public sealed class StartupReporterTests : IDisposable
+{
+    private readonly TemporaryDirectory _directory = new();
+
+    public void Dispose() => _directory.Dispose();
+
+    [Fact]
+    public async Task StartAsync_LogsWhereTheDatabaseLives()
+    {
+        var paths = TestPaths.Create(_directory);
+
+        var log = await RunReporterAsync(paths, new Dictionary<string, string?>());
+
+        Assert.Contains(Path.Combine(paths.DataDirectory!, "hackernews.sqlite"), log, StringComparison.Ordinal);
+        Assert.Contains("Standard", log, StringComparison.Ordinal);
+        Assert.DoesNotContain("WARN", log, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task StartAsync_WarnsAboutADatabaseLeftInTheWorkingDirectory()
+    {
+        var paths = TestPaths.Create(_directory);
+        Directory.CreateDirectory(paths.WorkingDirectory);
+        var stray = Path.Combine(paths.WorkingDirectory, "hackernews.sqlite");
+        File.WriteAllText(stray, string.Empty);
+
+        var log = await RunReporterAsync(paths, new Dictionary<string, string?>());
+
+        Assert.Contains("WARN", log, StringComparison.Ordinal);
+        Assert.Contains($"Found {stray} in the working directory", log, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task StartAsync_WarnsWhenTheDatabaseIsNextToTheExecutable()
+    {
+        var blocker = TestPaths.CreateBlockingFile(_directory, "blocked-data");
+        var paths = new HnSqlitePaths(_directory.Combine("app"), _directory.Combine("work"), null, null, Path.Combine(blocker, "hnsqlite"), null);
+
+        var log = await RunReporterAsync(paths, new Dictionary<string, string?>());
+
+        Assert.Contains("stored next to the executable", log, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void FindStrayDatabase_IgnoresTheDatabaseItself()
+    {
+        var paths = new HnSqlitePaths(_directory.Combine("app"), _directory.FullPath, null, null, null, null);
+        var database = _directory.Combine("hackernews.sqlite");
+        File.WriteAllText(database, string.Empty);
+        using var provider = BuildProvider(paths, new Dictionary<string, string?> { ["HnSqlite:DatabasePath"] = database });
+        var reporter = provider.GetServices<IHostedService>().OfType<StartupReporter>().Single();
+
+        Assert.Null(reporter.FindStrayDatabase(database));
+    }
+
+    [Fact]
+    public void RelativeSettings_AreResolvedThroughThePaths()
+    {
+        var paths = TestPaths.Create(_directory);
+        using var provider = BuildProvider(paths, new Dictionary<string, string?>
+        {
+            ["HnSqlite:DatabasePath"] = "archive.sqlite",
+            ["FileLogging:Directory"] = "logs",
+        });
+
+        var database = provider.GetRequiredService<IOptions<HnSqliteOptions>>().Value;
+        var logging = provider.GetRequiredService<IOptions<FileLoggingOptions>>().Value;
+
+        Assert.Equal(Path.Combine(paths.DataDirectory!, "archive.sqlite"), database.DatabasePath);
+        Assert.Equal(PathLocation.Standard, database.DatabaseLocation);
+        Assert.Equal(Path.Combine(paths.StateDirectory!, "logs"), logging.Directory);
+        Assert.Equal(PathLocation.Standard, logging.DirectoryLocation);
+    }
+
+    [Fact]
+    public void LocationProperties_AreNotBoundFromConfiguration()
+    {
+        var paths = TestPaths.Create(_directory);
+        using var provider = BuildProvider(paths, new Dictionary<string, string?>
+        {
+            ["HnSqlite:DatabasePath"] = _directory.Combine("explicit.sqlite"),
+            ["HnSqlite:DatabaseLocation"] = "ApplicationDirectory",
+        });
+
+        var database = provider.GetRequiredService<IOptions<HnSqliteOptions>>().Value;
+
+        Assert.Equal(PathLocation.Explicit, database.DatabaseLocation);
+    }
+
+    private async Task<string> RunReporterAsync(HnSqlitePaths paths, Dictionary<string, string?> values)
+    {
+        var cancellationToken = TestContext.Current.CancellationToken;
+        var logDirectory = _directory.Combine("reporter-logs");
+        values.TryAdd("FileLogging:Directory", logDirectory);
+
+        using (var provider = BuildProvider(paths, values))
+        {
+            var reporter = provider.GetServices<IHostedService>().OfType<StartupReporter>().Single();
+            await reporter.StartAsync(cancellationToken);
+            await reporter.StopAsync(cancellationToken);
+        }
+
+        return string.Concat(Directory.GetFiles(logDirectory, FileLogNaming.SearchPattern).Select(static file => File.ReadAllText(file)));
+    }
+
+    private static ServiceProvider BuildProvider(HnSqlitePaths paths, Dictionary<string, string?> values)
+    {
+        var configuration = new ConfigurationBuilder().AddInMemoryCollection(values).Build();
+        var services = new ServiceCollection();
+        services.AddSingleton(paths);
+        services.AddLogging(logging => logging.SetMinimumLevel(LogLevel.Information).AddHnSqliteFileLogging(configuration));
+        services.AddHnSqlite(configuration);
         return services.BuildServiceProvider(new ServiceProviderOptions { ValidateOnBuild = true, ValidateScopes = true });
     }
 }
@@ -4530,6 +5644,37 @@ public sealed class TemporaryDirectory : IDisposable
 
 
 ================================================================================
+FILE: :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Infrastructure\TestPaths.cs
+SIZE: 0.83 KB
+MODIFIED: 12/15/2026 10:25:18
+================================================================================
+
+using HnSqlite.Core.Paths;
+
+namespace HnSqlite.Tests.Infrastructure;
+
+public static class TestPaths
+{
+    public static HnSqlitePaths Create(TemporaryDirectory directory) =>
+        new(
+            directory.Combine("app"),
+            directory.Combine("work"),
+            directory.Combine("home"),
+            directory.Combine(Path.Combine("config", HnSqlitePaths.ApplicationFolderName)),
+            directory.Combine(Path.Combine("data", HnSqlitePaths.ApplicationFolderName)),
+            directory.Combine(Path.Combine("state", HnSqlitePaths.ApplicationFolderName)));
+
+    public static string CreateBlockingFile(TemporaryDirectory directory, string name)
+    {
+        var path = directory.Combine(name);
+        File.WriteAllText(path, "this file stands where a folder is expected");
+        return path;
+    }
+}
+
+
+
+================================================================================
 FILE: :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Infrastructure\TestSettings.cs
 SIZE: 0.71 KB
 MODIFIED: 12/14/2026 15:27:48
@@ -5373,6 +6518,317 @@ public sealed class FileLogNamingTests
 
 
 ================================================================================
+FILE: :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Paths\HnSqlitePathsTests.cs
+SIZE: 11.85 KB
+MODIFIED: 12/15/2026 10:25:18
+================================================================================
+
+using HnSqlite.Core.Paths;
+using HnSqlite.Tests.Infrastructure;
+
+namespace HnSqlite.Tests.Paths;
+
+public sealed class HnSqlitePathsTests : IDisposable
+{
+    private readonly TemporaryDirectory _directory = new();
+
+    public void Dispose() => _directory.Dispose();
+
+    [Fact]
+    public void Create_UsesXdgVariablesWhenTheyAreAbsolute()
+    {
+        var variables = new Dictionary<string, string?>
+        {
+            [HnSqlitePaths.ConfigHomeVariable] = _directory.Combine("xdg-config"),
+            [HnSqlitePaths.DataHomeVariable] = _directory.Combine("xdg-data"),
+            [HnSqlitePaths.StateHomeVariable] = _directory.Combine("xdg-state"),
+        };
+
+        var paths = Create(variables, new HostFolders(false, _directory.Combine("home"), null, null));
+
+        Assert.Equal(_directory.Combine(Path.Combine("xdg-config", "hnsqlite")), paths.ConfigurationDirectory);
+        Assert.Equal(_directory.Combine(Path.Combine("xdg-data", "hnsqlite")), paths.DataDirectory);
+        Assert.Equal(_directory.Combine(Path.Combine("xdg-state", "hnsqlite")), paths.StateDirectory);
+    }
+
+    [Fact]
+    public void Create_FallsBackToXdgDefaultsUnderHome()
+    {
+        var home = _directory.Combine("home");
+
+        var paths = Create(new Dictionary<string, string?>(), new HostFolders(false, home, null, null));
+
+        Assert.Equal(Path.Combine(home, ".config", "hnsqlite"), paths.ConfigurationDirectory);
+        Assert.Equal(Path.Combine(home, ".local", "share", "hnsqlite"), paths.DataDirectory);
+        Assert.Equal(Path.Combine(home, ".local", "state", "hnsqlite"), paths.StateDirectory);
+    }
+
+    [Fact]
+    public void Create_IgnoresRelativeXdgVariables()
+    {
+        var home = _directory.Combine("home");
+        var variables = new Dictionary<string, string?>
+        {
+            [HnSqlitePaths.DataHomeVariable] = "relative/data",
+            [HnSqlitePaths.ConfigHomeVariable] = "   ",
+        };
+
+        var paths = Create(variables, new HostFolders(false, home, null, null));
+
+        Assert.Equal(Path.Combine(home, ".local", "share", "hnsqlite"), paths.DataDirectory);
+        Assert.Equal(Path.Combine(home, ".config", "hnsqlite"), paths.ConfigurationDirectory);
+    }
+
+    [Fact]
+    public void Create_UsesKnownFoldersOnWindows()
+    {
+        var roaming = _directory.Combine("roaming");
+        var local = _directory.Combine("local");
+
+        var paths = Create(new Dictionary<string, string?>(), new HostFolders(true, _directory.Combine("home"), roaming, local));
+
+        Assert.Equal(Path.Combine(roaming, "hnsqlite"), paths.ConfigurationDirectory);
+        Assert.Equal(Path.Combine(local, "hnsqlite"), paths.DataDirectory);
+        Assert.Equal(Path.Combine(local, "hnsqlite"), paths.StateDirectory);
+    }
+
+    [Fact]
+    public void Create_PrefersXdgVariablesOverWindowsKnownFolders()
+    {
+        var variables = new Dictionary<string, string?>
+        {
+            [HnSqlitePaths.DataHomeVariable] = _directory.Combine("xdg-data"),
+        };
+
+        var paths = Create(variables, new HostFolders(true, null, _directory.Combine("roaming"), _directory.Combine("local")));
+
+        Assert.Equal(_directory.Combine(Path.Combine("xdg-data", "hnsqlite")), paths.DataDirectory);
+    }
+
+    [Fact]
+    public void Create_WithoutHomeOrVariables_HasNoStandardFolders()
+    {
+        var paths = Create(new Dictionary<string, string?>(), new HostFolders(false, null, null, null));
+
+        Assert.Null(paths.ConfigurationDirectory);
+        Assert.Null(paths.DataDirectory);
+        Assert.Null(paths.StateDirectory);
+        Assert.Empty(paths.GetUserConfigurationFiles("Production"));
+    }
+
+    [Fact]
+    public void Create_DoesNotTouchTheFileSystem()
+    {
+        var home = _directory.Combine("home");
+
+        Create(new Dictionary<string, string?>(), new HostFolders(false, home, null, null));
+
+        Assert.False(Directory.Exists(home));
+    }
+
+    [Fact]
+    public void GetUserConfigurationFiles_ListsBaseAndEnvironmentFiles()
+    {
+        var paths = TestPaths.Create(_directory);
+
+        var files = paths.GetUserConfigurationFiles("Staging");
+
+        Assert.Equal(
+            new[]
+            {
+                Path.Combine(paths.ConfigurationDirectory!, "appsettings.json"),
+                Path.Combine(paths.ConfigurationDirectory!, "appsettings.Staging.json"),
+            },
+            files);
+    }
+
+    [Fact]
+    public void ResolveDataFile_CreatesTheStandardFolder()
+    {
+        var paths = TestPaths.Create(_directory);
+
+        var resolved = paths.ResolveDataFile("hackernews.sqlite");
+
+        Assert.Equal(PathLocation.Standard, resolved.Location);
+        Assert.Equal(Path.Combine(paths.DataDirectory!, "hackernews.sqlite"), resolved.FullPath);
+        Assert.True(Directory.Exists(paths.DataDirectory));
+        Assert.Empty(Directory.GetFiles(paths.DataDirectory!));
+    }
+
+    [Fact]
+    public void ResolveDataFile_KeepsRelativeSubfolders()
+    {
+        var paths = TestPaths.Create(_directory);
+
+        var resolved = paths.ResolveDataFile(Path.Combine("archives", "hn.sqlite"));
+
+        Assert.Equal(Path.Combine(paths.DataDirectory!, "archives", "hn.sqlite"), resolved.FullPath);
+        Assert.True(Directory.Exists(Path.Combine(paths.DataDirectory!, "archives")));
+    }
+
+    [Fact]
+    public void ResolveDataFile_ReturnsAbsolutePathsUnchanged()
+    {
+        var paths = TestPaths.Create(_directory);
+        var absolute = _directory.Combine(Path.Combine("elsewhere", "hn.sqlite"));
+
+        var resolved = paths.ResolveDataFile(absolute);
+
+        Assert.Equal(PathLocation.Explicit, resolved.Location);
+        Assert.Equal(absolute, resolved.FullPath);
+        Assert.False(Directory.Exists(paths.DataDirectory));
+        Assert.False(Directory.Exists(_directory.Combine("elsewhere")));
+    }
+
+    [Fact]
+    public void ResolveDataFile_ExpandsTheHomeDirectory()
+    {
+        var paths = TestPaths.Create(_directory);
+
+        var resolved = paths.ResolveDataFile("~/archive/hn.sqlite");
+
+        Assert.Equal(PathLocation.Explicit, resolved.Location);
+        Assert.Equal(Path.GetFullPath(Path.Combine(paths.Home!, "archive", "hn.sqlite")), resolved.FullPath);
+    }
+
+    [Fact]
+    public void ResolveDataFile_FallsBackToTheApplicationFolderWhenTheStandardFolderIsNotWritable()
+    {
+        var blocker = TestPaths.CreateBlockingFile(_directory, "not-a-folder");
+        var paths = new HnSqlitePaths(_directory.Combine("app"), _directory.Combine("work"), null, null, Path.Combine(blocker, "hnsqlite"), null);
+
+        var resolved = paths.ResolveDataFile("hackernews.sqlite");
+
+        Assert.Equal(PathLocation.ApplicationDirectory, resolved.Location);
+        Assert.Equal(Path.Combine(paths.ApplicationDirectory, "hackernews.sqlite"), resolved.FullPath);
+    }
+
+    [Fact]
+    public void ResolveDataFile_UsesTheApplicationFolderWhenThereIsNoStandardFolder()
+    {
+        var paths = new HnSqlitePaths(_directory.Combine("app"), _directory.Combine("work"), null, null, null, null);
+
+        var resolved = paths.ResolveDataFile("hackernews.sqlite");
+
+        Assert.Equal(PathLocation.ApplicationDirectory, resolved.Location);
+        Assert.Equal(Path.Combine(paths.ApplicationDirectory, "hackernews.sqlite"), resolved.FullPath);
+    }
+
+    [Fact]
+    public void ResolveDataFile_PrefersAnExistingDatabaseInTheApplicationFolder()
+    {
+        var paths = TestPaths.Create(_directory);
+        Directory.CreateDirectory(paths.ApplicationDirectory);
+        var existing = Path.Combine(paths.ApplicationDirectory, "hackernews.sqlite");
+        File.WriteAllText(existing, string.Empty);
+
+        var resolved = paths.ResolveDataFile("hackernews.sqlite");
+
+        Assert.Equal(PathLocation.ApplicationDirectory, resolved.Location);
+        Assert.Equal(existing, resolved.FullPath);
+    }
+
+    [Fact]
+    public void ResolveDataFile_PrefersTheStandardFolderWhenBothHaveADatabase()
+    {
+        var paths = TestPaths.Create(_directory);
+        Directory.CreateDirectory(paths.ApplicationDirectory);
+        Directory.CreateDirectory(paths.DataDirectory!);
+        File.WriteAllText(Path.Combine(paths.ApplicationDirectory, "hackernews.sqlite"), string.Empty);
+        var standard = Path.Combine(paths.DataDirectory!, "hackernews.sqlite");
+        File.WriteAllText(standard, string.Empty);
+
+        var resolved = paths.ResolveDataFile("hackernews.sqlite");
+
+        Assert.Equal(PathLocation.Standard, resolved.Location);
+        Assert.Equal(standard, resolved.FullPath);
+    }
+
+    [Fact]
+    public void ResolveDataFile_ThrowsWhenNoFolderIsWritable()
+    {
+        var blocker = TestPaths.CreateBlockingFile(_directory, "blocker");
+        var paths = new HnSqlitePaths(Path.Combine(blocker, "app"), _directory.Combine("work"), null, null, Path.Combine(blocker, "data"), null);
+
+        var exception = Assert.Throws<InvalidOperationException>(() => paths.ResolveDataFile("hackernews.sqlite"));
+
+        Assert.Contains(Path.Combine(blocker, "data"), exception.Message, StringComparison.Ordinal);
+        Assert.Contains(Path.Combine(blocker, "app"), exception.Message, StringComparison.Ordinal);
+        Assert.Contains("HnSqlite:DatabasePath", exception.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void ResolveDataFile_RejectsEmptyPaths()
+    {
+        var paths = TestPaths.Create(_directory);
+
+        Assert.Throws<ArgumentException>(() => paths.ResolveDataFile(" "));
+    }
+
+    [Fact]
+    public void ResolveStateDirectory_CreatesTheStandardFolder()
+    {
+        var paths = TestPaths.Create(_directory);
+
+        var resolved = paths.ResolveStateDirectory("logs");
+
+        Assert.Equal(PathLocation.Standard, resolved.Location);
+        Assert.Equal(Path.Combine(paths.StateDirectory!, "logs"), resolved.FullPath);
+        Assert.True(Directory.Exists(resolved.FullPath));
+    }
+
+    [Fact]
+    public void ResolveStateDirectory_FallsBackToTheApplicationFolder()
+    {
+        var blocker = TestPaths.CreateBlockingFile(_directory, "state-blocker");
+        var paths = new HnSqlitePaths(_directory.Combine("app"), _directory.Combine("work"), null, null, null, Path.Combine(blocker, "hnsqlite"));
+
+        var resolved = paths.ResolveStateDirectory("logs");
+
+        Assert.Equal(PathLocation.ApplicationDirectory, resolved.Location);
+        Assert.Equal(Path.Combine(paths.ApplicationDirectory, "logs"), resolved.FullPath);
+        Assert.True(Directory.Exists(resolved.FullPath));
+    }
+
+    [Fact]
+    public void ResolveStateDirectory_ReturnsTheApplicationFolderEvenWhenNothingIsWritable()
+    {
+        var blocker = TestPaths.CreateBlockingFile(_directory, "everything-blocked");
+        var paths = new HnSqlitePaths(Path.Combine(blocker, "app"), _directory.Combine("work"), null, null, null, Path.Combine(blocker, "state"));
+
+        var resolved = paths.ResolveStateDirectory("logs");
+
+        Assert.Equal(PathLocation.ApplicationDirectory, resolved.Location);
+        Assert.Equal(Path.Combine(blocker, "app", "logs"), resolved.FullPath);
+    }
+
+    [Fact]
+    public void TryEnsureWritableDirectory_LeavesNoProbeFileBehind()
+    {
+        var target = _directory.Combine("probe-target");
+
+        Assert.True(HnSqlitePaths.TryEnsureWritableDirectory(target));
+        Assert.Empty(Directory.GetFileSystemEntries(target));
+    }
+
+    [Fact]
+    public void TryEnsureWritableDirectory_ReturnsFalseForMissingInput()
+    {
+        Assert.False(HnSqlitePaths.TryEnsureWritableDirectory(null));
+        Assert.False(HnSqlitePaths.TryEnsureWritableDirectory(" "));
+    }
+
+    private HnSqlitePaths Create(Dictionary<string, string?> variables, HostFolders folders) =>
+        HnSqlitePaths.Create(
+            _directory.Combine("app"),
+            _directory.Combine("work"),
+            name => variables.TryGetValue(name, out var value) ? value : null,
+            folders);
+}
+
+
+
+================================================================================
 FILE: :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Storage\ItemStoreTests.cs
 SIZE: 14.52 KB
 MODIFIED: 12/14/2026 15:27:48
@@ -5807,8 +7263,637 @@ MODIFIED: 12/14/2026 15:27:49
 
 
 
+================================================================================
+FILE: :\Users\kushal\source\repos\hnsqlite-sha256\packaging\linux\install-hnsqlite.sh
+SIZE: 21.68 KB
+MODIFIED: 12/15/2026 10:25:18
+================================================================================
+
+#!/usr/bin/env bash
+set -Eeuo pipefail
+umask 022
+export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin${PATH:+:${PATH}}"
+
+readonly APP_NAME="HnSqlite"
+readonly EXECUTABLE="HnSqlite.Console"
+readonly SCRIPT_NAME="install-hnsqlite.sh"
+readonly UNIT_FILE="hnsqlite.service"
+readonly SERVICE_USER="hnsqlite"
+readonly DEFAULT_ROOT_PREFIX="/opt/hnsqlite"
+
+REPO="${HNSQLITE_REPO:-collabskus/hnsqlite2}"
+API_URL="${HNSQLITE_API_URL:-https://api.github.com}"
+SERVICE_NAME="${HNSQLITE_SERVICE:-hnsqlite}"
+PREFIX="${HNSQLITE_PREFIX:-}"
+BIN_DIR="${HNSQLITE_BIN_DIR:-}"
+TAG=""
+KEEP=3
+QUIET=0
+RESTART=1
+INSTALL_SERVICE=0
+CHECK_ONLY=0
+FORCE=0
+TOKEN="${GITHUB_TOKEN:-${GH_TOKEN:-}}"
+TMP_DIR=""
+STAGING_DIR=""
+
+usage() {
+    cat <<EOF
+Install or update ${APP_NAME} from the latest GitHub release.
+
+Usage: ${SCRIPT_NAME} [options]
+
+Options:
+  --prefix DIR        Installation folder. Default: the folder this script is
+                      installed in, otherwise ${DEFAULT_ROOT_PREFIX} as root or
+                      \$HOME/.local/opt/hnsqlite as a regular user.
+  --bin-dir DIR       Folder for the 'hnsqlite' command link. Default:
+                      /usr/local/bin as root, \$HOME/.local/bin otherwise.
+  --version TAG       Install this release tag (for example v2.0.57) instead of
+                      the latest release. Use with --force to downgrade.
+  --keep N            Number of installed releases to keep (minimum 2, default 3).
+  --install-service   Root only: create the '${SERVICE_USER}' system user, install
+                      the systemd unit '${SERVICE_NAME}.service', enable and start it.
+  --no-restart        Do not restart a running '${SERVICE_NAME}' service after updating.
+  --check             Only report whether an update is available.
+  --force             Reinstall even if the release is already installed.
+  -q, --quiet         Print only changes and errors (suitable for cron).
+  -h, --help          Show this help.
+
+Environment:
+  GITHUB_TOKEN, GH_TOKEN  Optional GitHub token used for API requests. GITHUB_TOKEN
+                          wins when both are set. Without a token, anonymous
+                          requests are used (60 per hour per IP address).
+  HNSQLITE_REPO           Repository to install from (default collabskus/hnsqlite2).
+  HNSQLITE_PREFIX, HNSQLITE_BIN_DIR, HNSQLITE_SERVICE
+                          Defaults for --prefix, --bin-dir and the service name.
+
+Configuration and data are never stored in the installation folder, so updates
+never touch them. Run '${EXECUTABLE} --paths' to see where they live.
+EOF
+}
+
+timestamp() {
+    date -u +%Y-%m-%dT%H:%M:%SZ
+}
+
+log() {
+    if [[ ${QUIET} -eq 0 ]]; then
+        printf '%s %s\n' "$(timestamp)" "$*"
+    fi
+}
+
+notice() {
+    printf '%s %s\n' "$(timestamp)" "$*"
+}
+
+warn() {
+    printf '%s WARNING: %s\n' "$(timestamp)" "$*" >&2
+}
+
+die() {
+    printf '%s ERROR: %s\n' "$(timestamp)" "$*" >&2
+    exit 1
+}
+
+cleanup() {
+    if [[ -n ${STAGING_DIR} && -d ${STAGING_DIR} ]]; then
+        rm -rf -- "${STAGING_DIR}"
+    fi
+    if [[ -n ${TMP_DIR} && -d ${TMP_DIR} ]]; then
+        rm -rf -- "${TMP_DIR}"
+    fi
+}
+
+on_error() {
+    local exit_code=$?
+    printf '%s ERROR: command failed with exit code %s at line %s: %s\n' "$(timestamp)" "${exit_code}" "${BASH_LINENO[0]}" "${BASH_COMMAND}" >&2
+}
+
+trap cleanup EXIT
+trap on_error ERR
+
+parse_arguments() {
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+            --prefix)
+                [[ $# -ge 2 ]] || die "--prefix needs a value"
+                PREFIX="$2"
+                shift 2
+                ;;
+            --bin-dir)
+                [[ $# -ge 2 ]] || die "--bin-dir needs a value"
+                BIN_DIR="$2"
+                shift 2
+                ;;
+            --version)
+                [[ $# -ge 2 ]] || die "--version needs a value"
+                TAG="$2"
+                shift 2
+                ;;
+            --keep)
+                [[ $# -ge 2 ]] || die "--keep needs a value"
+                KEEP="$2"
+                shift 2
+                ;;
+            --install-service)
+                INSTALL_SERVICE=1
+                shift
+                ;;
+            --no-restart)
+                RESTART=0
+                shift
+                ;;
+            --check)
+                CHECK_ONLY=1
+                shift
+                ;;
+            --force)
+                FORCE=1
+                shift
+                ;;
+            -q | --quiet)
+                QUIET=1
+                shift
+                ;;
+            -h | --help)
+                usage
+                exit 0
+                ;;
+            *)
+                die "unknown option '$1' (see --help)"
+                ;;
+        esac
+    done
+
+    [[ ${KEEP} =~ ^[0-9]+$ ]] || die "--keep must be a number"
+    if [[ ${KEEP} -lt 2 ]]; then
+        KEEP=2
+    fi
+
+    if [[ -n ${TAG} && ! ${TAG} =~ ^v?[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+        die "--version must look like v2.0.57"
+    fi
+
+    [[ ${REPO} =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]] || die "HNSQLITE_REPO must look like owner/name"
+    [[ ${SERVICE_NAME} =~ ^[A-Za-z0-9_.@-]+$ ]] || die "the service name contains unsupported characters"
+}
+
+check_dependencies() {
+    local missing=()
+    local dependency
+    for dependency in curl jq tar gzip sha256sum flock mktemp uname readlink sed awk sort timeout; do
+        if ! command -v "${dependency}" > /dev/null 2>&1; then
+            missing+=("${dependency}")
+        fi
+    done
+
+    if [[ ${#missing[@]} -gt 0 ]]; then
+        die "missing required commands: ${missing[*]}. On Debian or Ubuntu run: sudo apt-get install --yes ${missing[*]}"
+    fi
+}
+
+resolve_locations() {
+    local script_path script_dir
+    script_path="$(readlink -f -- "${BASH_SOURCE[0]}")"
+    script_dir="$(dirname -- "${script_path}")"
+
+    if [[ -z ${PREFIX} ]]; then
+        if [[ "$(basename -- "$(dirname -- "${script_dir}")")" == "releases" && -f "${script_dir}/${EXECUTABLE}" ]]; then
+            PREFIX="$(dirname -- "$(dirname -- "${script_dir}")")"
+        elif [[ ${EUID} -eq 0 ]]; then
+            PREFIX="${DEFAULT_ROOT_PREFIX}"
+        else
+            PREFIX="${HOME:?HOME is not set}/.local/opt/hnsqlite"
+        fi
+    fi
+
+    if [[ -z ${BIN_DIR} ]]; then
+        if [[ ${EUID} -eq 0 ]]; then
+            BIN_DIR="/usr/local/bin"
+        else
+            BIN_DIR="${HOME:?HOME is not set}/.local/bin"
+        fi
+    fi
+
+    [[ ${PREFIX} == /* ]] || die "the installation folder must be an absolute path: ${PREFIX}"
+    [[ ${BIN_DIR} == /* ]] || die "the command folder must be an absolute path: ${BIN_DIR}"
+    [[ ${PREFIX} =~ ^[A-Za-z0-9/._-]+$ ]] || die "the installation folder may only contain letters, digits and / . _ -: ${PREFIX}"
+    PREFIX="${PREFIX%/}"
+}
+
+detect_runtime() {
+    local machine architecture
+    machine="$(uname -m)"
+
+    case "${machine}" in
+        x86_64 | amd64) architecture="x64" ;;
+        aarch64 | arm64) architecture="arm64" ;;
+        armv7l | armv7* | armv8l | armhf) architecture="arm" ;;
+        *) die "unsupported CPU architecture '${machine}'" ;;
+    esac
+
+    if [[ ${architecture} == "arm64" ]] && [[ "$(getconf LONG_BIT 2> /dev/null || echo 64)" == "32" ]]; then
+        architecture="arm"
+    fi
+
+    if [[ "$(uname -s)" != "Linux" ]]; then
+        die "this installer supports Linux only; download other builds from https://github.com/${REPO}/releases"
+    fi
+
+    if compgen -G "/lib/ld-musl-*" > /dev/null || (ldd --version 2>&1 || true) | grep -qi musl; then
+        RUNTIME="linux-musl-${architecture}"
+    else
+        RUNTIME="linux-${architecture}"
+    fi
+
+    log "Detected runtime ${RUNTIME}"
+}
+
+configure_curl() {
+    CURL_BASE=(
+        --silent
+        --show-error
+        --location
+        --connect-timeout 20
+        --max-time 900
+        --retry 5
+        --retry-delay 3
+        --retry-connrefused
+        --user-agent "hnsqlite-installer"
+    )
+
+    if [[ ${API_URL} == https://* ]]; then
+        CURL_BASE+=(--proto "=https" --proto-redir "=https" --tlsv1.2)
+    else
+        warn "using a non-HTTPS API address: ${API_URL}"
+    fi
+
+    AUTH_ARGS=()
+    if [[ -n ${TOKEN} ]]; then
+        printf 'Authorization: Bearer %s\n' "${TOKEN}" > "${TMP_DIR}/auth.header"
+        chmod 600 "${TMP_DIR}/auth.header"
+        AUTH_ARGS=(--header "@${TMP_DIR}/auth.header")
+        log "Using a GitHub token for API requests"
+    fi
+}
+
+drop_token() {
+    warn "the GitHub token was rejected; continuing without it"
+    TOKEN=""
+    AUTH_ARGS=()
+    rm -f -- "${TMP_DIR}/auth.header"
+}
+
+api_get() {
+    local url="$1" output="$2" status
+    while true; do
+        status="$(curl "${CURL_BASE[@]}" ${AUTH_ARGS[@]+"${AUTH_ARGS[@]}"} \
+            --header "Accept: application/vnd.github+json" \
+            --header "X-GitHub-Api-Version: 2022-11-28" \
+            --output "${output}" \
+            --write-out '%{http_code}' \
+            "${url}")" || status="000"
+
+        case "${status}" in
+            200) return 0 ;;
+            401)
+                if [[ -n ${TOKEN} ]]; then
+                    drop_token
+                    continue
+                fi
+                die "GitHub answered 401 Unauthorized for ${url}"
+                ;;
+            403 | 429)
+                die "GitHub refused the request (HTTP ${status}), probably because of the rate limit. Set GITHUB_TOKEN or GH_TOKEN, or try again later."
+                ;;
+            404) die "not found: ${url}. Check the repository name and release tag." ;;
+            000) die "could not reach ${API_URL}. Check the network connection and DNS." ;;
+            *) die "GitHub answered HTTP ${status} for ${url}" ;;
+        esac
+    done
+}
+
+download_asset() {
+    local url="$1" output="$2"
+    if ! curl "${CURL_BASE[@]}" ${AUTH_ARGS[@]+"${AUTH_ARGS[@]}"} \
+        --fail \
+        --header "Accept: application/octet-stream" \
+        --output "${output}" \
+        "${url}"; then
+        if [[ -n ${TOKEN} ]]; then
+            drop_token
+            curl "${CURL_BASE[@]}" --fail --header "Accept: application/octet-stream" --output "${output}" "${url}" ||
+                die "could not download ${url}"
+        else
+            die "could not download ${url}"
+        fi
+    fi
+}
+
+fetch_release() {
+    local release_url latest_tag
+    if [[ -n ${TAG} ]]; then
+        [[ ${TAG} == v* ]] || TAG="v${TAG}"
+        release_url="${API_URL}/repos/${REPO}/releases/tags/${TAG}"
+        log "Reading release information from ${release_url}"
+        api_get "${release_url}" "${TMP_DIR}/release.json"
+    else
+        release_url="${API_URL}/repos/${REPO}/releases?per_page=20"
+        log "Reading release information from ${release_url}"
+        api_get "${release_url}" "${TMP_DIR}/releases.json"
+
+        jq -c --arg runtime "${RUNTIME}" '
+            first(
+                .[]
+                | select((.draft | not) and (.prerelease | not))
+                | . as $release
+                | ($release.tag_name | ltrimstr("v")) as $version
+                | select(any($release.assets[]?; .name == ("hnsqlite-" + $version + "-" + $runtime + ".tar.gz")))
+            ) // empty' "${TMP_DIR}/releases.json" > "${TMP_DIR}/release.json"
+
+        [[ -s "${TMP_DIR}/release.json" ]] || die "none of the 20 newest releases of ${REPO} has a build for ${RUNTIME} yet"
+
+        latest_tag="$(jq -r 'first(.[] | select((.draft | not) and (.prerelease | not)) | .tag_name) // empty' "${TMP_DIR}/releases.json")"
+        if [[ -n ${latest_tag} && ${latest_tag} != "$(jq -r '.tag_name' "${TMP_DIR}/release.json")" ]]; then
+            log "The newest release ${latest_tag} has no ${RUNTIME} build yet; using the newest release that has one"
+        fi
+    fi
+
+    RELEASE_TAG="$(jq -r '.tag_name // empty' "${TMP_DIR}/release.json")"
+    [[ ${RELEASE_TAG} =~ ^v?[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "unexpected release tag '${RELEASE_TAG}'"
+    VERSION="${RELEASE_TAG#v}"
+    ASSET_NAME="hnsqlite-${VERSION}-${RUNTIME}.tar.gz"
+}
+
+version_is_newer() {
+    local candidate="$1" baseline="$2"
+    [[ -n ${baseline} && ${candidate} != "${baseline}" ]] || return 1
+    [[ "$(printf '%s\n%s\n' "${candidate}" "${baseline}" | sort -t. -k1,1n -k2,2n -k3,3n | tail -n 1)" == "${candidate}" ]]
+}
+
+installed_version() {
+    if [[ -f "${PREFIX}/current/VERSION" ]]; then
+        tr -d '[:space:]' < "${PREFIX}/current/VERSION"
+    fi
+}
+
+asset_field() {
+    local name="$1" field="$2"
+    jq -r --arg name "${name}" --arg field "${field}" \
+        'first(.assets[]? | select(.name == $name) | .[$field]) // empty' \
+        "${TMP_DIR}/release.json"
+}
+
+verify_archive() {
+    local archive="$1" actual expected digest checksum_url verified=0
+    actual="$(sha256sum -- "${archive}" | awk '{print $1}')"
+
+    digest="$(asset_field "${ASSET_NAME}" digest)"
+    if [[ ${digest} == sha256:* ]]; then
+        expected="${digest#sha256:}"
+        [[ ${expected,,} == "${actual}" ]] || die "SHA-256 mismatch for ${ASSET_NAME}: GitHub reports ${expected}, downloaded file is ${actual}"
+        verified=1
+        log "SHA-256 matches the digest recorded by GitHub"
+    fi
+
+    checksum_url="$(asset_field "${ASSET_NAME}.sha256" url)"
+    if [[ -n ${checksum_url} ]]; then
+        download_asset "${checksum_url}" "${TMP_DIR}/archive.sha256"
+        expected="$(awk 'NR == 1 {print tolower($1)}' "${TMP_DIR}/archive.sha256")"
+        [[ ${expected} =~ ^[0-9a-f]{64}$ ]] || die "the published checksum file for ${ASSET_NAME} is malformed"
+        [[ ${expected} == "${actual}" ]] || die "SHA-256 mismatch for ${ASSET_NAME}: checksum file says ${expected}, downloaded file is ${actual}"
+        verified=1
+        log "SHA-256 matches ${ASSET_NAME}.sha256"
+    fi
+
+    [[ ${verified} -eq 1 ]] || die "no checksum is published for ${ASSET_NAME}; refusing to install an unverified file"
+}
+
+validate_archive_entries() {
+    local archive="$1" listing entry type name
+    listing="$(tar -tvzf "${archive}")" || die "the downloaded archive is not a valid gzip tarball"
+
+    while IFS= read -r entry; do
+        [[ -n ${entry} ]] || continue
+        type="${entry:0:1}"
+        name="${entry##* }"
+        [[ ${type} == "-" || ${type} == "d" ]] || die "the archive contains an unsupported entry: ${name}"
+        [[ ${name} == "./" || ${name} =~ ^\./[A-Za-z0-9._-]+$ || ${name} =~ ^[A-Za-z0-9._-]+$ ]] || die "the archive contains an unexpected path: ${name}"
+        [[ ${name} != *..* ]] || die "the archive contains an unexpected path: ${name}"
+    done <<< "${listing}"
+}
+
+atomic_symlink() {
+    local target="$1" link="$2" temporary
+    temporary="$(dirname -- "${link}")/.$(basename -- "${link}").tmp.$$"
+    ln -sfn -- "${target}" "${temporary}"
+    if mv --help 2>&1 | grep -q -- '--no-target-directory'; then
+        mv -Tf -- "${temporary}" "${link}"
+    else
+        rm -f -- "${link}"
+        mv -f -- "${temporary}" "${link}"
+    fi
+}
+
+systemctl_command() {
+    if [[ ${EUID} -eq 0 ]]; then
+        systemctl "$@"
+    else
+        systemctl --user "$@"
+    fi
+}
+
+service_is_active() {
+    command -v systemctl > /dev/null 2>&1 && systemctl_command is-active --quiet "${SERVICE_NAME}.service" 2> /dev/null
+}
+
+install_release() {
+    local archive="${TMP_DIR}/${ASSET_NAME}" asset_url target previous_target probe_output
+    asset_url="$(asset_field "${ASSET_NAME}" url)"
+    [[ -n ${asset_url} ]] || die "release ${RELEASE_TAG} has no build named ${ASSET_NAME}. Builds for ${RUNTIME} may not be published; see https://github.com/${REPO}/releases/tag/${RELEASE_TAG}"
+
+    log "Downloading ${ASSET_NAME}"
+    download_asset "${asset_url}" "${archive}"
+    verify_archive "${archive}"
+    validate_archive_entries "${archive}"
+
+    STAGING_DIR="${PREFIX}/releases/.staging-${VERSION}-$$"
+    rm -rf -- "${STAGING_DIR}"
+    mkdir -p -- "${STAGING_DIR}"
+    tar -xzf "${archive}" -C "${STAGING_DIR}" --no-same-owner --no-same-permissions
+
+    [[ -f "${STAGING_DIR}/${EXECUTABLE}" ]] || die "the archive does not contain ${EXECUTABLE}"
+    chmod 0755 -- "${STAGING_DIR}/${EXECUTABLE}"
+    if [[ -f "${STAGING_DIR}/${SCRIPT_NAME}" ]]; then
+        chmod 0755 -- "${STAGING_DIR}/${SCRIPT_NAME}"
+    fi
+    chmod -R go-w -- "${STAGING_DIR}"
+
+    if ! probe_output="$(timeout 60 "${STAGING_DIR}/${EXECUTABLE}" --version 2>&1)"; then
+        die "the downloaded ${EXECUTABLE} does not run on this machine: ${probe_output}"
+    fi
+    log "Verified that the new build starts: ${probe_output}"
+
+    printf '%s\n' "${VERSION}" > "${STAGING_DIR}/VERSION"
+    chmod 0644 -- "${STAGING_DIR}/VERSION"
+
+    target="${PREFIX}/releases/${VERSION}"
+    previous_target=""
+    if [[ -e ${target} ]]; then
+        previous_target="${PREFIX}/releases/.replaced-${VERSION}-$$"
+        mv -- "${target}" "${previous_target}"
+    fi
+    mv -- "${STAGING_DIR}" "${target}"
+    STAGING_DIR=""
+
+    atomic_symlink "releases/${VERSION}" "${PREFIX}/current"
+
+    if [[ -n ${previous_target} ]]; then
+        rm -rf -- "${previous_target}"
+    fi
+
+    mkdir -p -- "${BIN_DIR}"
+    atomic_symlink "${PREFIX}/current/${EXECUTABLE}" "${BIN_DIR}/hnsqlite"
+}
+
+prune_releases() {
+    local current_target name
+    local -a versions=()
+    current_target="$(readlink -- "${PREFIX}/current" 2> /dev/null || true)"
+    current_target="${current_target##*/}"
+
+    for name in "${PREFIX}"/releases/.staging-* "${PREFIX}"/releases/.replaced-*; do
+        if [[ -e ${name} ]]; then
+            rm -rf -- "${name}"
+        fi
+    done
+
+    for name in "${PREFIX}"/releases/*/; do
+        name="${name%/}"
+        name="${name##*/}"
+        if [[ ${name} =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            versions+=("${name}")
+        fi
+    done
+
+    if [[ ${#versions[@]} -le ${KEEP} ]]; then
+        return 0
+    fi
+
+    local -a sorted=()
+    mapfile -t sorted < <(printf '%s\n' "${versions[@]}" | sort -t. -k1,1n -k2,2n -k3,3n)
+
+    local remove_count=$((${#sorted[@]} - KEEP)) index
+    for ((index = 0; index < remove_count; index++)); do
+        name="${sorted[index]}"
+        if [[ ${name} != "${current_target}" ]]; then
+            log "Removing old release ${name}"
+            rm -rf -- "${PREFIX:?}/releases/${name}"
+        fi
+    done
+}
+
+install_service() {
+    [[ ${EUID} -eq 0 ]] || die "--install-service must be run as root"
+    command -v systemctl > /dev/null 2>&1 || die "--install-service needs systemd"
+
+    local source_unit="${PREFIX}/current/${UNIT_FILE}" destination="/etc/systemd/system/${SERVICE_NAME}.service"
+    [[ -f ${source_unit} ]] || die "the installed release does not contain ${UNIT_FILE}"
+
+    if ! id -u "${SERVICE_USER}" > /dev/null 2>&1; then
+        log "Creating system user ${SERVICE_USER}"
+        useradd --system --user-group --home-dir /var/lib/hnsqlite --no-create-home --shell /usr/sbin/nologin "${SERVICE_USER}"
+    fi
+
+    sed "s#${DEFAULT_ROOT_PREFIX}/#${PREFIX}/#g" "${source_unit}" > "${destination}.tmp"
+    chmod 0644 -- "${destination}.tmp"
+    mv -f -- "${destination}.tmp" "${destination}"
+
+    systemctl daemon-reload
+    systemctl enable "${SERVICE_NAME}.service"
+    systemctl restart "${SERVICE_NAME}.service"
+    notice "Installed, enabled and started ${SERVICE_NAME}.service. Follow it with: journalctl -u ${SERVICE_NAME} -f"
+}
+
+restart_service() {
+    if [[ ${RESTART} -eq 1 ]] && service_is_active; then
+        log "Restarting ${SERVICE_NAME}.service"
+        if systemctl_command restart "${SERVICE_NAME}.service"; then
+            notice "Restarted ${SERVICE_NAME}.service"
+        else
+            warn "could not restart ${SERVICE_NAME}.service; it keeps running the previous release until restarted"
+        fi
+    fi
+}
+
+main() {
+    parse_arguments "$@"
+    check_dependencies
+    resolve_locations
+    detect_runtime
+
+    TMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/hnsqlite-install.XXXXXXXXXX")"
+    configure_curl
+    fetch_release
+
+    local current
+    current="$(installed_version)"
+
+    if [[ ${CHECK_ONLY} -eq 1 ]]; then
+        if [[ ${current} == "${VERSION}" ]] || version_is_newer "${current}" "${VERSION}"; then
+            notice "${APP_NAME} ${current} is installed and up to date"
+        elif [[ -z ${current} ]]; then
+            notice "${APP_NAME} is not installed in ${PREFIX}; ${VERSION} is available"
+        else
+            notice "Update available: ${current} -> ${VERSION}"
+        fi
+        return 0
+    fi
+
+    if ! mkdir -p -- "${PREFIX}/releases" 2> /dev/null || [[ ! -w ${PREFIX} ]]; then
+        die "cannot write to ${PREFIX}. Run as root (sudo) or choose another folder with --prefix."
+    fi
+
+    exec 9> "${PREFIX}/.install.lock"
+    if ! flock --nonblock 9; then
+        log "Another installation is running in ${PREFIX}; nothing to do"
+        return 0
+    fi
+
+    current="$(installed_version)"
+
+    if [[ ${current} == "${VERSION}" && ${FORCE} -eq 0 ]]; then
+        log "${APP_NAME} ${VERSION} is already installed in ${PREFIX}"
+    elif [[ -z ${TAG} && ${FORCE} -eq 0 ]] && version_is_newer "${current}" "${VERSION}"; then
+        log "${APP_NAME} ${current} is newer than the newest available release ${VERSION}; nothing to do"
+    else
+        install_release
+        if [[ -z ${current} ]]; then
+            notice "Installed ${APP_NAME} ${VERSION} in ${PREFIX}"
+            notice "Run it with: ${BIN_DIR}/hnsqlite (use --paths to see where data is stored)"
+            notice "Keep it updated with: ${PREFIX}/current/${SCRIPT_NAME} --quiet"
+        else
+            notice "Updated ${APP_NAME} from ${current} to ${VERSION}"
+        fi
+        if [[ ${INSTALL_SERVICE} -eq 0 ]]; then
+            restart_service
+        fi
+    fi
+
+    if [[ ${INSTALL_SERVICE} -eq 1 ]]; then
+        install_service
+    fi
+
+    prune_releases
+}
+
+main "$@"
+
+
+
 ===============================================================================
-EXPORT COMPLETED: 12/15/2026 09:44:08
-Total Files Exported: 59
+EXPORT COMPLETED: 12/15/2026 10:26:21
+Total Files Exported: 75
 Output File: .\docs\llm\dump.txt
 ===============================================================================
