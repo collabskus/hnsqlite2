@@ -4,10 +4,12 @@ on:
   push:
     branches:
       - main
+  schedule:
+    - cron: "41 11 * * *"
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: release-${{ github.sha }}
@@ -18,19 +20,53 @@ jobs:
     name: Create release
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: write
     outputs:
       version: ${{ steps.version.outputs.version }}
       tag: ${{ steps.version.outputs.tag }}
+      skip: ${{ steps.existing.outputs.skip }}
     steps:
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Look for an existing release of this commit
+        id: existing
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TARGET: ${{ github.sha }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          existing="$(gh api --paginate "repos/${GH_REPO}/git/matching-refs/tags/v" --jq '.[] | select(.object.sha == env.TARGET) | .ref' | head -n 1)"
+          if [ "${EVENT}" = "schedule" ] && [ -n "${existing}" ]; then
+            echo "Commit ${TARGET} is already released as ${existing}; nothing to do."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check installer script
+        if: steps.existing.outputs.skip != 'true'
+        shell: bash
+        run: shellcheck --severity=style packaging/linux/install-hnsqlite.sh
+
       - name: Compute version
+        if: steps.existing.outputs.skip != 'true'
         id: version
         shell: bash
+        env:
+          RUN_NUMBER: ${{ github.run_number }}
         run: |
-          version="2.0.${{ github.run_number }}"
+          version="2.0.${RUN_NUMBER}"
           echo "version=${version}" >> "$GITHUB_OUTPUT"
           echo "tag=v${version}" >> "$GITHUB_OUTPUT"
 
       - name: Create full release
+        if: steps.existing.outputs.skip != 'true'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -49,11 +85,27 @@ jobs:
               --latest
           fi
 
+      - name: Attach installer script
+        if: steps.existing.outputs.skip != 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          mkdir -p artifacts
+          cp packaging/linux/install-hnsqlite.sh artifacts/install-hnsqlite.sh
+          (cd artifacts && sha256sum install-hnsqlite.sh > install-hnsqlite.sh.sha256)
+          gh release upload "$TAG" artifacts/install-hnsqlite.sh artifacts/install-hnsqlite.sh.sha256 --clobber
+
   windows:
     name: Windows
     needs: prepare
+    if: needs.prepare.outputs.skip != 'true'
     permissions:
       contents: write
+      id-token: write
+      attestations: write
     uses: ./.github/workflows/build-platform.yml
     with:
       platform: windows
@@ -65,21 +117,27 @@ jobs:
   linux:
     name: Linux
     needs: prepare
+    if: needs.prepare.outputs.skip != 'true'
     permissions:
       contents: write
+      id-token: write
+      attestations: write
     uses: ./.github/workflows/build-platform.yml
     with:
       platform: linux
       runner: ubuntu-latest
-      runtimes: '["linux-x64","linux-arm64","linux-musl-x64"]'
+      runtimes: '["linux-x64","linux-arm64","linux-arm","linux-musl-x64","linux-musl-arm64"]'
       version: ${{ needs.prepare.outputs.version }}
       tag: ${{ needs.prepare.outputs.tag }}
 
   macos:
-    name: macOS
+    name: macOS (optional)
     needs: prepare
+    if: needs.prepare.outputs.skip != 'true'
     permissions:
       contents: write
+      id-token: write
+      attestations: write
     uses: ./.github/workflows/build-platform.yml
     with:
       platform: macos
@@ -87,3 +145,4 @@ jobs:
       runtimes: '["osx-arm64","osx-x64"]'
       version: ${{ needs.prepare.outputs.version }}
       tag: ${{ needs.prepare.outputs.tag }}
+      optional: true

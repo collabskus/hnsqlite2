@@ -18,9 +18,13 @@ on:
       tag:
         type: string
         required: true
+      optional:
+        type: boolean
+        required: false
+        default: false
 
 permissions:
-  contents: write
+  contents: read
 
 env:
   DOTNET_NOLOGO: true
@@ -32,9 +36,18 @@ jobs:
     name: Test on ${{ inputs.platform }}
     runs-on: ${{ inputs.runner }}
     timeout-minutes: 30
+    continue-on-error: ${{ inputs.optional }}
+    permissions:
+      contents: read
+    outputs:
+      passed: ${{ steps.result.outputs.passed }}
+    env:
+      VERSION: ${{ inputs.version }}
     steps:
       - name: Check out
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Set up .NET
         uses: actions/setup-dotnet@v6
@@ -45,25 +58,41 @@ jobs:
         run: dotnet restore HnSqlite.slnx
 
       - name: Build
-        run: dotnet build HnSqlite.slnx --configuration Release --no-restore -p:Version=${{ inputs.version }}
+        shell: bash
+        run: dotnet build HnSqlite.slnx --configuration Release --no-restore "-p:Version=${VERSION}"
 
       - name: Test
         run: dotnet test --solution HnSqlite.slnx --configuration Release --no-build
 
+      - name: Record result
+        id: result
+        shell: bash
+        run: echo "passed=true" >> "$GITHUB_OUTPUT"
+
   publish:
     name: Publish ${{ matrix.runtime }}
     needs: test
+    if: needs.test.outputs.passed == 'true'
     runs-on: ${{ inputs.runner }}
     timeout-minutes: 30
+    continue-on-error: ${{ inputs.optional }}
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
     strategy:
       fail-fast: false
       matrix:
         runtime: ${{ fromJSON(inputs.runtimes) }}
     env:
+      RUNTIME: ${{ matrix.runtime }}
+      VERSION: ${{ inputs.version }}
       ARCHIVE_BASE: hnsqlite-${{ inputs.version }}-${{ matrix.runtime }}
     steps:
       - name: Check out
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Set up .NET
         uses: actions/setup-dotnet@v6
@@ -75,23 +104,47 @@ jobs:
         run: >
           dotnet publish HnSqlite.Console/HnSqlite.Console.csproj
           --configuration Release
-          --runtime ${{ matrix.runtime }}
+          --runtime "${RUNTIME}"
           --self-contained true
-          --output "artifacts/publish/${{ matrix.runtime }}"
+          --output "artifacts/publish/${RUNTIME}"
           -p:PublishSingleFile=true
-          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:IncludeNativeLibrariesForSelfExtract=false
           -p:DebugType=embedded
-          -p:Version=${{ inputs.version }}
+          "-p:Version=${VERSION}"
+
+      - name: Add Linux installer and systemd unit
+        if: startsWith(matrix.runtime, 'linux-')
+        shell: bash
+        run: |
+          cp packaging/linux/install-hnsqlite.sh packaging/linux/hnsqlite.service "artifacts/publish/${RUNTIME}/"
+          chmod 0755 "artifacts/publish/${RUNTIME}/install-hnsqlite.sh" "artifacts/publish/${RUNTIME}/HnSqlite.Console"
+          chmod 0644 "artifacts/publish/${RUNTIME}/hnsqlite.service"
 
       - name: Package zip
         if: runner.os == 'Windows'
         shell: pwsh
-        run: Compress-Archive -Path "artifacts/publish/${{ matrix.runtime }}/*" -DestinationPath "artifacts/${env:ARCHIVE_BASE}.zip"
+        run: |
+          Compress-Archive -Path "artifacts/publish/${env:RUNTIME}/*" -DestinationPath "artifacts/${env:ARCHIVE_BASE}.zip"
+          $hash = (Get-FileHash -Algorithm SHA256 "artifacts/${env:ARCHIVE_BASE}.zip").Hash.ToLowerInvariant()
+          [System.IO.File]::WriteAllText("artifacts/${env:ARCHIVE_BASE}.zip.sha256", "$hash  ${env:ARCHIVE_BASE}.zip`n")
 
       - name: Package tarball
         if: runner.os != 'Windows'
         shell: bash
-        run: tar -czf "artifacts/${ARCHIVE_BASE}.tar.gz" -C "artifacts/publish/${{ matrix.runtime }}" .
+        run: |
+          chmod 0755 "artifacts/publish/${RUNTIME}/HnSqlite.Console"
+          tar --version | grep -q GNU && owner_flags=(--owner=0 --group=0 --numeric-owner) || owner_flags=(--uid 0 --gid 0)
+          tar "${owner_flags[@]}" -czf "artifacts/${ARCHIVE_BASE}.tar.gz" -C "artifacts/publish/${RUNTIME}" .
+          if command -v sha256sum > /dev/null; then
+            (cd artifacts && sha256sum "${ARCHIVE_BASE}.tar.gz" > "${ARCHIVE_BASE}.tar.gz.sha256")
+          else
+            (cd artifacts && shasum -a 256 "${ARCHIVE_BASE}.tar.gz" > "${ARCHIVE_BASE}.tar.gz.sha256")
+          fi
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v3
+        with:
+          subject-path: artifacts/${{ env.ARCHIVE_BASE }}.*
 
       - name: Upload workflow artifact
         uses: actions/upload-artifact@v7

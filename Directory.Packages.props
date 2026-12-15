@@ -5,7 +5,6 @@
   <ItemGroup>
     <PackageVersion Include="Microsoft.Data.Sqlite" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Hosting" Version="11.0.1" />
-    <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Hosting.Systemd" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Hosting.WindowsServices" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Logging" Version="11.0.1" />

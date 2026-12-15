@@ -42,6 +42,7 @@ centrally in `Directory.Packages.props`; project files list packages without ver
   | 2000–2999 | Storage |
   | 3000–3999 | Ingestion |
   | 4000–4999 | Worker |
+  | 5000–5999 | Startup and file locations |
 
 - **Options are validated.** Every new setting gets a default, a rule in the validator, a
   test, and a row in [configuration.md](configuration.md).
@@ -52,6 +53,23 @@ centrally in `Directory.Packages.props`; project files list packages without ver
 - **File names keep their case.** The main development machine runs Windows, where a
   case-only rename is invisible to the file system and confuses Git. Choose a new name
   instead.
+
+## File locations
+
+Never resolve a path against the current working directory. Relative paths go through
+`HnSqlitePaths` (`ResolveDataFile` for files that hold data, `ResolveStateDirectory` for
+logs and other state) via an `IPostConfigureOptions<T>`, so options always carry absolute
+paths by the time a component reads them. See [configuration.md](configuration.md#file-locations).
+
+## Linux packaging
+
+`packaging/linux/install-hnsqlite.sh` and `packaging/linux/hnsqlite.service` are copied into
+every Linux release archive. Both must keep LF line endings (enforced by `.gitattributes`).
+CI runs ShellCheck on the script and `systemd-analyze verify` on the unit:
+
+```bash
+shellcheck --severity=style packaging/linux/install-hnsqlite.sh
+```
 
 ## Adding a setting
 

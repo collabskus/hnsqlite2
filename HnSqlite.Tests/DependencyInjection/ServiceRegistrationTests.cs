@@ -1,8 +1,10 @@
 using HnSqlite.Core.Configuration;
 using HnSqlite.Core.DependencyInjection;
+using HnSqlite.Core.Diagnostics;
 using HnSqlite.Core.HackerNews;
 using HnSqlite.Core.Ingestion;
 using HnSqlite.Core.Logging;
+using HnSqlite.Core.Paths;
 using HnSqlite.Core.Storage;
 using HnSqlite.Tests.Infrastructure;
 using Microsoft.Extensions.Configuration;
@@ -29,6 +31,7 @@ public sealed class ServiceRegistrationTests : IDisposable
         Assert.NotNull(provider.GetRequiredService<ItemIngestor>());
         Assert.Same(TimeProvider.System, provider.GetRequiredService<TimeProvider>());
         Assert.Contains(provider.GetServices<IHostedService>(), static service => service is IngestionWorker);
+        Assert.Contains(provider.GetServices<IHostedService>(), static service => service is StartupReporter);
     }
 
     [Fact]
@@ -93,6 +96,9 @@ public sealed class ServiceRegistrationTests : IDisposable
 
         Assert.Single(services, static descriptor => descriptor.ServiceType == typeof(ItemStore));
         Assert.Single(services, static descriptor => descriptor.ServiceType == typeof(IValidateOptions<HnSqliteOptions>));
+        Assert.Single(services, static descriptor => descriptor.ServiceType == typeof(IPostConfigureOptions<HnSqliteOptions>));
+        Assert.Single(services, static descriptor => descriptor.ImplementationType == typeof(StartupReporter));
+        Assert.Single(services, static descriptor => descriptor.ServiceType == typeof(HnSqlitePaths));
     }
 
     [Fact]
@@ -124,6 +130,7 @@ public sealed class ServiceRegistrationTests : IDisposable
             ["HnSqlite:RetryBaseDelay"] = "00:00:00.010",
             ["FileLogging:Directory"] = logDirectory,
         });
+        builder.Services.AddSingleton(TestPaths.Create(_directory));
         builder.Services.AddHnSqlite(builder.Configuration);
         builder.Logging.AddHnSqliteFileLogging(builder.Configuration);
 
@@ -150,6 +157,7 @@ public sealed class ServiceRegistrationTests : IDisposable
 
         var configuration = new ConfigurationBuilder().AddInMemoryCollection(values).Build();
         var services = new ServiceCollection();
+        services.AddSingleton(TestPaths.Create(_directory));
         services.AddLogging(logging => logging.AddHnSqliteFileLogging(configuration));
         services.AddHnSqlite(configuration);
 

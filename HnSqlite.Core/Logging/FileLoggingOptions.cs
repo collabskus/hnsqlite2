@@ -1,3 +1,5 @@
+using HnSqlite.Core.Paths;
+
 namespace HnSqlite.Core.Logging;
 
 public sealed class FileLoggingOptions
@@ -7,6 +9,8 @@ public sealed class FileLoggingOptions
     public bool Enabled { get; set; } = true;
 
     public string Directory { get; set; } = "logs";
+
+    public PathLocation DirectoryLocation { get; internal set; }
 
     public int RetainedFileCountLimit { get; set; } = 14;
 

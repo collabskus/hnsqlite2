@@ -33,6 +33,7 @@ test. Each test exercises real components:
 | Time | `TimeProvider.System` with short intervals and delays |
 | Logging | `NullLogger<T>` for components, real files for the file logger |
 | Configuration and DI | Real `ConfigurationBuilder`, `ServiceCollection` and generic host |
+| File locations | Real folders; an unwritable location is simulated with a regular file where a folder is expected, which fails on every OS and even as root |
 
 `HackerNewsTestServer` can also inject behaviour that the real API shows occasionally:
 transient `503` responses, fixed status codes, slow responses and ids that return `null`.
@@ -52,6 +53,8 @@ It counts requests per path so tests can assert how many calls were made.
 | Background worker: start, later ticks, failed cycles, graceful stop | `IngestionWorkerTests` |
 | File logging: format, naming, append, roll-over, retention, concurrency | `FileLog*Tests`, `FileLoggerProviderTests` |
 | Service registration and an end-to-end host run | `ServiceRegistrationTests` |
+| XDG and Windows folder selection, path resolution, fallback to the executable folder | `HnSqlitePathsTests` |
+| Startup report, stray database warning, options path resolution | `StartupReporterTests` |
 
 ## Live API test
 

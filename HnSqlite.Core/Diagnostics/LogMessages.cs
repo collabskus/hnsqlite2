@@ -1,3 +1,4 @@
+using HnSqlite.Core.Paths;
 using Microsoft.Extensions.Logging;
 
 namespace HnSqlite.Core.Diagnostics;
@@ -6,6 +7,15 @@ internal static partial class LogMessages
 {
     [LoggerMessage(EventId = 1000, Level = LogLevel.Warning, Message = "Transient failure while requesting {Operation} on attempt {Attempt}; retrying in {Delay}")]
     public static partial void TransientRequestFailure(this ILogger logger, string operation, int attempt, TimeSpan delay, Exception exception);
+
+    [LoggerMessage(EventId = 5000, Level = LogLevel.Information, Message = "Application folder {ApplicationDirectory}; user configuration {ConfigurationFile} (exists: {ConfigurationFileExists}); database {DatabasePath} ({DatabaseLocation})")]
+    public static partial void StorageLocations(this ILogger logger, string applicationDirectory, string configurationFile, bool configurationFileExists, string databasePath, PathLocation databaseLocation);
+
+    [LoggerMessage(EventId = 5001, Level = LogLevel.Warning, Message = "The database is stored next to the executable at {DatabasePath} instead of the standard data folder {DataDirectory}, because a database already exists there or the standard folder is not writable")]
+    public static partial void UsingApplicationDirectory(this ILogger logger, string dataDirectory, string databasePath);
+
+    [LoggerMessage(EventId = 5002, Level = LogLevel.Warning, Message = "Found {StrayPath} in the working directory, but this database is not used. HnSqlite stores its database at {DatabasePath}. Stop HnSqlite and move the file there to keep that archive")]
+    public static partial void StrayDatabaseFound(this ILogger logger, string strayPath, string databasePath);
 
     [LoggerMessage(EventId = 2000, Level = LogLevel.Information, Message = "Applied database migration {Version}: {Description}")]
     public static partial void MigrationApplied(this ILogger logger, int version, string description);

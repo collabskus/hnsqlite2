@@ -8,22 +8,27 @@ and runs the host.
 
 ```
 HnSqlite.Console/Program.cs
+  ├─ HnSqlitePaths                    XDG / Windows folders, executable-folder fallback
   └─ Host (configuration, logging, systemd and Windows service integration)
        ├─ AddHnSqlite(...)             HnSqlite.Core.DependencyInjection
-       │    ├─ HnSqliteOptions         + HnSqliteOptionsValidator (validated on start)
+       │    ├─ HnSqliteOptions         + HnSqliteOptionsPathResolver, HnSqliteOptionsValidator
+       │    ├─ StartupReporter         logs where configuration and the database live
        │    ├─ HttpClient (keyed)      SocketsHttpHandler, timeout, user agent
        │    ├─ HackerNewsClient        maxitem.json and item/{id}.json with retries
        │    ├─ ItemStore               SQLite schema, migrations, batched writes
        │    ├─ ItemIngestor            one ingestion cycle
        │    └─ IngestionWorker         BackgroundService that repeats the cycle
        └─ AddHnSqliteFileLogging(...)
-            ├─ FileLoggingOptions      + FileLoggingOptionsValidator
+            ├─ FileLoggingOptions      + FileLoggingOptionsPathResolver, FileLoggingOptionsValidator
             └─ FileLoggerProvider      channel-backed, rolling, size and retention limits
 ```
 
 | Type | Responsibility |
 | --- | --- |
 | `HnSqliteOptions` | Settings bound from the `HnSqlite` configuration section |
+| `HnSqlitePaths` | Knows the executable, configuration, data and state folders; resolves relative paths and falls back to the executable folder |
+| `HnSqliteOptionsPathResolver` | Post-configures `DatabasePath` into an absolute path |
+| `StartupReporter` | Logs the file locations on start and warns about a database left in the working directory |
 | `HackerNewsClient` | Typed access to the API, source-generated JSON, retry with back-off |
 | `TransientFailurePolicy` | Decides which failures are worth retrying and how long to wait |
 | `HackerNewsJsonContext` | `System.Text.Json` source generator context for the API payloads |
@@ -31,7 +36,7 @@ HnSqlite.Console/Program.cs
 | `SchemaMigrations` | Ordered list of schema changes keyed by `PRAGMA user_version` |
 | `ItemIngestor` | Runs a single cycle: discover, retry, fetch, store |
 | `IngestionWorker` | Initializes the database, then runs a cycle on every timer tick |
-| `FileLoggerProvider` | Writes log entries to `logs/logs-yyyy-MM-dd.txt` in the background |
+| `FileLoggerProvider` | Writes log entries to `logs-yyyy-MM-dd.txt` in the log folder in the background |
 
 ## The ingestion cycle
 

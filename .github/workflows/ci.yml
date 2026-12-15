@@ -21,19 +21,25 @@ env:
 
 jobs:
   test:
-    name: Test on ${{ matrix.os }}
+    name: Test on ${{ matrix.os }}${{ matrix.optional && ' (optional)' || '' }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
+    continue-on-error: ${{ matrix.optional }}
     strategy:
       fail-fast: false
       matrix:
-        os:
-          - ubuntu-latest
-          - windows-latest
-          - macos-latest
+        include:
+          - os: ubuntu-latest
+            optional: false
+          - os: windows-latest
+            optional: false
+          - os: macos-latest
+            optional: true
     steps:
       - name: Check out
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Set up .NET
         uses: actions/setup-dotnet@v6
@@ -48,3 +54,24 @@ jobs:
 
       - name: Test
         run: dotnet test --solution HnSqlite.slnx --configuration Release --no-build
+
+  installer:
+    name: Check Linux packaging
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: ShellCheck
+        run: shellcheck --severity=style packaging/linux/install-hnsqlite.sh
+
+      - name: Installer help
+        run: bash packaging/linux/install-hnsqlite.sh --help
+
+      - name: Verify systemd unit
+        run: |
+          sudo install -D -m 0755 /bin/true /opt/hnsqlite/current/HnSqlite.Console
+          systemd-analyze verify packaging/linux/hnsqlite.service

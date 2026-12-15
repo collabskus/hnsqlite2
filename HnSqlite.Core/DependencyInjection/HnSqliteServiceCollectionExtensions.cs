@@ -1,10 +1,13 @@
 using HnSqlite.Core.Configuration;
+using HnSqlite.Core.Diagnostics;
 using HnSqlite.Core.HackerNews;
 using HnSqlite.Core.Ingestion;
+using HnSqlite.Core.Paths;
 using HnSqlite.Core.Storage;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 
 namespace HnSqlite.Core.DependencyInjection;
@@ -21,6 +24,8 @@ public static class HnSqliteServiceCollectionExtensions
             .Bind(configuration.GetSection(HnSqliteOptions.SectionName))
             .ValidateOnStart();
 
+        services.TryAddSingleton<HnSqlitePaths>(static _ => HnSqlitePaths.FromEnvironment());
+        services.TryAddEnumerable(ServiceDescriptor.Singleton<IPostConfigureOptions<HnSqliteOptions>, HnSqliteOptionsPathResolver>());
         services.TryAddEnumerable(ServiceDescriptor.Singleton<IValidateOptions<HnSqliteOptions>, HnSqliteOptionsValidator>());
         services.TryAddSingleton(TimeProvider.System);
         services.TryAddKeyedSingleton<HttpClient>(
@@ -29,6 +34,7 @@ public static class HnSqliteServiceCollectionExtensions
         services.TryAddSingleton<HackerNewsClient>();
         services.TryAddSingleton<ItemStore>();
         services.TryAddSingleton<ItemIngestor>();
+        services.TryAddEnumerable(ServiceDescriptor.Singleton<IHostedService, StartupReporter>());
         services.AddHostedService<IngestionWorker>();
 
         return services;

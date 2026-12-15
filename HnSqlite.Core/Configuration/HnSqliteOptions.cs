@@ -1,3 +1,5 @@
+using HnSqlite.Core.Paths;
+
 namespace HnSqlite.Core.Configuration;
 
 public sealed class HnSqliteOptions
@@ -7,6 +9,8 @@ public sealed class HnSqliteOptions
     public Uri BaseAddress { get; set; } = new("https://hacker-news.firebaseio.com/v0/");
 
     public string DatabasePath { get; set; } = "hackernews.sqlite";
+
+    public PathLocation DatabaseLocation { get; internal set; }
 
     public TimeSpan PollInterval { get; set; } = TimeSpan.FromSeconds(30);
 

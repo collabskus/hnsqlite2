@@ -10,7 +10,7 @@ or import is needed.
    creates `IngestionState` and `FailedItems`. Existing rows get `Deleted = 0` and
    `Dead = 0`. This takes a moment even for very large files.
 3. Ingestion resumes after the highest id in `Items`, exactly like 1.x did on restart.
-4. The file logger opens today's `logs/logs-yyyy-MM-dd.txt` and appends to it.
+4. The file logger opens today's `logs-yyyy-MM-dd.txt` in the log folder and appends to it.
 
 ## Before you upgrade
 
@@ -24,6 +24,17 @@ or import is needed.
 - **Stop 1.x.** Do not run both versions against the same file at the same time; both would
   fetch and write the same items.
 
+## Where 2.x looks for the database
+
+1.x created `hackernews.sqlite` in the working directory. 2.x does not use the working
+directory at all: it uses the standard data folder (for example
+`~/.local/share/hnsqlite/` or `/var/lib/hnsqlite/` for the packaged service), or the
+folder of the executable as a fallback. Move the 1.x file there before the first start, or
+point `HnSqlite:DatabasePath` at it with an absolute path. If you forget, 2.x starts a new
+empty archive and logs a warning naming the old file it found in the working directory.
+The README section [Using an existing database](../README.md#using-an-existing-database)
+has the exact commands.
+
 ## Steps for a `dotnet run` systemd unit
 
 ```bash
@@ -33,10 +44,12 @@ cp hackernews.sqlite ~/hackernews-v1-backup.sqlite
 mkdir -p ~/hnsqlite-v1-logs && mv logs/*.txt ~/hnsqlite-v1-logs/
 ```
 
-Then either point the unit at a published 2.x build with
-`WorkingDirectory` set to the folder that holds `hackernews.sqlite`, as described in
-[operations.md](operations.md), or update the checkout to 2.x and keep `dotnet run`. The
-.NET 11 SDK must be installed for `dotnet run`.
+The recommended path is the packaged service: install it with
+`sudo bash install-hnsqlite.sh --install-service` as described in the
+[README](../README.md#install-on-debian-13-trixie), disable the old unit, and copy the
+backup into `/var/lib/hnsqlite/hackernews.sqlite`. If you prefer to keep `dotnet run`,
+add `--HnSqlite:DatabasePath=/absolute/path/to/hackernews.sqlite` to the command so that
+the existing file is used. The .NET 11 SDK must be installed for `dotnet run`.
 
 ```bash
 sudo systemctl start hnsqlite
@@ -60,7 +73,8 @@ You should see `Applied database migration 2`, followed by
 | Dead items | Stored without a flag | Stored with `Dead = 1` |
 | Errors | Message only | Full exception in the log; transient HTTP errors retried |
 | Logging | Every item at full volume, unbounded files | Summary per cycle, rolling and bounded files |
-| Configuration | Constants in code | `appsettings.json`, environment, command line |
+| Configuration | Constants in code | `appsettings.json` (shipped and per-user), environment, command line |
+| File locations | Working directory | XDG base directories or Windows known folders, executable folder as fallback |
 | Shutdown | Process killed | Graceful, in-flight work cancelled cleanly |
 
 ## Rolling back
