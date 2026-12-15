@@ -1,7 +1,7 @@
 
 ===============================================================================
 ASP.NET PROJECT EXPORT
-Generated: 12/15/2026 10:25:46
+Generated: 12/15/2026 10:39:21
 Project Path: C:\Users\kushal\source\repos\hnsqlite-sha256
 ===============================================================================
 
@@ -742,7 +742,7 @@ updates:
 ================================================================================
 FILE: :\Users\kushal\source\repos\hnsqlite-sha256\.github\workflows\build-platform.yml
 SIZE: 5.04 KB
-MODIFIED: 12/15/2026 10:25:18
+MODIFIED: 12/15/2026 10:29:53
 ================================================================================
 
 name: Build platform
@@ -889,7 +889,7 @@ jobs:
           fi
 
       - name: Attest build provenance
-        uses: actions/attest-build-provenance@v3
+        uses: actions/attest-build-provenance@v4
         with:
           subject-path: artifacts/${{ env.ARCHIVE_BASE }}.*
 
@@ -999,7 +999,7 @@ jobs:
 ================================================================================
 FILE: :\Users\kushal\source\repos\hnsqlite-sha256\.github\workflows\dependabot-auto-merge.yml
 SIZE: 0.93 KB
-MODIFIED: 12/15/2026 10:25:18
+MODIFIED: 12/15/2026 10:29:53
 ================================================================================
 
 name: Dependabot auto-merge
@@ -1022,7 +1022,7 @@ jobs:
     steps:
       - name: Read Dependabot metadata
         id: metadata
-        uses: dependabot/fetch-metadata@v2
+        uses: dependabot/fetch-metadata@v3
         with:
           github-token: ${{ github.token }}
 
@@ -1708,12 +1708,12 @@ MODIFIED: 12/15/2026 10:25:18
 ================================================================================
 FILE: :\Users\kushal\source\repos\hnsqlite-sha256\global.json
 SIZE: 0.18 KB
-MODIFIED: 12/14/2026 15:27:49
+MODIFIED: 12/15/2026 10:29:53
 ================================================================================
 
 {
   "sdk": {
-    "version": "11.0.100",
+    "version": "11.0.101",
     "rollForward": "latestFeature",
     "allowPrerelease": false
   },
@@ -7893,7 +7893,7 @@ main "$@"
 
 
 ===============================================================================
-EXPORT COMPLETED: 12/15/2026 10:26:21
+EXPORT COMPLETED: 12/15/2026 10:39:48
 Total Files Exported: 75
 Output File: .\docs\llm\dump.txt
 ===============================================================================
