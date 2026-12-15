@@ -757,4 +757,6 @@ The following sources were used:
 The given project `HnSqlite.Console` has no updates given the current sources.
 The given project `HnSqlite.Core` has no updates given the current sources.
 The given project `HnSqlite.Tests` has no updates given the current sources.
-PS C:\Users\kushal\source\repos\hnsqlite-sha256>
+PS C:\Users\kushal\source\repos\hnsqlite-sha256> git am --3way C:\Users\kushal\Downloads\hnsqlite2-xdg-installer.patch
+Applying: Add XDG file locations, Linux installer and release hardening
+PS C:\Users\kushal\source\repos\hnsqlite-sha256>                                                                                                                                                                                                                                                                                                                                                                                  
