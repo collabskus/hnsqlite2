@@ -1,7 +1,7 @@
 
 ===============================================================================
 ASP.NET PROJECT EXPORT
-Generated: 12/15/2026 09:28:49
+Generated: 12/15/2026 09:43:37
 Project Path: C:\Users\kushal\source\repos\hnsqlite-sha256
 ===============================================================================
 
@@ -45,6 +45,7 @@ C:\USERS\KUSHAL\SOURCE\REPOS\HNSQLITE-SHA256
 |       |   
 |       \---claude
 |               1.md
+|               2.md
 |               
 +---HnSqlite.Console
 |   |   appsettings.json
@@ -5807,7 +5808,7 @@ MODIFIED: 12/14/2026 15:27:49
 
 
 ===============================================================================
-EXPORT COMPLETED: 12/15/2026 09:29:16
+EXPORT COMPLETED: 12/15/2026 09:44:08
 Total Files Exported: 59
 Output File: .\docs\llm\dump.txt
 ===============================================================================
