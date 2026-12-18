@@ -1,182 +1,5 @@
 PowerShell 7.7.1
-PS C:\Users\kushal> Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; Set-Location "C:\Users\kushal\source\repos\hnsqlite-sha256"; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git status; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git remote show origin; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git add .; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git commit --message "add all files"; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; .\export.ps1; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git add .; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git commit --message "add dump"; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git push origin --all; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git status; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; dotnet clean; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; dotnet build; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; dotnet package list; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; dotnet package list --outdated;
-2026-12-16-18-27-24
-2026-12-16-18-27-24
-On branch main
-Your branch is up to date with 'origin/main'.
-
-nothing to commit, working tree clean
-2026-12-16-18-27-24
-* remote origin
-  Fetch URL: https://github.com/collabskus/hnsqlite2.git
-  Push  URL: https://github.com/collabskus/hnsqlite2.git
-  HEAD branch: main
-  Remote branches:
-    dependabot/dotnet_sdk/dotnet-sdk-11.0.101           tracked
-    dependabot/github_actions/github-actions-dc1be89f4f tracked
-    main                                                tracked
-  Local branch configured for 'git pull':
-    main merges with remote main
-  Local ref configured for 'git push':
-    main pushes to main (up to date)
-2026-12-16-18-27-24
-2026-12-16-18-27-24
-On branch main
-Your branch is up to date with 'origin/main'.
-
-nothing to commit, working tree clean
-2026-12-16-18-27-24
-Starting project export...
-Project Path: .
-Output File: docs/llm/dump.txt
-Generating directory structure...
-Collecting files...
-Found 75 files to export
-Processing (1/75): :\Users\kushal\source\repos\hnsqlite-sha256\.gitattributes
-Processing (2/75): :\Users\kushal\source\repos\hnsqlite-sha256\.github\dependabot.yml
-Processing (3/75): :\Users\kushal\source\repos\hnsqlite-sha256\.github\workflows\build-platform.yml
-Processing (4/75): :\Users\kushal\source\repos\hnsqlite-sha256\.github\workflows\ci.yml
-Processing (5/75): :\Users\kushal\source\repos\hnsqlite-sha256\.github\workflows\dependabot-auto-merge.yml
-Processing (6/75): :\Users\kushal\source\repos\hnsqlite-sha256\.github\workflows\release.yml
-Processing (7/75): :\Users\kushal\source\repos\hnsqlite-sha256\.github\workflows\security.yml
-Processing (8/75): :\Users\kushal\source\repos\hnsqlite-sha256\.gitignore
-Processing (9/75): :\Users\kushal\source\repos\hnsqlite-sha256\Directory.Build.props
-Processing (10/75): :\Users\kushal\source\repos\hnsqlite-sha256\Directory.Packages.props
-Processing (11/75): :\Users\kushal\source\repos\hnsqlite-sha256\global.json
-Processing (12/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\ApplicationInfo.cs
-Processing (13/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\appsettings.json
-Processing (14/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\HnSqlite.Console.csproj
-Processing (15/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\PathReport.cs
-Processing (16/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\Program.cs
-Processing (17/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Configuration\HnSqliteOptions.cs
-Processing (18/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Configuration\HnSqliteOptionsPathResolver.cs
-Processing (19/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Configuration\HnSqliteOptionsValidator.cs
-Processing (20/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\DependencyInjection\FileLoggingBuilderExtensions.cs
-Processing (21/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\DependencyInjection\HnSqliteServiceCollectionExtensions.cs
-Processing (22/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Diagnostics\LogMessages.cs
-Processing (23/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Diagnostics\StartupReporter.cs
-Processing (24/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\HackerNews\HackerNewsClient.cs
-Processing (25/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\HackerNews\HackerNewsItem.cs
-Processing (26/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\HackerNews\HackerNewsJsonContext.cs
-Processing (27/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\HackerNews\TransientFailurePolicy.cs
-Processing (28/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\HnSqlite.Core.csproj
-Processing (29/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Ingestion\BatchOutcome.cs
-Processing (30/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Ingestion\IngestionResult.cs
-Processing (31/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Ingestion\IngestionWorker.cs
-Processing (32/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Ingestion\ItemIngestor.cs
-Processing (33/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Logging\FileLogEntry.cs
-Processing (34/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Logging\FileLogFormatter.cs
-Processing (35/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Logging\FileLogger.cs
-Processing (36/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Logging\FileLoggerProvider.cs
-Processing (37/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Logging\FileLoggingOptions.cs
-Processing (38/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Logging\FileLoggingOptionsPathResolver.cs
-Processing (39/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Logging\FileLoggingOptionsValidator.cs
-Processing (40/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Logging\FileLogNaming.cs
-Processing (41/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Paths\HnSqlitePaths.cs
-Processing (42/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Paths\HostFolders.cs
-Processing (43/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Paths\PathLocation.cs
-Processing (44/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Paths\ResolvedPath.cs
-Processing (45/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Storage\FailedItem.cs
-Processing (46/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Storage\ItemFailure.cs
-Processing (47/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Storage\ItemStore.cs
-Processing (48/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Storage\SchemaMigration.cs
-Processing (49/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Storage\SchemaMigrations.cs
-Processing (50/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Configuration\HnSqliteOptionsValidatorTests.cs
-Processing (51/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\DependencyInjection\ServiceRegistrationTests.cs
-Processing (52/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Diagnostics\StartupReporterTests.cs
-Processing (53/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\HackerNews\HackerNewsClientTests.cs
-Processing (54/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\HackerNews\HackerNewsJsonContextTests.cs
-Processing (55/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\HackerNews\TransientFailurePolicyTests.cs
-Processing (56/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\HnSqlite.Tests.csproj
-Processing (57/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Infrastructure\Eventually.cs
-Processing (58/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Infrastructure\HackerNewsTestServer.cs
-Processing (59/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Infrastructure\IngestionHarness.cs
-Processing (60/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Infrastructure\LegacyDatabase.cs
-Processing (61/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Infrastructure\SampleItems.cs
-Processing (62/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Infrastructure\TemporaryDirectory.cs
-Processing (63/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Infrastructure\TestPaths.cs
-Processing (64/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Infrastructure\TestSettings.cs
-Processing (65/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Ingestion\IngestionWorkerTests.cs
-Processing (66/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Ingestion\ItemIngestorTests.cs
-Processing (67/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Logging\FileLogFormatterTests.cs
-Processing (68/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Logging\FileLoggerProviderTests.cs
-Processing (69/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Logging\FileLoggingOptionsValidatorTests.cs
-Processing (70/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Logging\FileLogNamingTests.cs
-Processing (71/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Paths\HnSqlitePathsTests.cs
-Processing (72/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Storage\ItemStoreTests.cs
-Processing (73/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Storage\SchemaMigrationsTests.cs
-Processing (74/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\xunit.runner.json
-Processing (75/75): :\Users\kushal\source\repos\hnsqlite-sha256\packaging\linux\install-hnsqlite.sh
-
-Export completed successfully!
-Output file: .\docs\llm\dump.txt
-Total files exported: 75
-Output file size: 0.27 MB
-2026-12-16-18-27-45
-2026-12-16-18-27-46
-[main d5e67df] add dump
- 1 file changed, 2 insertions(+), 2 deletions(-)
-2026-12-16-18-27-46
-Enumerating objects: 9, done.
-Counting objects: 100% (9/9), done.
-Delta compression using up to 8 threads
-Compressing objects: 100% (5/5), done.
-Writing objects: 100% (5/5), 635 bytes | 211.00 KiB/s, done.
-Total 5 (delta 3), reused 0 (delta 0), pack-reused 0 (from 0)
-remote: Resolving deltas: 100% (3/3), completed with 3 local objects.
-To https://github.com/collabskus/hnsqlite2.git
-   4addee2..d5e67df  main -> main
-2026-12-16-18-27-48
-On branch main
-Your branch is up to date with 'origin/main'.
-
-nothing to commit, working tree clean
-2026-12-16-18-27-48
-
-Build succeeded in 1.3s
-2026-12-16-18-27-50
-Restore complete (0.6s)
-  HnSqlite.Core net11.0 succeeded (4.0s) → HnSqlite.Core\bin\Debug\net11.0\HnSqlite.Core.dll
-  HnSqlite.Console net11.0 succeeded (1.4s) → HnSqlite.Console\bin\Debug\net11.0\HnSqlite.Console.dll
-  HnSqlite.Tests net11.0 succeeded (3.3s) → HnSqlite.Tests\bin\Debug\net11.0\HnSqlite.Tests.dll
-
-Build succeeded in 8.0s
-2026-12-16-18-27-59
-Restore complete (0.3s)
-
-Build succeeded in 0.4s
-Project 'HnSqlite.Console' has the following package references
-   [net11.0]:
-   Top-level Package                                   Requested   Resolved
-   > Microsoft.Extensions.Hosting                      11.0.1      11.0.1
-   > Microsoft.Extensions.Hosting.Systemd              11.0.1      11.0.1
-   > Microsoft.Extensions.Hosting.WindowsServices      11.0.1      11.0.1
-
-Project 'HnSqlite.Core' has the following package references
-   [net11.0]:
-   Top-level Package                                           Requested   Resolved
-   > Microsoft.Data.Sqlite                                     11.0.1      11.0.1
-   > Microsoft.Extensions.Logging                              11.0.1      11.0.1
-   > Microsoft.Extensions.Options.ConfigurationExtensions      11.0.1      11.0.1
-
-Project 'HnSqlite.Tests' has the following package references
-   [net11.0]:
-   Top-level Package      Requested   Resolved
-   > xunit.v3.mtp-v2      4.0.4       4.0.4
-
-2026-12-16-18-28-01
-Restore complete (0.3s)
-
-Build succeeded in 0.3s
-
-The following sources were used:
-   https://api.nuget.org/v3/index.json
-   C:\Program Files (x86)\Microsoft SDKs\NuGetPackages\
-
-The given project `HnSqlite.Console` has no updates given the current sources.
-The given project `HnSqlite.Core` has no updates given the current sources.
-The given project `HnSqlite.Tests` has no updates given the current sources.
-PS C:\Users\kushal\source\repos\hnsqlite-sha256> ssh 192.168.0.76
+PS C:\Users\kushal> ssh 192.168.0.76
 Linux virginia 6.12.121+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.121-1 (2026-12-06) x86_64
 
 The programs included with the Debian GNU/Linux system are free software;
@@ -185,244 +8,409 @@ individual files in /usr/share/doc/*/copyright.
 
 Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
 permitted by applicable law.
-Last login: Wed Dec 16 09:41:07 2026 from 100.105.139.82
+Last login: Thu Dec 17 08:38:08 2026 from 192.168.0.215
 kushal@virginia:~$ sudo date; sudo -u hnsqlite sqlite3 /var/lib/hnsqlite/hackernews.sqlite 'SELECT MAX(Id), COUNT(*) FROM Items;'; sudo date;
 [sudo] password for kushal:
-Wed Dec 16 06:28:47 PM EST 2026
-50927812|5231568
-Wed Dec 16 06:28:49 PM EST 2026
-kushal@virginia:~$ sudo date; sudo -u hnsqlite sqlite3 /var/lib/hnsqlite/hackernews.sqlite 'SELECT MAX(Id), COUNT(*) FROM Items;'; sudo date;
-Wed Dec 16 06:30:01 PM EST 2026
-50927820|5231576
-Wed Dec 16 06:30:03 PM EST 2026
-kushal@virginia:~$ sudo date; sudo -u hnsqlite sqlite3 /var/lib/hnsqlite/hackernews.sqlite 'SELECT MAX(Id), COUNT(*) FROM Items;'; sudo date;
-Wed Dec 16 06:31:00 PM EST 2026
-50927833|5231589
-Wed Dec 16 06:31:01 PM EST 2026
-kushal@virginia:~$ sudo date; sudo -u hnsqlite sqlite3 /var/lib/hnsqlite/hackernews.sqlite 'SELECT MAX(Id), COUNT(*) FROM Items;'; sudo date;
-Wed Dec 16 06:32:00 PM EST 2026
-50927845|5231601
-Wed Dec 16 06:32:01 PM EST 2026
-kushal@virginia:~$ sudo date; sudo -u hnsqlite sqlite3 /var/lib/hnsqlite/hackernews.sqlite 'SELECT MAX(Id), COUNT(*) FROM Items;'; sudo date;
-Wed Dec 16 06:33:00 PM EST 2026
-50927861|5231611
-Wed Dec 16 06:33:01 PM EST 2026
+Thu Dec 17 01:38:06 PM EST 2026
+50940383|5244139
+Thu Dec 17 01:38:07 PM EST 2026
+kushal@virginia:~$ sudo -v; for i in $(seq 10); do sudo date; sudo -u hnsqlite sqlite3 /var/lib/hnsqlite/hackernews.sqlite 'SELECT MAX(Id), COUNT(*) FROM Items;'; sudo date; [ $i -lt 10 ] && sleep 60; done
+Thu Dec 17 01:39:57 PM EST 2026
+50940408|5244164
+Thu Dec 17 01:39:58 PM EST 2026
+Thu Dec 17 01:40:58 PM EST 2026
+50940428|5244184
+Thu Dec 17 01:41:00 PM EST 2026
+Thu Dec 17 01:42:00 PM EST 2026
+50940453|5244209
+Thu Dec 17 01:42:01 PM EST 2026
+Thu Dec 17 01:43:01 PM EST 2026
+50940461|5244217
+Thu Dec 17 01:43:03 PM EST 2026
+Thu Dec 17 01:44:03 PM EST 2026
+50940473|5244229
+Thu Dec 17 01:44:04 PM EST 2026
+Thu Dec 17 01:45:04 PM EST 2026
+50940487|5244243
+Thu Dec 17 01:45:06 PM EST 2026
+Thu Dec 17 01:46:06 PM EST 2026
+50940506|5244262
+Thu Dec 17 01:46:07 PM EST 2026
+Thu Dec 17 01:47:07 PM EST 2026
+50940515|5244271
+Thu Dec 17 01:47:08 PM EST 2026
+Thu Dec 17 01:48:08 PM EST 2026
+50940545|5244301
+Thu Dec 17 01:48:10 PM EST 2026
+Thu Dec 17 01:49:10 PM EST 2026
+50940558|5244314
+Thu Dec 17 01:49:11 PM EST 2026
+kushal@virginia:~$ sudo -v; for i in $(seq 10); do sudo date; sudo -u hnsqlite sqlite3 /var/lib/hnsqlite/hackernews.sqlite 'SELECT MAX(Id), COUNT(*) FROM Items;'; sudo date; [ $i -lt 10 ] && sleep 60; done
+Thu Dec 17 02:02:28 PM EST 2026
+50940779|5244535
+Thu Dec 17 02:02:30 PM EST 2026
+Thu Dec 17 02:03:30 PM EST 2026
+50940789|5244545
+Thu Dec 17 02:03:31 PM EST 2026
+Thu Dec 17 02:04:31 PM EST 2026
+50940803|5244559
+Thu Dec 17 02:04:33 PM EST 2026
+Thu Dec 17 02:05:33 PM EST 2026
+50940819|5244575
+Thu Dec 17 02:05:34 PM EST 2026
+Thu Dec 17 02:06:34 PM EST 2026
+50940843|5244599
+Thu Dec 17 02:06:36 PM EST 2026
+Thu Dec 17 02:07:36 PM EST 2026
+50940855|5244611
+Thu Dec 17 02:07:37 PM EST 2026
+Thu Dec 17 02:08:37 PM EST 2026
+50940879|5244635
+Thu Dec 17 02:08:38 PM EST 2026
+Thu Dec 17 02:09:38 PM EST 2026
+50940905|5244661
+Thu Dec 17 02:09:40 PM EST 2026
+Thu Dec 17 02:10:40 PM EST 2026
+50940926|5244682
+Thu Dec 17 02:10:41 PM EST 2026
+Thu Dec 17 02:11:41 PM EST 2026
+50940938|5244694
+Thu Dec 17 02:11:43 PM EST 2026
+kushal@virginia:~$ sudo -v; for i in $(seq 10); do sudo date; sudo -u hnsqlite sqlite3 /var/lib/hnsqlite/hackernews.sqlite 'SELECT MAX(Id), COUNT(*) FROM Items;'; sudo date; [ $i -lt 10 ] && sleep 60; done
+[sudo] password for kushal:
+Thu Dec 17 08:42:56 PM EST 2026
+50945819|5249575
+Thu Dec 17 08:42:58 PM EST 2026
+Thu Dec 17 08:43:58 PM EST 2026
+50945825|5249581
+Thu Dec 17 08:43:59 PM EST 2026
+Thu Dec 17 08:44:59 PM EST 2026
+50945833|5249589
+Thu Dec 17 08:45:00 PM EST 2026
+Thu Dec 17 08:46:00 PM EST 2026
+50945838|5249594
+Thu Dec 17 08:46:02 PM EST 2026
+Thu Dec 17 08:47:02 PM EST 2026
+50945844|5249600
+Thu Dec 17 08:47:03 PM EST 2026
+Thu Dec 17 08:48:03 PM EST 2026
+50945865|5249621
+Thu Dec 17 08:48:05 PM EST 2026
+Thu Dec 17 08:49:05 PM EST 2026
+50945875|5249631
+Thu Dec 17 08:49:06 PM EST 2026
+Thu Dec 17 08:50:06 PM EST 2026
+50945882|5249638
+Thu Dec 17 08:50:08 PM EST 2026
+Thu Dec 17 08:51:08 PM EST 2026
+50945888|5249644
+Thu Dec 17 08:51:09 PM EST 2026
+Thu Dec 17 08:52:09 PM EST 2026
+50945902|5249658
+Thu Dec 17 08:52:11 PM EST 2026
+kushal@virginia:~$ sudo -v; for i in $(seq 100); do sudo date; sudo -u hnsqlite sqlite3 /var/lib/hnsqlite/hackernews.sqlite 'SELECT MAX(Id), COUNT(*) FROM Items;'; sudo date; [ $i -lt 10 ] && sleep 60; done
+[sudo] password for kushal:
+Fri Dec 18 04:44:39 AM EST 2026
+50949142|5252898
+Fri Dec 18 04:44:41 AM EST 2026
+Fri Dec 18 04:45:41 AM EST 2026
+50949150|5252906
+Fri Dec 18 04:45:42 AM EST 2026
+Fri Dec 18 04:46:42 AM EST 2026
+50949161|5252917
+Fri Dec 18 04:46:43 AM EST 2026
+Fri Dec 18 04:47:43 AM EST 2026
+50949170|5252926
+Fri Dec 18 04:47:45 AM EST 2026
+Fri Dec 18 04:48:45 AM EST 2026
+50949181|5252937
+Fri Dec 18 04:48:46 AM EST 2026
+Fri Dec 18 04:49:46 AM EST 2026
+50949190|5252946
+Fri Dec 18 04:49:48 AM EST 2026
+Fri Dec 18 04:50:48 AM EST 2026
+50949195|5252951
+Fri Dec 18 04:50:49 AM EST 2026
+Fri Dec 18 04:51:49 AM EST 2026
+50949207|5252963
+Fri Dec 18 04:51:51 AM EST 2026
+Fri Dec 18 04:52:51 AM EST 2026
+50949214|5252970
+Fri Dec 18 04:52:52 AM EST 2026
+Fri Dec 18 04:53:52 AM EST 2026
+50949227|5252983
+Fri Dec 18 04:53:53 AM EST 2026
+Fri Dec 18 04:53:53 AM EST 2026
+50949227|5252983
+Fri Dec 18 04:53:55 AM EST 2026
+Fri Dec 18 04:53:55 AM EST 2026
+50949227|5252983
+Fri Dec 18 04:53:56 AM EST 2026
+Fri Dec 18 04:53:56 AM EST 2026
+50949227|5252983
+Fri Dec 18 04:53:57 AM EST 2026
+Fri Dec 18 04:53:57 AM EST 2026
+50949227|5252983
+Fri Dec 18 04:53:59 AM EST 2026
+Fri Dec 18 04:53:59 AM EST 2026
+50949227|5252983
+Fri Dec 18 04:54:00 AM EST 2026
+Fri Dec 18 04:54:00 AM EST 2026
+50949227|5252983
+Fri Dec 18 04:54:01 AM EST 2026
+Fri Dec 18 04:54:01 AM EST 2026
+50949227|5252983
+Fri Dec 18 04:54:03 AM EST 2026
+Fri Dec 18 04:54:03 AM EST 2026
+50949227|5252983
+Fri Dec 18 04:54:04 AM EST 2026
+Fri Dec 18 04:54:04 AM EST 2026
+50949227|5252983
+Fri Dec 18 04:54:05 AM EST 2026
+Fri Dec 18 04:54:05 AM EST 2026
+50949227|5252983
+Fri Dec 18 04:54:07 AM EST 2026
+Fri Dec 18 04:54:07 AM EST 2026
+50949227|5252983
+Fri Dec 18 04:54:08 AM EST 2026
+Fri Dec 18 04:54:08 AM EST 2026
+50949227|5252983
+Fri Dec 18 04:54:09 AM EST 2026
+Fri Dec 18 04:54:09 AM EST 2026
+50949231|5252987
+Fri Dec 18 04:54:11 AM EST 2026
+Fri Dec 18 04:54:11 AM EST 2026
+50949231|5252987
+Fri Dec 18 04:54:12 AM EST 2026
+Fri Dec 18 04:54:12 AM EST 2026
+50949231|5252987
+Fri Dec 18 04:54:13 AM EST 2026
+Fri Dec 18 04:54:13 AM EST 2026
+50949231|5252987
+Fri Dec 18 04:54:14 AM EST 2026
+Fri Dec 18 04:54:14 AM EST 2026
+50949231|5252987
+Fri Dec 18 04:54:16 AM EST 2026
+Fri Dec 18 04:54:16 AM EST 2026
+50949231|5252987
+Fri Dec 18 04:54:17 AM EST 2026
+Fri Dec 18 04:54:17 AM EST 2026
+50949231|5252987
+Fri Dec 18 04:54:18 AM EST 2026
+Fri Dec 18 04:54:18 AM EST 2026
+50949231|5252987
+Fri Dec 18 04:54:20 AM EST 2026
+Fri Dec 18 04:54:20 AM EST 2026
+50949231|5252987
+Fri Dec 18 04:54:21 AM EST 2026
+Fri Dec 18 04:54:21 AM EST 2026
+50949231|5252987
+Fri Dec 18 04:54:22 AM EST 2026
+Fri Dec 18 04:54:22 AM EST 2026
+50949231|5252987
+Fri Dec 18 04:54:24 AM EST 2026
+Fri Dec 18 04:54:24 AM EST 2026
+50949231|5252987
+Fri Dec 18 04:54:25 AM EST 2026
+Fri Dec 18 04:54:25 AM EST 2026
+50949231|5252987
+Fri Dec 18 04:54:26 AM EST 2026
+Fri Dec 18 04:54:26 AM EST 2026
+50949231|5252987
+Fri Dec 18 04:54:28 AM EST 2026
+Fri Dec 18 04:54:28 AM EST 2026
+50949231|5252987
+Fri Dec 18 04:54:29 AM EST 2026
+Fri Dec 18 04:54:29 AM EST 2026
+50949231|5252987
+Fri Dec 18 04:54:30 AM EST 2026
+Fri Dec 18 04:54:30 AM EST 2026
+50949231|5252987
+Fri Dec 18 04:54:31 AM EST 2026
+Fri Dec 18 04:54:31 AM EST 2026
+50949231|5252987
+Fri Dec 18 04:54:33 AM EST 2026
+Fri Dec 18 04:54:33 AM EST 2026
+50949231|5252987
+Fri Dec 18 04:54:34 AM EST 2026
+Fri Dec 18 04:54:34 AM EST 2026
+50949231|5252987
+Fri Dec 18 04:54:35 AM EST 2026
+Fri Dec 18 04:54:35 AM EST 2026
+50949231|5252987
+Fri Dec 18 04:54:37 AM EST 2026
+Fri Dec 18 04:54:37 AM EST 2026
+50949231|5252987
+Fri Dec 18 04:54:38 AM EST 2026
+Fri Dec 18 04:54:38 AM EST 2026
+50949231|5252987
+Fri Dec 18 04:54:39 AM EST 2026
+Fri Dec 18 04:54:39 AM EST 2026
+50949232|5252988
+Fri Dec 18 04:54:41 AM EST 2026
+Fri Dec 18 04:54:41 AM EST 2026
+50949232|5252988
+Fri Dec 18 04:54:42 AM EST 2026
+Fri Dec 18 04:54:42 AM EST 2026
+50949232|5252988
+Fri Dec 18 04:54:43 AM EST 2026
+Fri Dec 18 04:54:43 AM EST 2026
+50949232|5252988
+Fri Dec 18 04:54:45 AM EST 2026
+Fri Dec 18 04:54:45 AM EST 2026
+50949232|5252988
+Fri Dec 18 04:54:46 AM EST 2026
+Fri Dec 18 04:54:46 AM EST 2026
+50949232|5252988
+Fri Dec 18 04:54:47 AM EST 2026
+Fri Dec 18 04:54:47 AM EST 2026
+50949232|5252988
+Fri Dec 18 04:54:48 AM EST 2026
+Fri Dec 18 04:54:49 AM EST 2026
+50949232|5252988
+Fri Dec 18 04:54:50 AM EST 2026
+Fri Dec 18 04:54:50 AM EST 2026
+50949232|5252988
+Fri Dec 18 04:54:51 AM EST 2026
+Fri Dec 18 04:54:51 AM EST 2026
+50949232|5252988
+Fri Dec 18 04:54:52 AM EST 2026
+Fri Dec 18 04:54:52 AM EST 2026
+50949232|5252988
+Fri Dec 18 04:54:54 AM EST 2026
+Fri Dec 18 04:54:54 AM EST 2026
+50949232|5252988
+Fri Dec 18 04:54:55 AM EST 2026
+Fri Dec 18 04:54:55 AM EST 2026
+50949232|5252988
+Fri Dec 18 04:54:56 AM EST 2026
+Fri Dec 18 04:54:56 AM EST 2026
+50949232|5252988
+Fri Dec 18 04:54:58 AM EST 2026
+Fri Dec 18 04:54:58 AM EST 2026
+50949232|5252988
+Fri Dec 18 04:54:59 AM EST 2026
+Fri Dec 18 04:54:59 AM EST 2026
+50949232|5252988
+Fri Dec 18 04:55:00 AM EST 2026
+Fri Dec 18 04:55:00 AM EST 2026
+50949232|5252988
+Fri Dec 18 04:55:02 AM EST 2026
+Fri Dec 18 04:55:02 AM EST 2026
+50949232|5252988
+Fri Dec 18 04:55:03 AM EST 2026
+Fri Dec 18 04:55:03 AM EST 2026
+50949232|5252988
+Fri Dec 18 04:55:04 AM EST 2026
+Fri Dec 18 04:55:04 AM EST 2026
+50949232|5252988
+Fri Dec 18 04:55:05 AM EST 2026
+Fri Dec 18 04:55:06 AM EST 2026
+50949232|5252988
+Fri Dec 18 04:55:07 AM EST 2026
+Fri Dec 18 04:55:07 AM EST 2026
+50949232|5252988
+Fri Dec 18 04:55:08 AM EST 2026
+Fri Dec 18 04:55:08 AM EST 2026
+50949232|5252988
+Fri Dec 18 04:55:09 AM EST 2026
+Fri Dec 18 04:55:09 AM EST 2026
+50949241|5252997
+Fri Dec 18 04:55:11 AM EST 2026
+Fri Dec 18 04:55:11 AM EST 2026
+50949241|5252997
+Fri Dec 18 04:55:12 AM EST 2026
+Fri Dec 18 04:55:12 AM EST 2026
+50949241|5252997
+Fri Dec 18 04:55:13 AM EST 2026
+Fri Dec 18 04:55:13 AM EST 2026
+50949241|5252997
+Fri Dec 18 04:55:15 AM EST 2026
+Fri Dec 18 04:55:15 AM EST 2026
+50949241|5252997
+Fri Dec 18 04:55:16 AM EST 2026
+Fri Dec 18 04:55:16 AM EST 2026
+50949241|5252997
+Fri Dec 18 04:55:17 AM EST 2026
+Fri Dec 18 04:55:17 AM EST 2026
+50949241|5252997
+Fri Dec 18 04:55:19 AM EST 2026
+Fri Dec 18 04:55:19 AM EST 2026
+50949241|5252997
+Fri Dec 18 04:55:20 AM EST 2026
+Fri Dec 18 04:55:20 AM EST 2026
+50949241|5252997
+Fri Dec 18 04:55:21 AM EST 2026
+Fri Dec 18 04:55:21 AM EST 2026
+50949241|5252997
+Fri Dec 18 04:55:23 AM EST 2026
+Fri Dec 18 04:55:23 AM EST 2026
+50949241|5252997
+Fri Dec 18 04:55:24 AM EST 2026
+Fri Dec 18 04:55:24 AM EST 2026
+50949241|5252997
+Fri Dec 18 04:55:25 AM EST 2026
+Fri Dec 18 04:55:25 AM EST 2026
+50949241|5252997
+Fri Dec 18 04:55:26 AM EST 2026
+Fri Dec 18 04:55:27 AM EST 2026
+50949241|5252997
+Fri Dec 18 04:55:28 AM EST 2026
+Fri Dec 18 04:55:28 AM EST 2026
+50949241|5252997
+Fri Dec 18 04:55:29 AM EST 2026
+Fri Dec 18 04:55:29 AM EST 2026
+50949241|5252997
+Fri Dec 18 04:55:30 AM EST 2026
+Fri Dec 18 04:55:30 AM EST 2026
+50949241|5252997
+Fri Dec 18 04:55:32 AM EST 2026
+Fri Dec 18 04:55:32 AM EST 2026
+50949241|5252997
+Fri Dec 18 04:55:33 AM EST 2026
+Fri Dec 18 04:55:33 AM EST 2026
+50949241|5252997
+Fri Dec 18 04:55:34 AM EST 2026
+Fri Dec 18 04:55:34 AM EST 2026
+50949241|5252997
+Fri Dec 18 04:55:36 AM EST 2026
+Fri Dec 18 04:55:36 AM EST 2026
+50949241|5252997
+Fri Dec 18 04:55:37 AM EST 2026
+Fri Dec 18 04:55:37 AM EST 2026
+50949241|5252997
+Fri Dec 18 04:55:38 AM EST 2026
+Fri Dec 18 04:55:38 AM EST 2026
+50949241|5252997
+Fri Dec 18 04:55:40 AM EST 2026
+Fri Dec 18 04:55:40 AM EST 2026
+50949247|5253003
+Fri Dec 18 04:55:41 AM EST 2026
+Fri Dec 18 04:55:41 AM EST 2026
+50949247|5253003
+Fri Dec 18 04:55:42 AM EST 2026
+Fri Dec 18 04:55:42 AM EST 2026
+50949247|5253003
+Fri Dec 18 04:55:44 AM EST 2026
+Fri Dec 18 04:55:44 AM EST 2026
+50949247|5253003
+Fri Dec 18 04:55:45 AM EST 2026
+Fri Dec 18 04:55:45 AM EST 2026
+50949247|5253003
+Fri Dec 18 04:55:46 AM EST 2026
+Fri Dec 18 04:55:46 AM EST 2026
+50949247|5253003
+Fri Dec 18 04:55:48 AM EST 2026
+Fri Dec 18 04:55:48 AM EST 2026
+50949247|5253003
+Fri Dec 18 04:55:49 AM EST 2026
+Fri Dec 18 04:55:49 AM EST 2026
+50949247|5253003
+Fri Dec 18 04:55:50 AM EST 2026
+Fri Dec 18 04:55:50 AM EST 2026
+50949247|5253003
+Fri Dec 18 04:55:52 AM EST 2026
 kushal@virginia:~$ exit
 logout
 Connection to 192.168.0.76 closed.
-PS C:\Users\kushal\source\repos\hnsqlite-sha256> Get-Date -Format "yyyy-MM-dd-HH-mm-ss"
-2026-12-16-18-33-10
-PS C:\Users\kushal\source\repos\hnsqlite-sha256>
-PowerShell 7.7.1
 PS C:\Users\kushal> Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; Set-Location "C:\Users\kushal\source\repos\hnsqlite-sha256"; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git status; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git remote show origin; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git add .; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git commit --message "add all files"; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; .\export.ps1; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git add .; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git commit --message "add dump"; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git push origin --all; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git status; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; dotnet clean; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; dotnet build; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; dotnet package list; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; dotnet package list --outdated;
-2026-12-17-08-36-51
-2026-12-17-08-36-51
-On branch main
-Your branch is up to date with 'origin/main'.
-
-nothing to commit, working tree clean
-2026-12-17-08-36-51
-* remote origin
-  Fetch URL: https://github.com/collabskus/hnsqlite2.git
-  Push  URL: https://github.com/collabskus/hnsqlite2.git
-  HEAD branch: main
-  Remote branches:
-    dependabot/dotnet_sdk/dotnet-sdk-11.0.101           tracked
-    dependabot/github_actions/github-actions-dc1be89f4f tracked
-    main                                                tracked
-  Local branch configured for 'git pull':
-    main merges with remote main
-  Local ref configured for 'git push':
-    main pushes to main (up to date)
-2026-12-17-08-36-52
-2026-12-17-08-36-52
-On branch main
-Your branch is up to date with 'origin/main'.
-
-nothing to commit, working tree clean
-2026-12-17-08-36-52
-Starting project export...
-Project Path: .
-Output File: docs/llm/dump.txt
-Generating directory structure...
-Collecting files...
-Found 75 files to export
-Processing (1/75): :\Users\kushal\source\repos\hnsqlite-sha256\.gitattributes
-Processing (2/75): :\Users\kushal\source\repos\hnsqlite-sha256\.github\dependabot.yml
-Processing (3/75): :\Users\kushal\source\repos\hnsqlite-sha256\.github\workflows\build-platform.yml
-Processing (4/75): :\Users\kushal\source\repos\hnsqlite-sha256\.github\workflows\ci.yml
-Processing (5/75): :\Users\kushal\source\repos\hnsqlite-sha256\.github\workflows\dependabot-auto-merge.yml
-Processing (6/75): :\Users\kushal\source\repos\hnsqlite-sha256\.github\workflows\release.yml
-Processing (7/75): :\Users\kushal\source\repos\hnsqlite-sha256\.github\workflows\security.yml
-Processing (8/75): :\Users\kushal\source\repos\hnsqlite-sha256\.gitignore
-Processing (9/75): :\Users\kushal\source\repos\hnsqlite-sha256\Directory.Build.props
-Processing (10/75): :\Users\kushal\source\repos\hnsqlite-sha256\Directory.Packages.props
-Processing (11/75): :\Users\kushal\source\repos\hnsqlite-sha256\global.json
-Processing (12/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\ApplicationInfo.cs
-Processing (13/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\appsettings.json
-Processing (14/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\HnSqlite.Console.csproj
-Processing (15/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\PathReport.cs
-Processing (16/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\Program.cs
-Processing (17/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Configuration\HnSqliteOptions.cs
-Processing (18/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Configuration\HnSqliteOptionsPathResolver.cs
-Processing (19/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Configuration\HnSqliteOptionsValidator.cs
-Processing (20/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\DependencyInjection\FileLoggingBuilderExtensions.cs
-Processing (21/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\DependencyInjection\HnSqliteServiceCollectionExtensions.cs
-Processing (22/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Diagnostics\LogMessages.cs
-Processing (23/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Diagnostics\StartupReporter.cs
-Processing (24/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\HackerNews\HackerNewsClient.cs
-Processing (25/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\HackerNews\HackerNewsItem.cs
-Processing (26/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\HackerNews\HackerNewsJsonContext.cs
-Processing (27/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\HackerNews\TransientFailurePolicy.cs
-Processing (28/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\HnSqlite.Core.csproj
-Processing (29/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Ingestion\BatchOutcome.cs
-Processing (30/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Ingestion\IngestionResult.cs
-Processing (31/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Ingestion\IngestionWorker.cs
-Processing (32/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Ingestion\ItemIngestor.cs
-Processing (33/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Logging\FileLogEntry.cs
-Processing (34/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Logging\FileLogFormatter.cs
-Processing (35/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Logging\FileLogger.cs
-Processing (36/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Logging\FileLoggerProvider.cs
-Processing (37/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Logging\FileLoggingOptions.cs
-Processing (38/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Logging\FileLoggingOptionsPathResolver.cs
-Processing (39/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Logging\FileLoggingOptionsValidator.cs
-Processing (40/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Logging\FileLogNaming.cs
-Processing (41/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Paths\HnSqlitePaths.cs
-Processing (42/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Paths\HostFolders.cs
-Processing (43/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Paths\PathLocation.cs
-Processing (44/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Paths\ResolvedPath.cs
-Processing (45/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Storage\FailedItem.cs
-Processing (46/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Storage\ItemFailure.cs
-Processing (47/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Storage\ItemStore.cs
-Processing (48/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Storage\SchemaMigration.cs
-Processing (49/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Storage\SchemaMigrations.cs
-Processing (50/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Configuration\HnSqliteOptionsValidatorTests.cs
-Processing (51/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\DependencyInjection\ServiceRegistrationTests.cs
-Processing (52/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Diagnostics\StartupReporterTests.cs
-Processing (53/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\HackerNews\HackerNewsClientTests.cs
-Processing (54/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\HackerNews\HackerNewsJsonContextTests.cs
-Processing (55/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\HackerNews\TransientFailurePolicyTests.cs
-Processing (56/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\HnSqlite.Tests.csproj
-Processing (57/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Infrastructure\Eventually.cs
-Processing (58/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Infrastructure\HackerNewsTestServer.cs
-Processing (59/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Infrastructure\IngestionHarness.cs
-Processing (60/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Infrastructure\LegacyDatabase.cs
-Processing (61/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Infrastructure\SampleItems.cs
-Processing (62/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Infrastructure\TemporaryDirectory.cs
-Processing (63/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Infrastructure\TestPaths.cs
-Processing (64/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Infrastructure\TestSettings.cs
-Processing (65/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Ingestion\IngestionWorkerTests.cs
-Processing (66/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Ingestion\ItemIngestorTests.cs
-Processing (67/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Logging\FileLogFormatterTests.cs
-Processing (68/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Logging\FileLoggerProviderTests.cs
-Processing (69/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Logging\FileLoggingOptionsValidatorTests.cs
-Processing (70/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Logging\FileLogNamingTests.cs
-Processing (71/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Paths\HnSqlitePathsTests.cs
-Processing (72/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Storage\ItemStoreTests.cs
-Processing (73/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Storage\SchemaMigrationsTests.cs
-Processing (74/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\xunit.runner.json
-Processing (75/75): :\Users\kushal\source\repos\hnsqlite-sha256\packaging\linux\install-hnsqlite.sh
-
-Export completed successfully!
-Output file: .\docs\llm\dump.txt
-Total files exported: 75
-Output file size: 0.27 MB
-2026-12-17-08-37-16
-2026-12-17-08-37-16
-[main 5dedc33] add dump
- 1 file changed, 2 insertions(+), 2 deletions(-)
-2026-12-17-08-37-16
-Enumerating objects: 9, done.
-Counting objects: 100% (9/9), done.
-Delta compression using up to 8 threads
-Compressing objects: 100% (5/5), done.
-Writing objects: 100% (5/5), 640 bytes | 213.00 KiB/s, done.
-Total 5 (delta 3), reused 0 (delta 0), pack-reused 0 (from 0)
-remote: Resolving deltas: 100% (3/3), completed with 3 local objects.
-To https://github.com/collabskus/hnsqlite2.git
-   d5e67df..5dedc33  main -> main
-2026-12-17-08-37-19
-On branch main
-Your branch is up to date with 'origin/main'.
-
-nothing to commit, working tree clean
-2026-12-17-08-37-19
-
-Build succeeded in 1.5s
-2026-12-17-08-37-21
-Restore complete (0.6s)
-  HnSqlite.Core net11.0 succeeded (7.1s) → HnSqlite.Core\bin\Debug\net11.0\HnSqlite.Core.dll
-  HnSqlite.Console net11.0 succeeded (2.3s) → HnSqlite.Console\bin\Debug\net11.0\HnSqlite.Console.dll
-  HnSqlite.Tests net11.0 succeeded (4.2s) → HnSqlite.Tests\bin\Debug\net11.0\HnSqlite.Tests.dll
-
-Build succeeded in 12.0s
-2026-12-17-08-37-34
-Restore complete (0.4s)
-
-Build succeeded in 0.4s
-Project 'HnSqlite.Console' has the following package references
-   [net11.0]:
-   Top-level Package                                   Requested   Resolved
-   > Microsoft.Extensions.Hosting                      11.0.1      11.0.1
-   > Microsoft.Extensions.Hosting.Systemd              11.0.1      11.0.1
-   > Microsoft.Extensions.Hosting.WindowsServices      11.0.1      11.0.1
-
-Project 'HnSqlite.Core' has the following package references
-   [net11.0]:
-   Top-level Package                                           Requested   Resolved
-   > Microsoft.Data.Sqlite                                     11.0.1      11.0.1
-   > Microsoft.Extensions.Logging                              11.0.1      11.0.1
-   > Microsoft.Extensions.Options.ConfigurationExtensions      11.0.1      11.0.1
-
-Project 'HnSqlite.Tests' has the following package references
-   [net11.0]:
-   Top-level Package      Requested   Resolved
-   > xunit.v3.mtp-v2      4.0.4       4.0.4
-
-2026-12-17-08-37-38
-Restore complete (0.3s)
-
-Build succeeded in 0.4s
-
-The following sources were used:
-   https://api.nuget.org/v3/index.json
-   C:\Program Files (x86)\Microsoft SDKs\NuGetPackages\
-
-The given project `HnSqlite.Console` has no updates given the current sources.
-The given project `HnSqlite.Core` has no updates given the current sources.
-The given project `HnSqlite.Tests` has no updates given the current sources.
-PS C:\Users\kushal\source\repos\hnsqlite-sha256> ssh 192.168.0.76
-Linux virginia 6.12.121+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.121-1 (2026-12-06) x86_64
-
-The programs included with the Debian GNU/Linux system are free software;
-the exact distribution terms for each program are described in the
-individual files in /usr/share/doc/*/copyright.
-
-Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
-permitted by applicable law.
-Last login: Wed Dec 16 18:28:24 2026 from 192.168.0.215
-kushal@virginia:~$ sudo date; sudo -u hnsqlite sqlite3 /var/lib/hnsqlite/hackernews.sqlite 'SELECT MAX(Id), COUNT(*) FROM Items;'; sudo date;
-[sudo] password for kushal:
-Thu Dec 17 08:38:19 AM EST 2026
-50935603|5239359
-Thu Dec 17 08:38:20 AM EST 2026
-kushal@virginia:~$ sudo date; sudo -u hnsqlite sqlite3 /var/lib/hnsqlite/hackernews.sqlite 'SELECT MAX(Id), COUNT(*) FROM Items;'; sudo date;
-Thu Dec 17 08:39:20 AM EST 2026
-50935611|5239367
-Thu Dec 17 08:39:21 AM EST 2026
-kushal@virginia:~$ sudo date; sudo -u hnsqlite sqlite3 /var/lib/hnsqlite/hackernews.sqlite 'SELECT MAX(Id), COUNT(*) FROM Items;'; sudo date;
-Thu Dec 17 08:41:21 AM EST 2026
-50935625|5239381
-Thu Dec 17 08:41:22 AM EST 2026
-kushal@virginia:~$ sudo date; sudo -u hnsqlite sqlite3 /var/lib/hnsqlite/hackernews.sqlite 'SELECT MAX(Id), COUNT(*) FROM Items;'; sudo date;
-Thu Dec 17 08:43:40 AM EST 2026
-50935649|5239405
-Thu Dec 17 08:43:42 AM EST 2026
-kushal@virginia:~$ sudo date; sudo -u hnsqlite sqlite3 /var/lib/hnsqlite/hackernews.sqlite 'SELECT MAX(Id), COUNT(*) FROM Items;'; sudo date;
-Thu Dec 17 08:44:00 AM EST 2026
-50935649|5239405
-Thu Dec 17 08:44:01 AM EST 2026
-kushal@virginia:~$ exit
-logout
-Connection to 192.168.0.76 closed.
-PS C:\Users\kushal\source\repos\hnsqlite-sha256>
