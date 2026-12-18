@@ -414,3 +414,251 @@ kushal@virginia:~$ exit
 logout
 Connection to 192.168.0.76 closed.
 PS C:\Users\kushal> Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; Set-Location "C:\Users\kushal\source\repos\hnsqlite-sha256"; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git status; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git remote show origin; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git add .; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git commit --message "add all files"; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; .\export.ps1; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git add .; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git commit --message "add dump"; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git push origin --all; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git status; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; dotnet clean; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; dotnet build; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; dotnet package list; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; dotnet package list --outdated;
+2026-12-18-09-04-13
+2026-12-18-09-04-13
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   docs/llm/terminal.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+2026-12-18-09-04-13
+* remote origin
+  Fetch URL: https://github.com/collabskus/hnsqlite2.git
+  Push  URL: https://github.com/collabskus/hnsqlite2.git
+  HEAD branch: main
+  Remote branches:
+    dependabot/dotnet_sdk/dotnet-sdk-11.0.101           tracked
+    dependabot/github_actions/github-actions-dc1be89f4f tracked
+    main                                                tracked
+  Local branch configured for 'git pull':
+    main merges with remote main
+  Local ref configured for 'git push':
+    main pushes to main (up to date)
+2026-12-18-09-04-14
+2026-12-18-09-04-14
+[main d26a6ef] add all files
+ 1 file changed, 401 insertions(+), 413 deletions(-)
+2026-12-18-09-04-14
+Starting project export...
+Project Path: .
+Output File: docs/llm/dump.txt
+Generating directory structure...
+Collecting files...
+Found 75 files to export
+Processing (1/75): :\Users\kushal\source\repos\hnsqlite-sha256\.gitattributes
+Processing (2/75): :\Users\kushal\source\repos\hnsqlite-sha256\.github\dependabot.yml
+Processing (3/75): :\Users\kushal\source\repos\hnsqlite-sha256\.github\workflows\build-platform.yml
+Processing (4/75): :\Users\kushal\source\repos\hnsqlite-sha256\.github\workflows\ci.yml
+Processing (5/75): :\Users\kushal\source\repos\hnsqlite-sha256\.github\workflows\dependabot-auto-merge.yml
+Processing (6/75): :\Users\kushal\source\repos\hnsqlite-sha256\.github\workflows\release.yml
+Processing (7/75): :\Users\kushal\source\repos\hnsqlite-sha256\.github\workflows\security.yml
+Processing (8/75): :\Users\kushal\source\repos\hnsqlite-sha256\.gitignore
+Processing (9/75): :\Users\kushal\source\repos\hnsqlite-sha256\Directory.Build.props
+Processing (10/75): :\Users\kushal\source\repos\hnsqlite-sha256\Directory.Packages.props
+Processing (11/75): :\Users\kushal\source\repos\hnsqlite-sha256\global.json
+Processing (12/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\ApplicationInfo.cs
+Processing (13/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\appsettings.json
+Processing (14/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\HnSqlite.Console.csproj
+Processing (15/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\PathReport.cs
+Processing (16/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Console\Program.cs
+Processing (17/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Configuration\HnSqliteOptions.cs
+Processing (18/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Configuration\HnSqliteOptionsPathResolver.cs
+Processing (19/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Configuration\HnSqliteOptionsValidator.cs
+Processing (20/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\DependencyInjection\FileLoggingBuilderExtensions.cs
+Processing (21/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\DependencyInjection\HnSqliteServiceCollectionExtensions.cs
+Processing (22/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Diagnostics\LogMessages.cs
+Processing (23/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Diagnostics\StartupReporter.cs
+Processing (24/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\HackerNews\HackerNewsClient.cs
+Processing (25/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\HackerNews\HackerNewsItem.cs
+Processing (26/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\HackerNews\HackerNewsJsonContext.cs
+Processing (27/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\HackerNews\TransientFailurePolicy.cs
+Processing (28/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\HnSqlite.Core.csproj
+Processing (29/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Ingestion\BatchOutcome.cs
+Processing (30/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Ingestion\IngestionResult.cs
+Processing (31/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Ingestion\IngestionWorker.cs
+Processing (32/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Ingestion\ItemIngestor.cs
+Processing (33/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Logging\FileLogEntry.cs
+Processing (34/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Logging\FileLogFormatter.cs
+Processing (35/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Logging\FileLogger.cs
+Processing (36/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Logging\FileLoggerProvider.cs
+Processing (37/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Logging\FileLoggingOptions.cs
+Processing (38/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Logging\FileLoggingOptionsPathResolver.cs
+Processing (39/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Logging\FileLoggingOptionsValidator.cs
+Processing (40/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Logging\FileLogNaming.cs
+Processing (41/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Paths\HnSqlitePaths.cs
+Processing (42/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Paths\HostFolders.cs
+Processing (43/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Paths\PathLocation.cs
+Processing (44/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Paths\ResolvedPath.cs
+Processing (45/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Storage\FailedItem.cs
+Processing (46/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Storage\ItemFailure.cs
+Processing (47/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Storage\ItemStore.cs
+Processing (48/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Storage\SchemaMigration.cs
+Processing (49/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Core\Storage\SchemaMigrations.cs
+Processing (50/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Configuration\HnSqliteOptionsValidatorTests.cs
+Processing (51/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\DependencyInjection\ServiceRegistrationTests.cs
+Processing (52/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Diagnostics\StartupReporterTests.cs
+Processing (53/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\HackerNews\HackerNewsClientTests.cs
+Processing (54/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\HackerNews\HackerNewsJsonContextTests.cs
+Processing (55/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\HackerNews\TransientFailurePolicyTests.cs
+Processing (56/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\HnSqlite.Tests.csproj
+Processing (57/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Infrastructure\Eventually.cs
+Processing (58/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Infrastructure\HackerNewsTestServer.cs
+Processing (59/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Infrastructure\IngestionHarness.cs
+Processing (60/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Infrastructure\LegacyDatabase.cs
+Processing (61/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Infrastructure\SampleItems.cs
+Processing (62/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Infrastructure\TemporaryDirectory.cs
+Processing (63/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Infrastructure\TestPaths.cs
+Processing (64/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Infrastructure\TestSettings.cs
+Processing (65/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Ingestion\IngestionWorkerTests.cs
+Processing (66/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Ingestion\ItemIngestorTests.cs
+Processing (67/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Logging\FileLogFormatterTests.cs
+Processing (68/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Logging\FileLoggerProviderTests.cs
+Processing (69/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Logging\FileLoggingOptionsValidatorTests.cs
+Processing (70/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Logging\FileLogNamingTests.cs
+Processing (71/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Paths\HnSqlitePathsTests.cs
+Processing (72/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Storage\ItemStoreTests.cs
+Processing (73/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\Storage\SchemaMigrationsTests.cs
+Processing (74/75): :\Users\kushal\source\repos\hnsqlite-sha256\HnSqlite.Tests\xunit.runner.json
+Processing (75/75): :\Users\kushal\source\repos\hnsqlite-sha256\packaging\linux\install-hnsqlite.sh
+
+Export completed successfully!
+Output file: .\docs\llm\dump.txt
+Total files exported: 75
+Output file size: 0.27 MB
+2026-12-18-09-04-37
+2026-12-18-09-04-37
+[main 17a3b00] add dump
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+2026-12-18-09-04-37
+Enumerating objects: 15, done.
+Counting objects: 100% (15/15), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (10/10), done.
+Writing objects: 100% (10/10), 3.02 KiB | 619.00 KiB/s, done.
+Total 10 (delta 6), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (6/6), completed with 4 local objects.
+To https://github.com/collabskus/hnsqlite2.git
+   d3e28d2..17a3b00  main -> main
+2026-12-18-09-04-40
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+2026-12-18-09-04-40
+
+Build succeeded in 1.4s
+2026-12-18-09-04-42
+Restore complete (0.6s)
+  HnSqlite.Core net11.0 succeeded (4.1s) → HnSqlite.Core\bin\Debug\net11.0\HnSqlite.Core.dll
+  HnSqlite.Console net11.0 succeeded (1.8s) → HnSqlite.Console\bin\Debug\net11.0\HnSqlite.Console.dll
+  HnSqlite.Tests net11.0 succeeded (3.2s) → HnSqlite.Tests\bin\Debug\net11.0\HnSqlite.Tests.dll
+
+Build succeeded in 7.9s
+2026-12-18-09-04-50
+Restore complete (0.3s)
+
+Build succeeded in 0.4s
+Project 'HnSqlite.Console' has the following package references
+   [net11.0]:
+   Top-level Package                                   Requested   Resolved
+   > Microsoft.Extensions.Hosting                      11.0.1      11.0.1
+   > Microsoft.Extensions.Hosting.Systemd              11.0.1      11.0.1
+   > Microsoft.Extensions.Hosting.WindowsServices      11.0.1      11.0.1
+
+Project 'HnSqlite.Core' has the following package references
+   [net11.0]:
+   Top-level Package                                           Requested   Resolved
+   > Microsoft.Data.Sqlite                                     11.0.1      11.0.1
+   > Microsoft.Extensions.Logging                              11.0.1      11.0.1
+   > Microsoft.Extensions.Options.ConfigurationExtensions      11.0.1      11.0.1
+
+Project 'HnSqlite.Tests' has the following package references
+   [net11.0]:
+   Top-level Package      Requested   Resolved
+   > xunit.v3.mtp-v2      4.0.4       4.0.4
+
+2026-12-18-09-04-53
+Restore complete (0.2s)
+
+Build succeeded in 0.2s
+
+The following sources were used:
+   https://api.nuget.org/v3/index.json
+   C:\Program Files (x86)\Microsoft SDKs\NuGetPackages\
+
+The given project `HnSqlite.Console` has no updates given the current sources.
+The given project `HnSqlite.Core` has no updates given the current sources.
+The given project `HnSqlite.Tests` has no updates given the current sources.
+PS C:\Users\kushal\source\repos\hnsqlite-sha256> ssh 192.168.0.76
+Linux virginia 6.12.121+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.121-1 (2026-12-06) x86_64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+Last login: Thu Dec 17 13:37:58 2026 from 192.168.0.215
+kushal@virginia:~$ sudo date; sudo -u hnsqlite sqlite3 /var/lib/hnsqlite/hackernews.sqlite 'SELECT MAX(Id), COUNT(*) FROM Items;'; sudo date;
+[sudo] password for kushal:
+Fri Dec 18 09:05:15 AM EST 2026
+50951633|5255389
+Fri Dec 18 09:05:16 AM EST 2026
+kushal@virginia:~$ sudo journalctl -u hnsqlite --since "-10min" | tail -20
+Dec 18 08:55:39 virginia HnSqlite.Console[4070003]: 2026-12-18T13:55:39.198Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 5 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50951503 of 50951503 in 00:00:00.1293960
+Dec 18 08:56:09 virginia HnSqlite.Console[4070003]: 2026-12-18T13:56:09.407Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 7 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50951510 of 50951510 in 00:00:00.3383255
+Dec 18 08:56:39 virginia HnSqlite.Console[4070003]: 2026-12-18T13:56:39.236Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 7 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50951517 of 50951517 in 00:00:00.1671393
+Dec 18 08:57:09 virginia HnSqlite.Console[4070003]: 2026-12-18T13:57:09.194Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 8 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50951525 of 50951525 in 00:00:00.1255179
+Dec 18 08:57:41 virginia HnSqlite.Console[4070003]: 2026-12-18T13:57:41.656Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 6 new stored, 2 new failed, 0 retries recovered, 0 retries failed; high-water mark 50951533 of 50951533 in 00:00:02.5869875
+Dec 18 08:58:09 virginia HnSqlite.Console[4070003]: 2026-12-18T13:58:09.163Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 0 new stored, 0 new failed, 2 retries recovered, 0 retries failed; high-water mark 50951533 of 50951533 in 00:00:00.0942684
+Dec 18 08:58:39 virginia HnSqlite.Console[4070003]: 2026-12-18T13:58:39.219Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 7 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50951540 of 50951540 in 00:00:00.1506978
+Dec 18 08:59:09 virginia HnSqlite.Console[4070003]: 2026-12-18T13:59:09.183Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 4 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50951544 of 50951544 in 00:00:00.1154566
+Dec 18 08:59:39 virginia HnSqlite.Console[4070003]: 2026-12-18T13:59:39.191Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 8 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50951552 of 50951552 in 00:00:00.1233281
+Dec 18 09:00:09 virginia HnSqlite.Console[4070003]: 2026-12-18T14:00:09.239Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 3 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50951555 of 50951555 in 00:00:00.1743251
+Dec 18 09:00:39 virginia HnSqlite.Console[4070003]: 2026-12-18T14:00:39.266Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 11 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50951566 of 50951566 in 00:00:00.1978942
+Dec 18 09:01:09 virginia HnSqlite.Console[4070003]: 2026-12-18T14:01:09.455Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 12 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50951578 of 50951578 in 00:00:00.3858587
+Dec 18 09:01:39 virginia HnSqlite.Console[4070003]: 2026-12-18T14:01:39.198Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 9 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50951587 of 50951587 in 00:00:00.1304742
+Dec 18 09:02:09 virginia HnSqlite.Console[4070003]: 2026-12-18T14:02:09.207Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 9 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50951596 of 50951596 in 00:00:00.1399115
+Dec 18 09:02:39 virginia HnSqlite.Console[4070003]: 2026-12-18T14:02:39.220Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 9 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50951605 of 50951605 in 00:00:00.1518066
+Dec 18 09:03:09 virginia HnSqlite.Console[4070003]: 2026-12-18T14:03:09.462Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 2 new stored, 8 new failed, 0 retries recovered, 0 retries failed; high-water mark 50951615 of 50951615 in 00:00:00.3952613
+Dec 18 09:03:39 virginia HnSqlite.Console[4070003]: 2026-12-18T14:03:39.171Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 0 new stored, 0 new failed, 8 retries recovered, 0 retries failed; high-water mark 50951615 of 50951615 in 00:00:00.1021057
+Dec 18 09:04:09 virginia HnSqlite.Console[4070003]: 2026-12-18T14:04:09.163Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 5 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50951620 of 50951620 in 00:00:00.0965479
+Dec 18 09:04:39 virginia HnSqlite.Console[4070003]: 2026-12-18T14:04:39.166Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 5 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50951625 of 50951625 in 00:00:00.0992690
+Dec 18 09:05:09 virginia HnSqlite.Console[4070003]: 2026-12-18T14:05:09.212Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 8 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50951633 of 50951633 in 00:00:00.1438221
+kushal@virginia:~$ free -h; df -h;
+               total        used        free      shared  buff/cache   available
+Mem:            62Gi       1.7Gi       689Mi        95Mi        61Gi        61Gi
+Swap:           47Gi       1.8Mi        47Gi
+Filesystem                     Size  Used Avail Use% Mounted on
+udev                            32G     0   32G   0% /dev
+tmpfs                          6.3G  1.2M  6.3G   1% /run
+/dev/mapper/virginia--vg-root  1.8T  793G  911G  47% /
+tmpfs                           32G   84K   32G   1% /dev/shm
+efivarfs                       384K   94K  286K  25% /sys/firmware/efi/efivars
+tmpfs                          5.0M     0  5.0M   0% /run/lock
+tmpfs                          1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+tmpfs                           32G   40K   32G   1% /tmp
+/dev/sda2                      944M  141M  738M  17% /boot
+/dev/sda1                      975M  9.1M  966M   1% /boot/efi
+tmpfs                          6.3G  280K  6.3G   1% /run/user/1000
+tmpfs                          1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+kushal@virginia:~$ systemctl status hnsqlite.service
+● hnsqlite.service - HnSqlite Hacker News archiver
+     Loaded: loaded (/etc/systemd/system/hnsqlite.service; enabled; preset: enabled)
+     Active: active (running) since Fri 2026-12-18 04:23:08 EST; 4h 42min ago
+ Invocation: b588fd6689cd43beb6131c9e9ca6bfc0
+       Docs: https://github.com/collabskus/hnsqlite2
+   Main PID: 4070003 (HnSqlite.Consol)
+      Tasks: 16 (limit: 76912)
+     Memory: 84M (peak: 86.9M)
+        CPU: 22.986s
+     CGroup: /system.slice/hnsqlite.service
+             └─4070003 /opt/hnsqlite/current/HnSqlite.Console
+kushal@virginia:~$ exit
+logout
+Connection to 192.168.0.76 closed.
+PS C:\Users\kushal\source\repos\hnsqlite-sha256>
