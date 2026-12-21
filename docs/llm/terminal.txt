@@ -1,6 +1,6 @@
 PowerShell 7.7.1
 PS C:\Users\kushal> ssh 192.168.0.76
-Linux virginia 6.12.121+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.121-1 (2026-12-06) x86_64
+Linux virginia 6.12.122+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.122-1 (2026-12-15) x86_64
 
 The programs included with the Debian GNU/Linux system are free software;
 the exact distribution terms for each program are described in the
@@ -8,424 +8,415 @@ individual files in /usr/share/doc/*/copyright.
 
 Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
 permitted by applicable law.
-Last login: Thu Dec 17 08:38:08 2026 from 192.168.0.215
-kushal@virginia:~$ sudo date; sudo -u hnsqlite sqlite3 /var/lib/hnsqlite/hackernews.sqlite 'SELECT MAX(Id), COUNT(*) FROM Items;'; sudo date;
-[sudo] password for kushal:
-Thu Dec 17 01:38:06 PM EST 2026
-50940383|5244139
-Thu Dec 17 01:38:07 PM EST 2026
-kushal@virginia:~$ sudo -v; for i in $(seq 10); do sudo date; sudo -u hnsqlite sqlite3 /var/lib/hnsqlite/hackernews.sqlite 'SELECT MAX(Id), COUNT(*) FROM Items;'; sudo date; [ $i -lt 10 ] && sleep 60; done
-Thu Dec 17 01:39:57 PM EST 2026
-50940408|5244164
-Thu Dec 17 01:39:58 PM EST 2026
-Thu Dec 17 01:40:58 PM EST 2026
-50940428|5244184
-Thu Dec 17 01:41:00 PM EST 2026
-Thu Dec 17 01:42:00 PM EST 2026
-50940453|5244209
-Thu Dec 17 01:42:01 PM EST 2026
-Thu Dec 17 01:43:01 PM EST 2026
-50940461|5244217
-Thu Dec 17 01:43:03 PM EST 2026
-Thu Dec 17 01:44:03 PM EST 2026
-50940473|5244229
-Thu Dec 17 01:44:04 PM EST 2026
-Thu Dec 17 01:45:04 PM EST 2026
-50940487|5244243
-Thu Dec 17 01:45:06 PM EST 2026
-Thu Dec 17 01:46:06 PM EST 2026
-50940506|5244262
-Thu Dec 17 01:46:07 PM EST 2026
-Thu Dec 17 01:47:07 PM EST 2026
-50940515|5244271
-Thu Dec 17 01:47:08 PM EST 2026
-Thu Dec 17 01:48:08 PM EST 2026
-50940545|5244301
-Thu Dec 17 01:48:10 PM EST 2026
-Thu Dec 17 01:49:10 PM EST 2026
-50940558|5244314
-Thu Dec 17 01:49:11 PM EST 2026
-kushal@virginia:~$ sudo -v; for i in $(seq 10); do sudo date; sudo -u hnsqlite sqlite3 /var/lib/hnsqlite/hackernews.sqlite 'SELECT MAX(Id), COUNT(*) FROM Items;'; sudo date; [ $i -lt 10 ] && sleep 60; done
-Thu Dec 17 02:02:28 PM EST 2026
-50940779|5244535
-Thu Dec 17 02:02:30 PM EST 2026
-Thu Dec 17 02:03:30 PM EST 2026
-50940789|5244545
-Thu Dec 17 02:03:31 PM EST 2026
-Thu Dec 17 02:04:31 PM EST 2026
-50940803|5244559
-Thu Dec 17 02:04:33 PM EST 2026
-Thu Dec 17 02:05:33 PM EST 2026
-50940819|5244575
-Thu Dec 17 02:05:34 PM EST 2026
-Thu Dec 17 02:06:34 PM EST 2026
-50940843|5244599
-Thu Dec 17 02:06:36 PM EST 2026
-Thu Dec 17 02:07:36 PM EST 2026
-50940855|5244611
-Thu Dec 17 02:07:37 PM EST 2026
-Thu Dec 17 02:08:37 PM EST 2026
-50940879|5244635
-Thu Dec 17 02:08:38 PM EST 2026
-Thu Dec 17 02:09:38 PM EST 2026
-50940905|5244661
-Thu Dec 17 02:09:40 PM EST 2026
-Thu Dec 17 02:10:40 PM EST 2026
-50940926|5244682
-Thu Dec 17 02:10:41 PM EST 2026
-Thu Dec 17 02:11:41 PM EST 2026
-50940938|5244694
-Thu Dec 17 02:11:43 PM EST 2026
+Last login: Sun Dec 20 19:39:53 2026 from 100.105.139.82
 kushal@virginia:~$ sudo -v; for i in $(seq 10); do sudo date; sudo -u hnsqlite sqlite3 /var/lib/hnsqlite/hackernews.sqlite 'SELECT MAX(Id), COUNT(*) FROM Items;'; sudo date; [ $i -lt 10 ] && sleep 60; done
 [sudo] password for kushal:
-Thu Dec 17 08:42:56 PM EST 2026
-50945819|5249575
-Thu Dec 17 08:42:58 PM EST 2026
-Thu Dec 17 08:43:58 PM EST 2026
-50945825|5249581
-Thu Dec 17 08:43:59 PM EST 2026
-Thu Dec 17 08:44:59 PM EST 2026
-50945833|5249589
-Thu Dec 17 08:45:00 PM EST 2026
-Thu Dec 17 08:46:00 PM EST 2026
-50945838|5249594
-Thu Dec 17 08:46:02 PM EST 2026
-Thu Dec 17 08:47:02 PM EST 2026
-50945844|5249600
-Thu Dec 17 08:47:03 PM EST 2026
-Thu Dec 17 08:48:03 PM EST 2026
-50945865|5249621
-Thu Dec 17 08:48:05 PM EST 2026
-Thu Dec 17 08:49:05 PM EST 2026
-50945875|5249631
-Thu Dec 17 08:49:06 PM EST 2026
-Thu Dec 17 08:50:06 PM EST 2026
-50945882|5249638
-Thu Dec 17 08:50:08 PM EST 2026
-Thu Dec 17 08:51:08 PM EST 2026
-50945888|5249644
-Thu Dec 17 08:51:09 PM EST 2026
-Thu Dec 17 08:52:09 PM EST 2026
-50945902|5249658
-Thu Dec 17 08:52:11 PM EST 2026
-kushal@virginia:~$ sudo -v; for i in $(seq 100); do sudo date; sudo -u hnsqlite sqlite3 /var/lib/hnsqlite/hackernews.sqlite 'SELECT MAX(Id), COUNT(*) FROM Items;'; sudo date; [ $i -lt 10 ] && sleep 60; done
+Mon Dec 21 11:07:55 AM EST 2026
+50992556|5296312
+Mon Dec 21 11:08:01 AM EST 2026
+Mon Dec 21 11:09:01 AM EST 2026
+50992581|5296337
+Mon Dec 21 11:09:02 AM EST 2026
+Mon Dec 21 11:10:02 AM EST 2026
+50992599|5296355
+Mon Dec 21 11:10:03 AM EST 2026
+Mon Dec 21 11:11:03 AM EST 2026
+50992609|5296365
+Mon Dec 21 11:11:05 AM EST 2026
+Mon Dec 21 11:12:05 AM EST 2026
+50992626|5296382
+Mon Dec 21 11:12:06 AM EST 2026
+Mon Dec 21 11:13:06 AM EST 2026
+50992643|5296399
+Mon Dec 21 11:13:08 AM EST 2026
+Mon Dec 21 11:14:08 AM EST 2026
+50992660|5296416
+Mon Dec 21 11:14:09 AM EST 2026
+Mon Dec 21 11:15:09 AM EST 2026
+50992668|5296424
+Mon Dec 21 11:15:11 AM EST 2026
+Mon Dec 21 11:16:11 AM EST 2026
+50992679|5296435
+Mon Dec 21 11:16:12 AM EST 2026
+Mon Dec 21 11:17:12 AM EST 2026
+50992695|5296451
+Mon Dec 21 11:17:14 AM EST 2026
+kushal@virginia:~$ sudo -v; for i in $(seq 30); do sudo date; sudo -u hnsqlite sqlite3 /var/lib/hnsqlite/hackernews.sqlite 'SELECT MAX(Id), COUNT(*) FROM Items;'; sudo date; [ $i -lt 10 ] && sleep 60; done
+Mon Dec 21 11:22:29 AM EST 2026
+50992753|5296509
+Mon Dec 21 11:22:30 AM EST 2026
+Mon Dec 21 11:23:30 AM EST 2026
+50992767|5296523
+Mon Dec 21 11:23:32 AM EST 2026
+Mon Dec 21 11:24:32 AM EST 2026
+50992779|5296535
+Mon Dec 21 11:24:33 AM EST 2026
+Mon Dec 21 11:25:33 AM EST 2026
+50992791|5296547
+Mon Dec 21 11:25:35 AM EST 2026
+Mon Dec 21 11:26:35 AM EST 2026
+50992804|5296560
+Mon Dec 21 11:26:36 AM EST 2026
+Mon Dec 21 11:27:36 AM EST 2026
+50992824|5296580
+Mon Dec 21 11:27:38 AM EST 2026
+Mon Dec 21 11:28:38 AM EST 2026
+50992852|5296608
+Mon Dec 21 11:28:39 AM EST 2026
+Mon Dec 21 11:29:39 AM EST 2026
+50992874|5296630
+Mon Dec 21 11:29:40 AM EST 2026
+Mon Dec 21 11:30:40 AM EST 2026
+50992888|5296643
+Mon Dec 21 11:30:42 AM EST 2026
+Mon Dec 21 11:31:42 AM EST 2026
+50992903|5296659
+Mon Dec 21 11:31:43 AM EST 2026
+Mon Dec 21 11:31:43 AM EST 2026
+50992903|5296659
+Mon Dec 21 11:31:45 AM EST 2026
+Mon Dec 21 11:31:45 AM EST 2026
+50992903|5296659
+Mon Dec 21 11:31:46 AM EST 2026
+Mon Dec 21 11:31:46 AM EST 2026
+50992903|5296659
+Mon Dec 21 11:31:47 AM EST 2026
+Mon Dec 21 11:31:47 AM EST 2026
+50992903|5296659
+Mon Dec 21 11:31:49 AM EST 2026
+Mon Dec 21 11:31:49 AM EST 2026
+50992903|5296659
+Mon Dec 21 11:31:50 AM EST 2026
+Mon Dec 21 11:31:50 AM EST 2026
+50992903|5296659
+Mon Dec 21 11:31:51 AM EST 2026
+Mon Dec 21 11:31:51 AM EST 2026
+50992903|5296659
+Mon Dec 21 11:31:52 AM EST 2026
+Mon Dec 21 11:31:52 AM EST 2026
+50992903|5296659
+Mon Dec 21 11:31:54 AM EST 2026
+Mon Dec 21 11:31:54 AM EST 2026
+50992903|5296659
+Mon Dec 21 11:31:55 AM EST 2026
+Mon Dec 21 11:31:55 AM EST 2026
+50992903|5296659
+Mon Dec 21 11:31:56 AM EST 2026
+Mon Dec 21 11:31:56 AM EST 2026
+50992903|5296659
+Mon Dec 21 11:31:58 AM EST 2026
+Mon Dec 21 11:31:58 AM EST 2026
+50992903|5296659
+Mon Dec 21 11:31:59 AM EST 2026
+Mon Dec 21 11:31:59 AM EST 2026
+50992903|5296659
+Mon Dec 21 11:32:00 AM EST 2026
+Mon Dec 21 11:32:00 AM EST 2026
+50992903|5296659
+Mon Dec 21 11:32:02 AM EST 2026
+Mon Dec 21 11:32:02 AM EST 2026
+50992903|5296659
+Mon Dec 21 11:32:03 AM EST 2026
+Mon Dec 21 11:32:03 AM EST 2026
+50992903|5296659
+Mon Dec 21 11:32:04 AM EST 2026
+Mon Dec 21 11:32:04 AM EST 2026
+50992910|5296666
+Mon Dec 21 11:32:06 AM EST 2026
+Mon Dec 21 11:32:06 AM EST 2026
+50992910|5296666
+Mon Dec 21 11:32:07 AM EST 2026
+Mon Dec 21 11:32:07 AM EST 2026
+50992910|5296666
+Mon Dec 21 11:32:08 AM EST 2026
+Mon Dec 21 11:32:08 AM EST 2026
+50992910|5296666
+Mon Dec 21 11:32:10 AM EST 2026
+kushal@virginia:~$ sudo -v; for i in $(seq 30); do sudo date; sudo -u hnsqlite sqlite3 /var/lib/hnsqlite/hackernews.sqlite 'SELECT MAX(Id), COUNT(*) FROM Items;'; sudo date; [ $i -lt 10 ] && sleep 60; done
+Mon Dec 21 11:38:11 AM EST 2026
+50993000|5296756
+Mon Dec 21 11:38:12 AM EST 2026
+Mon Dec 21 11:39:12 AM EST 2026
+50993016|5296772
+Mon Dec 21 11:39:14 AM EST 2026
+Mon Dec 21 11:40:14 AM EST 2026
+50993031|5296787
+Mon Dec 21 11:40:15 AM EST 2026
+Mon Dec 21 11:41:15 AM EST 2026
+50993037|5296793
+Mon Dec 21 11:41:16 AM EST 2026
+Mon Dec 21 11:42:16 AM EST 2026
+50993055|5296811
+Mon Dec 21 11:42:18 AM EST 2026
+Mon Dec 21 11:43:18 AM EST 2026
+50993073|5296829
+Mon Dec 21 11:43:19 AM EST 2026
+Mon Dec 21 11:44:19 AM EST 2026
+50993087|5296843
+Mon Dec 21 11:44:21 AM EST 2026
+Mon Dec 21 11:45:21 AM EST 2026
+50993102|5296858
+Mon Dec 21 11:45:22 AM EST 2026
+Mon Dec 21 11:46:22 AM EST 2026
+50993112|5296868
+Mon Dec 21 11:46:23 AM EST 2026
+Mon Dec 21 11:47:24 AM EST 2026
+50993127|5296883
+Mon Dec 21 11:47:25 AM EST 2026
+Mon Dec 21 11:47:25 AM EST 2026
+50993127|5296883
+Mon Dec 21 11:47:26 AM EST 2026
+Mon Dec 21 11:47:26 AM EST 2026
+50993127|5296883
+Mon Dec 21 11:47:28 AM EST 2026
+Mon Dec 21 11:47:28 AM EST 2026
+50993127|5296883
+Mon Dec 21 11:47:29 AM EST 2026
+Mon Dec 21 11:47:29 AM EST 2026
+50993127|5296883
+Mon Dec 21 11:47:30 AM EST 2026
+Mon Dec 21 11:47:30 AM EST 2026
+50993127|5296883
+Mon Dec 21 11:47:32 AM EST 2026
+Mon Dec 21 11:47:32 AM EST 2026
+50993127|5296883
+Mon Dec 21 11:47:33 AM EST 2026
+Mon Dec 21 11:47:33 AM EST 2026
+50993127|5296883
+Mon Dec 21 11:47:34 AM EST 2026
+Mon Dec 21 11:47:34 AM EST 2026
+50993134|5296890
+Mon Dec 21 11:47:36 AM EST 2026
+Mon Dec 21 11:47:36 AM EST 2026
+50993134|5296890
+Mon Dec 21 11:47:37 AM EST 2026
+Mon Dec 21 11:47:37 AM EST 2026
+50993134|5296890
+Mon Dec 21 11:47:38 AM EST 2026
+Mon Dec 21 11:47:38 AM EST 2026
+50993134|5296890
+Mon Dec 21 11:47:39 AM EST 2026
+Mon Dec 21 11:47:39 AM EST 2026
+50993134|5296890
+Mon Dec 21 11:47:41 AM EST 2026
+Mon Dec 21 11:47:41 AM EST 2026
+50993134|5296890
+Mon Dec 21 11:47:42 AM EST 2026
+Mon Dec 21 11:47:42 AM EST 2026
+50993134|5296890
+Mon Dec 21 11:47:43 AM EST 2026
+Mon Dec 21 11:47:43 AM EST 2026
+50993134|5296890
+Mon Dec 21 11:47:45 AM EST 2026
+Mon Dec 21 11:47:45 AM EST 2026
+50993134|5296890
+Mon Dec 21 11:47:46 AM EST 2026
+Mon Dec 21 11:47:46 AM EST 2026
+50993134|5296890
+Mon Dec 21 11:47:47 AM EST 2026
+Mon Dec 21 11:47:47 AM EST 2026
+50993134|5296890
+Mon Dec 21 11:47:49 AM EST 2026
+Mon Dec 21 11:47:49 AM EST 2026
+50993134|5296890
+Mon Dec 21 11:47:50 AM EST 2026
+Mon Dec 21 11:47:50 AM EST 2026
+50993134|5296890
+Mon Dec 21 11:47:51 AM EST 2026
+kushal@virginia:~$ sudo -v; for i in $(seq 30); do sudo date; sudo -u hnsqlite sqlite3 /var/lib/hnsqlite/hackernews.sqlite 'SELECT MAX(Id), COUNT(*) FROM Items;'; sudo date; [ $i -lt 30 ] && sleep 60; done
+Mon Dec 21 11:57:30 AM EST 2026
+50993272|5297028
+Mon Dec 21 11:57:31 AM EST 2026
+Mon Dec 21 11:58:31 AM EST 2026
+50993290|5297046
+Mon Dec 21 11:58:33 AM EST 2026
+Mon Dec 21 11:59:33 AM EST 2026
+50993303|5297059
+Mon Dec 21 11:59:34 AM EST 2026
+Mon Dec 21 12:00:34 PM EST 2026
+50993331|5297086
+Mon Dec 21 12:00:36 PM EST 2026
+Mon Dec 21 12:01:36 PM EST 2026
+50993336|5297092
+Mon Dec 21 12:01:37 PM EST 2026
+Mon Dec 21 12:02:37 PM EST 2026
+50993348|5297104
+Mon Dec 21 12:02:38 PM EST 2026
+Mon Dec 21 12:03:38 PM EST 2026
+50993358|5297114
+Mon Dec 21 12:03:40 PM EST 2026
+Mon Dec 21 12:04:40 PM EST 2026
+50993369|5297125
+Mon Dec 21 12:04:41 PM EST 2026
+Mon Dec 21 12:05:41 PM EST 2026
+50993378|5297134
+Mon Dec 21 12:05:43 PM EST 2026
+Mon Dec 21 12:06:43 PM EST 2026
+50993396|5297152
+Mon Dec 21 12:06:44 PM EST 2026
+Mon Dec 21 12:07:44 PM EST 2026
+50993406|5297162
+Mon Dec 21 12:07:46 PM EST 2026
+Mon Dec 21 12:08:46 PM EST 2026
+50993426|5297182
+Mon Dec 21 12:08:47 PM EST 2026
+Mon Dec 21 12:09:47 PM EST 2026
+50993442|5297198
+Mon Dec 21 12:09:49 PM EST 2026
+Mon Dec 21 12:10:49 PM EST 2026
+50993450|5297206
+Mon Dec 21 12:10:50 PM EST 2026
+Mon Dec 21 12:11:50 PM EST 2026
+50993465|5297221
+Mon Dec 21 12:11:51 PM EST 2026
+Mon Dec 21 12:12:51 PM EST 2026
+50993480|5297236
+Mon Dec 21 12:12:53 PM EST 2026
+Mon Dec 21 12:13:53 PM EST 2026
+50993493|5297249
+Mon Dec 21 12:13:54 PM EST 2026
+Mon Dec 21 12:14:54 PM EST 2026
+50993502|5297258
+Mon Dec 21 12:14:56 PM EST 2026
+Mon Dec 21 12:15:56 PM EST 2026
+50993515|5297271
+Mon Dec 21 12:15:57 PM EST 2026
+Mon Dec 21 12:16:57 PM EST 2026
+50993522|5297278
+Mon Dec 21 12:16:58 PM EST 2026
+Mon Dec 21 12:17:59 PM EST 2026
+50993542|5297298
+Mon Dec 21 12:18:00 PM EST 2026
+Mon Dec 21 12:19:00 PM EST 2026
+50993553|5297309
+Mon Dec 21 12:19:01 PM EST 2026
+Mon Dec 21 12:20:01 PM EST 2026
+50993573|5297329
+Mon Dec 21 12:20:03 PM EST 2026
+Mon Dec 21 12:21:03 PM EST 2026
+50993596|5297352
+Mon Dec 21 12:21:04 PM EST 2026
+Mon Dec 21 12:22:04 PM EST 2026
+50993605|5297361
+Mon Dec 21 12:22:06 PM EST 2026
+Mon Dec 21 12:23:06 PM EST 2026
+50993618|5297374
+Mon Dec 21 12:23:07 PM EST 2026
+Mon Dec 21 12:24:07 PM EST 2026
+50993634|5297390
+Mon Dec 21 12:24:08 PM EST 2026
+Mon Dec 21 12:25:09 PM EST 2026
+50993657|5297413
+Mon Dec 21 12:25:10 PM EST 2026
+Mon Dec 21 12:26:10 PM EST 2026
+50993664|5297420
+Mon Dec 21 12:26:11 PM EST 2026
+Mon Dec 21 12:27:11 PM EST 2026
+50993677|5297433
+Mon Dec 21 12:27:13 PM EST 2026
+kushal@virginia:~$ sudo -v; for i in $(seq 30); do sudo date; sudo -u hnsqlite sqlite3 /var/lib/hnsqlite/hackernews.sqlite 'SELECT MAX(Id), COUNT(*) FROM Items;'; sudo date; [ $i -lt 30 ] && sleep 60; done
 [sudo] password for kushal:
-Fri Dec 18 04:44:39 AM EST 2026
-50949142|5252898
-Fri Dec 18 04:44:41 AM EST 2026
-Fri Dec 18 04:45:41 AM EST 2026
-50949150|5252906
-Fri Dec 18 04:45:42 AM EST 2026
-Fri Dec 18 04:46:42 AM EST 2026
-50949161|5252917
-Fri Dec 18 04:46:43 AM EST 2026
-Fri Dec 18 04:47:43 AM EST 2026
-50949170|5252926
-Fri Dec 18 04:47:45 AM EST 2026
-Fri Dec 18 04:48:45 AM EST 2026
-50949181|5252937
-Fri Dec 18 04:48:46 AM EST 2026
-Fri Dec 18 04:49:46 AM EST 2026
-50949190|5252946
-Fri Dec 18 04:49:48 AM EST 2026
-Fri Dec 18 04:50:48 AM EST 2026
-50949195|5252951
-Fri Dec 18 04:50:49 AM EST 2026
-Fri Dec 18 04:51:49 AM EST 2026
-50949207|5252963
-Fri Dec 18 04:51:51 AM EST 2026
-Fri Dec 18 04:52:51 AM EST 2026
-50949214|5252970
-Fri Dec 18 04:52:52 AM EST 2026
-Fri Dec 18 04:53:52 AM EST 2026
-50949227|5252983
-Fri Dec 18 04:53:53 AM EST 2026
-Fri Dec 18 04:53:53 AM EST 2026
-50949227|5252983
-Fri Dec 18 04:53:55 AM EST 2026
-Fri Dec 18 04:53:55 AM EST 2026
-50949227|5252983
-Fri Dec 18 04:53:56 AM EST 2026
-Fri Dec 18 04:53:56 AM EST 2026
-50949227|5252983
-Fri Dec 18 04:53:57 AM EST 2026
-Fri Dec 18 04:53:57 AM EST 2026
-50949227|5252983
-Fri Dec 18 04:53:59 AM EST 2026
-Fri Dec 18 04:53:59 AM EST 2026
-50949227|5252983
-Fri Dec 18 04:54:00 AM EST 2026
-Fri Dec 18 04:54:00 AM EST 2026
-50949227|5252983
-Fri Dec 18 04:54:01 AM EST 2026
-Fri Dec 18 04:54:01 AM EST 2026
-50949227|5252983
-Fri Dec 18 04:54:03 AM EST 2026
-Fri Dec 18 04:54:03 AM EST 2026
-50949227|5252983
-Fri Dec 18 04:54:04 AM EST 2026
-Fri Dec 18 04:54:04 AM EST 2026
-50949227|5252983
-Fri Dec 18 04:54:05 AM EST 2026
-Fri Dec 18 04:54:05 AM EST 2026
-50949227|5252983
-Fri Dec 18 04:54:07 AM EST 2026
-Fri Dec 18 04:54:07 AM EST 2026
-50949227|5252983
-Fri Dec 18 04:54:08 AM EST 2026
-Fri Dec 18 04:54:08 AM EST 2026
-50949227|5252983
-Fri Dec 18 04:54:09 AM EST 2026
-Fri Dec 18 04:54:09 AM EST 2026
-50949231|5252987
-Fri Dec 18 04:54:11 AM EST 2026
-Fri Dec 18 04:54:11 AM EST 2026
-50949231|5252987
-Fri Dec 18 04:54:12 AM EST 2026
-Fri Dec 18 04:54:12 AM EST 2026
-50949231|5252987
-Fri Dec 18 04:54:13 AM EST 2026
-Fri Dec 18 04:54:13 AM EST 2026
-50949231|5252987
-Fri Dec 18 04:54:14 AM EST 2026
-Fri Dec 18 04:54:14 AM EST 2026
-50949231|5252987
-Fri Dec 18 04:54:16 AM EST 2026
-Fri Dec 18 04:54:16 AM EST 2026
-50949231|5252987
-Fri Dec 18 04:54:17 AM EST 2026
-Fri Dec 18 04:54:17 AM EST 2026
-50949231|5252987
-Fri Dec 18 04:54:18 AM EST 2026
-Fri Dec 18 04:54:18 AM EST 2026
-50949231|5252987
-Fri Dec 18 04:54:20 AM EST 2026
-Fri Dec 18 04:54:20 AM EST 2026
-50949231|5252987
-Fri Dec 18 04:54:21 AM EST 2026
-Fri Dec 18 04:54:21 AM EST 2026
-50949231|5252987
-Fri Dec 18 04:54:22 AM EST 2026
-Fri Dec 18 04:54:22 AM EST 2026
-50949231|5252987
-Fri Dec 18 04:54:24 AM EST 2026
-Fri Dec 18 04:54:24 AM EST 2026
-50949231|5252987
-Fri Dec 18 04:54:25 AM EST 2026
-Fri Dec 18 04:54:25 AM EST 2026
-50949231|5252987
-Fri Dec 18 04:54:26 AM EST 2026
-Fri Dec 18 04:54:26 AM EST 2026
-50949231|5252987
-Fri Dec 18 04:54:28 AM EST 2026
-Fri Dec 18 04:54:28 AM EST 2026
-50949231|5252987
-Fri Dec 18 04:54:29 AM EST 2026
-Fri Dec 18 04:54:29 AM EST 2026
-50949231|5252987
-Fri Dec 18 04:54:30 AM EST 2026
-Fri Dec 18 04:54:30 AM EST 2026
-50949231|5252987
-Fri Dec 18 04:54:31 AM EST 2026
-Fri Dec 18 04:54:31 AM EST 2026
-50949231|5252987
-Fri Dec 18 04:54:33 AM EST 2026
-Fri Dec 18 04:54:33 AM EST 2026
-50949231|5252987
-Fri Dec 18 04:54:34 AM EST 2026
-Fri Dec 18 04:54:34 AM EST 2026
-50949231|5252987
-Fri Dec 18 04:54:35 AM EST 2026
-Fri Dec 18 04:54:35 AM EST 2026
-50949231|5252987
-Fri Dec 18 04:54:37 AM EST 2026
-Fri Dec 18 04:54:37 AM EST 2026
-50949231|5252987
-Fri Dec 18 04:54:38 AM EST 2026
-Fri Dec 18 04:54:38 AM EST 2026
-50949231|5252987
-Fri Dec 18 04:54:39 AM EST 2026
-Fri Dec 18 04:54:39 AM EST 2026
-50949232|5252988
-Fri Dec 18 04:54:41 AM EST 2026
-Fri Dec 18 04:54:41 AM EST 2026
-50949232|5252988
-Fri Dec 18 04:54:42 AM EST 2026
-Fri Dec 18 04:54:42 AM EST 2026
-50949232|5252988
-Fri Dec 18 04:54:43 AM EST 2026
-Fri Dec 18 04:54:43 AM EST 2026
-50949232|5252988
-Fri Dec 18 04:54:45 AM EST 2026
-Fri Dec 18 04:54:45 AM EST 2026
-50949232|5252988
-Fri Dec 18 04:54:46 AM EST 2026
-Fri Dec 18 04:54:46 AM EST 2026
-50949232|5252988
-Fri Dec 18 04:54:47 AM EST 2026
-Fri Dec 18 04:54:47 AM EST 2026
-50949232|5252988
-Fri Dec 18 04:54:48 AM EST 2026
-Fri Dec 18 04:54:49 AM EST 2026
-50949232|5252988
-Fri Dec 18 04:54:50 AM EST 2026
-Fri Dec 18 04:54:50 AM EST 2026
-50949232|5252988
-Fri Dec 18 04:54:51 AM EST 2026
-Fri Dec 18 04:54:51 AM EST 2026
-50949232|5252988
-Fri Dec 18 04:54:52 AM EST 2026
-Fri Dec 18 04:54:52 AM EST 2026
-50949232|5252988
-Fri Dec 18 04:54:54 AM EST 2026
-Fri Dec 18 04:54:54 AM EST 2026
-50949232|5252988
-Fri Dec 18 04:54:55 AM EST 2026
-Fri Dec 18 04:54:55 AM EST 2026
-50949232|5252988
-Fri Dec 18 04:54:56 AM EST 2026
-Fri Dec 18 04:54:56 AM EST 2026
-50949232|5252988
-Fri Dec 18 04:54:58 AM EST 2026
-Fri Dec 18 04:54:58 AM EST 2026
-50949232|5252988
-Fri Dec 18 04:54:59 AM EST 2026
-Fri Dec 18 04:54:59 AM EST 2026
-50949232|5252988
-Fri Dec 18 04:55:00 AM EST 2026
-Fri Dec 18 04:55:00 AM EST 2026
-50949232|5252988
-Fri Dec 18 04:55:02 AM EST 2026
-Fri Dec 18 04:55:02 AM EST 2026
-50949232|5252988
-Fri Dec 18 04:55:03 AM EST 2026
-Fri Dec 18 04:55:03 AM EST 2026
-50949232|5252988
-Fri Dec 18 04:55:04 AM EST 2026
-Fri Dec 18 04:55:04 AM EST 2026
-50949232|5252988
-Fri Dec 18 04:55:05 AM EST 2026
-Fri Dec 18 04:55:06 AM EST 2026
-50949232|5252988
-Fri Dec 18 04:55:07 AM EST 2026
-Fri Dec 18 04:55:07 AM EST 2026
-50949232|5252988
-Fri Dec 18 04:55:08 AM EST 2026
-Fri Dec 18 04:55:08 AM EST 2026
-50949232|5252988
-Fri Dec 18 04:55:09 AM EST 2026
-Fri Dec 18 04:55:09 AM EST 2026
-50949241|5252997
-Fri Dec 18 04:55:11 AM EST 2026
-Fri Dec 18 04:55:11 AM EST 2026
-50949241|5252997
-Fri Dec 18 04:55:12 AM EST 2026
-Fri Dec 18 04:55:12 AM EST 2026
-50949241|5252997
-Fri Dec 18 04:55:13 AM EST 2026
-Fri Dec 18 04:55:13 AM EST 2026
-50949241|5252997
-Fri Dec 18 04:55:15 AM EST 2026
-Fri Dec 18 04:55:15 AM EST 2026
-50949241|5252997
-Fri Dec 18 04:55:16 AM EST 2026
-Fri Dec 18 04:55:16 AM EST 2026
-50949241|5252997
-Fri Dec 18 04:55:17 AM EST 2026
-Fri Dec 18 04:55:17 AM EST 2026
-50949241|5252997
-Fri Dec 18 04:55:19 AM EST 2026
-Fri Dec 18 04:55:19 AM EST 2026
-50949241|5252997
-Fri Dec 18 04:55:20 AM EST 2026
-Fri Dec 18 04:55:20 AM EST 2026
-50949241|5252997
-Fri Dec 18 04:55:21 AM EST 2026
-Fri Dec 18 04:55:21 AM EST 2026
-50949241|5252997
-Fri Dec 18 04:55:23 AM EST 2026
-Fri Dec 18 04:55:23 AM EST 2026
-50949241|5252997
-Fri Dec 18 04:55:24 AM EST 2026
-Fri Dec 18 04:55:24 AM EST 2026
-50949241|5252997
-Fri Dec 18 04:55:25 AM EST 2026
-Fri Dec 18 04:55:25 AM EST 2026
-50949241|5252997
-Fri Dec 18 04:55:26 AM EST 2026
-Fri Dec 18 04:55:27 AM EST 2026
-50949241|5252997
-Fri Dec 18 04:55:28 AM EST 2026
-Fri Dec 18 04:55:28 AM EST 2026
-50949241|5252997
-Fri Dec 18 04:55:29 AM EST 2026
-Fri Dec 18 04:55:29 AM EST 2026
-50949241|5252997
-Fri Dec 18 04:55:30 AM EST 2026
-Fri Dec 18 04:55:30 AM EST 2026
-50949241|5252997
-Fri Dec 18 04:55:32 AM EST 2026
-Fri Dec 18 04:55:32 AM EST 2026
-50949241|5252997
-Fri Dec 18 04:55:33 AM EST 2026
-Fri Dec 18 04:55:33 AM EST 2026
-50949241|5252997
-Fri Dec 18 04:55:34 AM EST 2026
-Fri Dec 18 04:55:34 AM EST 2026
-50949241|5252997
-Fri Dec 18 04:55:36 AM EST 2026
-Fri Dec 18 04:55:36 AM EST 2026
-50949241|5252997
-Fri Dec 18 04:55:37 AM EST 2026
-Fri Dec 18 04:55:37 AM EST 2026
-50949241|5252997
-Fri Dec 18 04:55:38 AM EST 2026
-Fri Dec 18 04:55:38 AM EST 2026
-50949241|5252997
-Fri Dec 18 04:55:40 AM EST 2026
-Fri Dec 18 04:55:40 AM EST 2026
-50949247|5253003
-Fri Dec 18 04:55:41 AM EST 2026
-Fri Dec 18 04:55:41 AM EST 2026
-50949247|5253003
-Fri Dec 18 04:55:42 AM EST 2026
-Fri Dec 18 04:55:42 AM EST 2026
-50949247|5253003
-Fri Dec 18 04:55:44 AM EST 2026
-Fri Dec 18 04:55:44 AM EST 2026
-50949247|5253003
-Fri Dec 18 04:55:45 AM EST 2026
-Fri Dec 18 04:55:45 AM EST 2026
-50949247|5253003
-Fri Dec 18 04:55:46 AM EST 2026
-Fri Dec 18 04:55:46 AM EST 2026
-50949247|5253003
-Fri Dec 18 04:55:48 AM EST 2026
-Fri Dec 18 04:55:48 AM EST 2026
-50949247|5253003
-Fri Dec 18 04:55:49 AM EST 2026
-Fri Dec 18 04:55:49 AM EST 2026
-50949247|5253003
-Fri Dec 18 04:55:50 AM EST 2026
-Fri Dec 18 04:55:50 AM EST 2026
-50949247|5253003
-Fri Dec 18 04:55:52 AM EST 2026
+Mon Dec 21 01:13:43 PM EST 2026
+50994362|5298118
+Mon Dec 21 01:13:44 PM EST 2026
+Mon Dec 21 01:14:44 PM EST 2026
+50994377|5298133
+Mon Dec 21 01:14:46 PM EST 2026
+Mon Dec 21 01:15:46 PM EST 2026
+50994386|5298142
+Mon Dec 21 01:15:47 PM EST 2026
+Mon Dec 21 01:16:47 PM EST 2026
+50994399|5298155
+Mon Dec 21 01:16:48 PM EST 2026
+Mon Dec 21 01:17:48 PM EST 2026
+50994413|5298169
+Mon Dec 21 01:17:50 PM EST 2026
+Mon Dec 21 01:18:50 PM EST 2026
+50994429|5298185
+Mon Dec 21 01:18:51 PM EST 2026
+Mon Dec 21 01:19:51 PM EST 2026
+50994438|5298194
+Mon Dec 21 01:19:53 PM EST 2026
+Mon Dec 21 01:20:53 PM EST 2026
+50994452|5298208
+Mon Dec 21 01:20:54 PM EST 2026
+Mon Dec 21 01:21:54 PM EST 2026
+50994466|5298222
+Mon Dec 21 01:21:56 PM EST 2026
+Mon Dec 21 01:22:56 PM EST 2026
+50994481|5298237
+Mon Dec 21 01:22:57 PM EST 2026
+Mon Dec 21 01:23:57 PM EST 2026
+50994499|5298255
+Mon Dec 21 01:23:58 PM EST 2026
+Mon Dec 21 01:24:58 PM EST 2026
+50994521|5298277
+Mon Dec 21 01:25:00 PM EST 2026
+Mon Dec 21 01:26:00 PM EST 2026
+50994526|5298282
+Mon Dec 21 01:26:01 PM EST 2026
+Mon Dec 21 01:27:01 PM EST 2026
+50994537|5298293
+Mon Dec 21 01:27:03 PM EST 2026
+Mon Dec 21 01:28:03 PM EST 2026
+50994550|5298306
+Mon Dec 21 01:28:04 PM EST 2026
+Mon Dec 21 01:29:04 PM EST 2026
+50994575|5298331
+Mon Dec 21 01:29:06 PM EST 2026
+Mon Dec 21 01:30:06 PM EST 2026
+50994580|5298336
+Mon Dec 21 01:30:07 PM EST 2026
+Mon Dec 21 01:31:07 PM EST 2026
+50994591|5298347
+Mon Dec 21 01:31:09 PM EST 2026
+Mon Dec 21 01:32:09 PM EST 2026
+50994605|5298361
+Mon Dec 21 01:32:10 PM EST 2026
+Mon Dec 21 01:33:10 PM EST 2026
+50994618|5298374
+Mon Dec 21 01:33:11 PM EST 2026
+Mon Dec 21 01:34:11 PM EST 2026
+50994622|5298378
+Mon Dec 21 01:34:13 PM EST 2026
+Mon Dec 21 01:35:13 PM EST 2026
+50994636|5298392
+Mon Dec 21 01:35:14 PM EST 2026
+Mon Dec 21 01:36:14 PM EST 2026
+50994658|5298414
+Mon Dec 21 01:36:16 PM EST 2026
+Mon Dec 21 01:37:16 PM EST 2026
+50994670|5298426
+Mon Dec 21 01:37:17 PM EST 2026
+Mon Dec 21 01:38:17 PM EST 2026
+50994680|5298436
+Mon Dec 21 01:38:19 PM EST 2026
+Mon Dec 21 01:39:19 PM EST 2026
+50994687|5298443
+Mon Dec 21 01:39:20 PM EST 2026
+Mon Dec 21 01:40:20 PM EST 2026
+50994711|5298467
+Mon Dec 21 01:40:22 PM EST 2026
+Mon Dec 21 01:41:22 PM EST 2026
+50994733|5298489
+Mon Dec 21 01:41:23 PM EST 2026
+Mon Dec 21 01:42:23 PM EST 2026
+50994758|5298514
+Mon Dec 21 01:42:24 PM EST 2026
+Mon Dec 21 01:43:24 PM EST 2026
+50994771|5298527
+Mon Dec 21 01:43:26 PM EST 2026
 kushal@virginia:~$ exit
 logout
 Connection to 192.168.0.76 closed.
 PS C:\Users\kushal> Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; Set-Location "C:\Users\kushal\source\repos\hnsqlite-sha256"; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git status; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git remote show origin; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git add .; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git commit --message "add all files"; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; .\export.ps1; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git add .; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git commit --message "add dump"; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git push origin --all; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; git status; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; dotnet clean; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; dotnet build; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; dotnet package list; Get-Date -Format "yyyy-MM-dd-HH-mm-ss"; dotnet package list --outdated;
-2026-12-18-09-04-13
-2026-12-18-09-04-13
+2026-12-21-14-16-13
+2026-12-21-14-16-13
 On branch main
 Your branch is up to date with 'origin/main'.
 
-Changes not staged for commit:
-  (use "git add <file>..." to update what will be committed)
-  (use "git restore <file>..." to discard changes in working directory)
-        modified:   docs/llm/terminal.txt
-
-no changes added to commit (use "git add" and/or "git commit -a")
-2026-12-18-09-04-13
+nothing to commit, working tree clean
+2026-12-21-14-16-13
 * remote origin
   Fetch URL: https://github.com/collabskus/hnsqlite2.git
   Push  URL: https://github.com/collabskus/hnsqlite2.git
@@ -438,11 +429,13 @@ no changes added to commit (use "git add" and/or "git commit -a")
     main merges with remote main
   Local ref configured for 'git push':
     main pushes to main (up to date)
-2026-12-18-09-04-14
-2026-12-18-09-04-14
-[main d26a6ef] add all files
- 1 file changed, 401 insertions(+), 413 deletions(-)
-2026-12-18-09-04-14
+2026-12-21-14-16-14
+2026-12-21-14-16-14
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+2026-12-21-14-16-14
 Starting project export...
 Project Path: .
 Output File: docs/llm/dump.txt
@@ -529,39 +522,39 @@ Export completed successfully!
 Output file: .\docs\llm\dump.txt
 Total files exported: 75
 Output file size: 0.27 MB
-2026-12-18-09-04-37
-2026-12-18-09-04-37
-[main 17a3b00] add dump
+2026-12-21-14-16-36
+2026-12-21-14-16-36
+[main b11f350] add dump
  1 file changed, 2 insertions(+), 2 deletions(-)
-2026-12-18-09-04-37
-Enumerating objects: 15, done.
-Counting objects: 100% (15/15), done.
+2026-12-21-14-16-36
+Enumerating objects: 9, done.
+Counting objects: 100% (9/9), done.
 Delta compression using up to 8 threads
-Compressing objects: 100% (10/10), done.
-Writing objects: 100% (10/10), 3.02 KiB | 619.00 KiB/s, done.
-Total 10 (delta 6), reused 0 (delta 0), pack-reused 0 (from 0)
-remote: Resolving deltas: 100% (6/6), completed with 4 local objects.
+Compressing objects: 100% (5/5), done.
+Writing objects: 100% (5/5), 574 bytes | 287.00 KiB/s, done.
+Total 5 (delta 4), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (4/4), completed with 4 local objects.
 To https://github.com/collabskus/hnsqlite2.git
-   d3e28d2..17a3b00  main -> main
-2026-12-18-09-04-40
+   87c22d9..b11f350  main -> main
+2026-12-21-14-16-38
 On branch main
 Your branch is up to date with 'origin/main'.
 
 nothing to commit, working tree clean
-2026-12-18-09-04-40
+2026-12-21-14-16-38
 
-Build succeeded in 1.4s
-2026-12-18-09-04-42
+Build succeeded in 1.6s
+2026-12-21-14-16-41
 Restore complete (0.6s)
-  HnSqlite.Core net11.0 succeeded (4.1s) → HnSqlite.Core\bin\Debug\net11.0\HnSqlite.Core.dll
-  HnSqlite.Console net11.0 succeeded (1.8s) → HnSqlite.Console\bin\Debug\net11.0\HnSqlite.Console.dll
-  HnSqlite.Tests net11.0 succeeded (3.2s) → HnSqlite.Tests\bin\Debug\net11.0\HnSqlite.Tests.dll
+  HnSqlite.Core net11.0 succeeded (4.3s) → HnSqlite.Core\bin\Debug\net11.0\HnSqlite.Core.dll
+  HnSqlite.Console net11.0 succeeded (2.8s) → HnSqlite.Console\bin\Debug\net11.0\HnSqlite.Console.dll
+  HnSqlite.Tests net11.0 succeeded (3.0s) → HnSqlite.Tests\bin\Debug\net11.0\HnSqlite.Tests.dll
 
 Build succeeded in 7.9s
-2026-12-18-09-04-50
+2026-12-21-14-16-49
 Restore complete (0.3s)
 
-Build succeeded in 0.4s
+Build succeeded in 0.3s
 Project 'HnSqlite.Console' has the following package references
    [net11.0]:
    Top-level Package                                   Requested   Resolved
@@ -581,10 +574,10 @@ Project 'HnSqlite.Tests' has the following package references
    Top-level Package      Requested   Resolved
    > xunit.v3.mtp-v2      4.0.4       4.0.4
 
-2026-12-18-09-04-53
+2026-12-21-14-16-52
 Restore complete (0.2s)
 
-Build succeeded in 0.2s
+Build succeeded in 0.3s
 
 The following sources were used:
    https://api.nuget.org/v3/index.json
@@ -593,72 +586,4 @@ The following sources were used:
 The given project `HnSqlite.Console` has no updates given the current sources.
 The given project `HnSqlite.Core` has no updates given the current sources.
 The given project `HnSqlite.Tests` has no updates given the current sources.
-PS C:\Users\kushal\source\repos\hnsqlite-sha256> ssh 192.168.0.76
-Linux virginia 6.12.121+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.121-1 (2026-12-06) x86_64
-
-The programs included with the Debian GNU/Linux system are free software;
-the exact distribution terms for each program are described in the
-individual files in /usr/share/doc/*/copyright.
-
-Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
-permitted by applicable law.
-Last login: Thu Dec 17 13:37:58 2026 from 192.168.0.215
-kushal@virginia:~$ sudo date; sudo -u hnsqlite sqlite3 /var/lib/hnsqlite/hackernews.sqlite 'SELECT MAX(Id), COUNT(*) FROM Items;'; sudo date;
-[sudo] password for kushal:
-Fri Dec 18 09:05:15 AM EST 2026
-50951633|5255389
-Fri Dec 18 09:05:16 AM EST 2026
-kushal@virginia:~$ sudo journalctl -u hnsqlite --since "-10min" | tail -20
-Dec 18 08:55:39 virginia HnSqlite.Console[4070003]: 2026-12-18T13:55:39.198Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 5 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50951503 of 50951503 in 00:00:00.1293960
-Dec 18 08:56:09 virginia HnSqlite.Console[4070003]: 2026-12-18T13:56:09.407Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 7 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50951510 of 50951510 in 00:00:00.3383255
-Dec 18 08:56:39 virginia HnSqlite.Console[4070003]: 2026-12-18T13:56:39.236Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 7 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50951517 of 50951517 in 00:00:00.1671393
-Dec 18 08:57:09 virginia HnSqlite.Console[4070003]: 2026-12-18T13:57:09.194Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 8 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50951525 of 50951525 in 00:00:00.1255179
-Dec 18 08:57:41 virginia HnSqlite.Console[4070003]: 2026-12-18T13:57:41.656Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 6 new stored, 2 new failed, 0 retries recovered, 0 retries failed; high-water mark 50951533 of 50951533 in 00:00:02.5869875
-Dec 18 08:58:09 virginia HnSqlite.Console[4070003]: 2026-12-18T13:58:09.163Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 0 new stored, 0 new failed, 2 retries recovered, 0 retries failed; high-water mark 50951533 of 50951533 in 00:00:00.0942684
-Dec 18 08:58:39 virginia HnSqlite.Console[4070003]: 2026-12-18T13:58:39.219Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 7 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50951540 of 50951540 in 00:00:00.1506978
-Dec 18 08:59:09 virginia HnSqlite.Console[4070003]: 2026-12-18T13:59:09.183Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 4 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50951544 of 50951544 in 00:00:00.1154566
-Dec 18 08:59:39 virginia HnSqlite.Console[4070003]: 2026-12-18T13:59:39.191Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 8 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50951552 of 50951552 in 00:00:00.1233281
-Dec 18 09:00:09 virginia HnSqlite.Console[4070003]: 2026-12-18T14:00:09.239Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 3 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50951555 of 50951555 in 00:00:00.1743251
-Dec 18 09:00:39 virginia HnSqlite.Console[4070003]: 2026-12-18T14:00:39.266Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 11 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50951566 of 50951566 in 00:00:00.1978942
-Dec 18 09:01:09 virginia HnSqlite.Console[4070003]: 2026-12-18T14:01:09.455Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 12 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50951578 of 50951578 in 00:00:00.3858587
-Dec 18 09:01:39 virginia HnSqlite.Console[4070003]: 2026-12-18T14:01:39.198Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 9 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50951587 of 50951587 in 00:00:00.1304742
-Dec 18 09:02:09 virginia HnSqlite.Console[4070003]: 2026-12-18T14:02:09.207Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 9 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50951596 of 50951596 in 00:00:00.1399115
-Dec 18 09:02:39 virginia HnSqlite.Console[4070003]: 2026-12-18T14:02:39.220Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 9 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50951605 of 50951605 in 00:00:00.1518066
-Dec 18 09:03:09 virginia HnSqlite.Console[4070003]: 2026-12-18T14:03:09.462Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 2 new stored, 8 new failed, 0 retries recovered, 0 retries failed; high-water mark 50951615 of 50951615 in 00:00:00.3952613
-Dec 18 09:03:39 virginia HnSqlite.Console[4070003]: 2026-12-18T14:03:39.171Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 0 new stored, 0 new failed, 8 retries recovered, 0 retries failed; high-water mark 50951615 of 50951615 in 00:00:00.1021057
-Dec 18 09:04:09 virginia HnSqlite.Console[4070003]: 2026-12-18T14:04:09.163Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 5 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50951620 of 50951620 in 00:00:00.0965479
-Dec 18 09:04:39 virginia HnSqlite.Console[4070003]: 2026-12-18T14:04:39.166Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 5 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50951625 of 50951625 in 00:00:00.0992690
-Dec 18 09:05:09 virginia HnSqlite.Console[4070003]: 2026-12-18T14:05:09.212Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 8 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50951633 of 50951633 in 00:00:00.1438221
-kushal@virginia:~$ free -h; df -h;
-               total        used        free      shared  buff/cache   available
-Mem:            62Gi       1.7Gi       689Mi        95Mi        61Gi        61Gi
-Swap:           47Gi       1.8Mi        47Gi
-Filesystem                     Size  Used Avail Use% Mounted on
-udev                            32G     0   32G   0% /dev
-tmpfs                          6.3G  1.2M  6.3G   1% /run
-/dev/mapper/virginia--vg-root  1.8T  793G  911G  47% /
-tmpfs                           32G   84K   32G   1% /dev/shm
-efivarfs                       384K   94K  286K  25% /sys/firmware/efi/efivars
-tmpfs                          5.0M     0  5.0M   0% /run/lock
-tmpfs                          1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
-tmpfs                           32G   40K   32G   1% /tmp
-/dev/sda2                      944M  141M  738M  17% /boot
-/dev/sda1                      975M  9.1M  966M   1% /boot/efi
-tmpfs                          6.3G  280K  6.3G   1% /run/user/1000
-tmpfs                          1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
-kushal@virginia:~$ systemctl status hnsqlite.service
-● hnsqlite.service - HnSqlite Hacker News archiver
-     Loaded: loaded (/etc/systemd/system/hnsqlite.service; enabled; preset: enabled)
-     Active: active (running) since Fri 2026-12-18 04:23:08 EST; 4h 42min ago
- Invocation: b588fd6689cd43beb6131c9e9ca6bfc0
-       Docs: https://github.com/collabskus/hnsqlite2
-   Main PID: 4070003 (HnSqlite.Consol)
-      Tasks: 16 (limit: 76912)
-     Memory: 84M (peak: 86.9M)
-        CPU: 22.986s
-     CGroup: /system.slice/hnsqlite.service
-             └─4070003 /opt/hnsqlite/current/HnSqlite.Console
-kushal@virginia:~$ exit
-logout
-Connection to 192.168.0.76 closed.
 PS C:\Users\kushal\source\repos\hnsqlite-sha256>
