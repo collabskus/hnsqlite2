@@ -587,3 +587,39 @@ The given project `HnSqlite.Console` has no updates given the current sources.
 The given project `HnSqlite.Core` has no updates given the current sources.
 The given project `HnSqlite.Tests` has no updates given the current sources.
 PS C:\Users\kushal\source\repos\hnsqlite-sha256>
+PowerShell 7.7.1
+PS C:\Users\kushal> ssh 192.168.0.76
+Linux virginia 6.12.122+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.122-1 (2026-12-15) x86_64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+Last login: Mon Dec 21 12:45:44 2026 from 100.105.139.82
+kushal@virginia:~$ sudo journalctl -u hnsqlite --since "-10min" | tail -20
+[sudo] password for kushal:
+Dec 21 14:13:35 virginia HnSqlite.Console[884]: 2026-12-21T19:13:35.667Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 12 new stored, 2 new failed, 0 retries recovered, 0 retries failed; high-water mark 50995302 of 50995302 in 00:00:01.1894893
+Dec 21 14:14:04 virginia HnSqlite.Console[884]: 2026-12-21T19:14:04.554Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 0 new stored, 0 new failed, 2 retries recovered, 0 retries failed; high-water mark 50995302 of 50995302 in 00:00:00.0792650
+Dec 21 14:14:34 virginia HnSqlite.Console[884]: 2026-12-21T19:14:34.597Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 4 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50995306 of 50995306 in 00:00:00.1204550
+Dec 21 14:15:04 virginia HnSqlite.Console[884]: 2026-12-21T19:15:04.637Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 12 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50995318 of 50995318 in 00:00:00.1607742
+Dec 21 14:15:34 virginia HnSqlite.Console[884]: 2026-12-21T19:15:34.556Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 8 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50995326 of 50995326 in 00:00:00.0828477
+Dec 21 14:16:04 virginia HnSqlite.Console[884]: 2026-12-21T19:16:04.648Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 18 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50995344 of 50995344 in 00:00:00.1747817
+Dec 21 14:16:34 virginia HnSqlite.Console[884]: 2026-12-21T19:16:34.596Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 13 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50995357 of 50995357 in 00:00:00.1215786
+Dec 21 14:17:04 virginia HnSqlite.Console[884]: 2026-12-21T19:17:04.597Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 10 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50995367 of 50995367 in 00:00:00.1216865
+Dec 21 14:17:34 virginia HnSqlite.Console[884]: 2026-12-21T19:17:34.613Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 11 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50995378 of 50995378 in 00:00:00.1371247
+Dec 21 14:18:04 virginia HnSqlite.Console[884]: 2026-12-21T19:18:04.603Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 13 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50995391 of 50995391 in 00:00:00.1301946
+Dec 21 14:18:34 virginia HnSqlite.Console[884]: 2026-12-21T19:18:34.597Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 15 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50995406 of 50995406 in 00:00:00.1243879
+Dec 21 14:19:34 virginia HnSqlite.Console[884]: 2026-12-21T19:19:34.601Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 10 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50995416 of 50995416 in 00:00:00.1270270
+Dec 21 14:20:04 virginia HnSqlite.Console[884]: 2026-12-21T19:20:04.565Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 6 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50995422 of 50995422 in 00:00:00.0898072
+Dec 21 14:20:34 virginia HnSqlite.Console[884]: 2026-12-21T19:20:34.596Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 6 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50995428 of 50995428 in 00:00:00.1234294
+Dec 21 14:21:04 virginia HnSqlite.Console[884]: 2026-12-21T19:21:04.754Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 5 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50995433 of 50995433 in 00:00:00.2812112
+Dec 21 14:21:34 virginia HnSqlite.Console[884]: 2026-12-21T19:21:34.598Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 11 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50995444 of 50995444 in 00:00:00.1245352
+Dec 21 14:22:04 virginia HnSqlite.Console[884]: 2026-12-21T19:22:04.613Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 10 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50995454 of 50995454 in 00:00:00.1412106
+Dec 21 14:22:34 virginia HnSqlite.Console[884]: 2026-12-21T19:22:34.722Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 13 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50995467 of 50995467 in 00:00:00.2479540
+Dec 21 14:23:04 virginia HnSqlite.Console[884]: 2026-12-21T19:23:04.566Z HnSqlite.Core.Ingestion.ItemIngestor[3004] Ingestion cycle finished: 3 new stored, 0 new failed, 0 retries recovered, 0 retries failed; high-water mark 50995470 of 50995470 in 00:00:00.0918669
+kushal@virginia:~$ exit
+logout
+Connection to 192.168.0.76 closed.
+PS C:\Users\kushal>
